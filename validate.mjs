@@ -60,6 +60,15 @@ for (const q of quiz) {
   check(Number.isInteger(q?.answer) && q.answer >= 0 && q.answer <= 3, `${at}: answer must be 0 to 3`);
 }
 
+// Length must not give the answer away.
+const lengths = quiz.map((q) => {
+  const c = Array.isArray(q?.choices) ? q.choices.map((x) => String(x).length) : [];
+  return { id: q?.id, right: c[q?.answer], wrong: c.filter((_, i) => i !== q?.answer) };
+});
+for (const { id, right, wrong } of lengths) check(!(right > 1.2 * Math.max(...wrong)), `question ${id}: correct choice is over 20% longer than every wrong one`);
+check(lengths.filter((l) => l.right > Math.max(...l.wrong)).length <= 2, 'correct choice is the longest in more than 2 questions');
+check(lengths.filter((l) => l.right < Math.min(...l.wrong)).length <= 2, 'correct choice is the shortest in more than 2 questions');
+
 // No story repeated from the previous 14 dated feeds.
 const dir = dirname(file);
 const earlier = readdirSync(dir)
