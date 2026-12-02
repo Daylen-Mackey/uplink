@@ -5,134 +5,144 @@
     {
       "id": "a1",
       "topic": "ai",
-      "title": "The demand for frontier intelligence",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "title": "Claude comes to customer data centers through AWS AI Factories",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
       "publishedOn": "2026-12-02",
-      "summary": "Two economists at OpenAI studied how paying business customers use the company's largest reasoning models around three 2026 releases. They report that weekly requests to these frontier models per active user rose 3.5 times between April and November, while total requests per user rose only 1.4 times, so heavier models took a growing share of work. Engineering and IT staff used them most. Departments whose tasks improved most on a professional-task benchmark tended to adopt them faster, but the correlation was a modest 0.34. This is the company's own analysis of its own customers, and the authors note the benchmark tasks are tidier than real work.",
-      "whyItMatters": "It suggests firms will pay for more capable models when they see gains, which drives how much labs invest in training, though a vendor's self-report deserves some caution."
+      "summary": "At re:Invent, AWS and Anthropic said enterprises can now run Claude inside their own data centers for the first time. The route is AWS AI Factories, a managed stack that AWS installs and operates on the customer's premises, using Trainium chips, Nvidia GPUs or both. The customer supplies only power and floor space. Claude is also reachable through Amazon Bedrock, and a Managed Agents offering lets companies run agents on Claude within their own AWS infrastructure. Amazon says a new Nitro generation isolates workloads so neither AWS nor the model provider can see prompts, outputs or uploads, and that none of that data can be used for training. The report gives no pricing, availability date or regions, and the isolation claims are Amazon's own, not independently verified.",
+      "whyItMatters": "Data residency and sovereignty objections are often what stall regulated customers, and this removes one of them for Claude specifically. Still ask what is actually contractual versus marketing, and what the lead time and cost look like, before promising it to a bank or hospital."
     },
     {
       "id": "a2",
       "topic": "cs",
-      "title": "Post-quantum cryptography is still safe",
-      "source": "Cloudflare Blog",
-      "url": "https://blog.cloudflare.com/pq-is-still-safe/",
-      "publishedOn": "2026-12-01",
-      "summary": "Cloudflare responded to four new theoretical papers on lattice problems, published by Anthropic on November 30, that propose new attack strategies against the math underlying the ML-KEM and ML-DSA standards. Cloudflare argues nothing deployed is at risk. The attacks would need a quantum computer with billions of logical qubits, far beyond today's machines, and at real parameter sizes the speedup is a so-called galactic algorithm that would need more resources than exist. Cloudflare says about 73% of human traffic to its network already uses post-quantum encryption. It also expects AI-assisted cryptanalysis to speed up how quickly security levels are understood.",
-      "whyItMatters": "Cryptographic standards carry safety margins, and this shows how those margins are tested as AI joins the research. Cloudflare is a stakeholder, so its reassurance is its own assessment."
+      "title": "AWS Context reaches general availability as a shared knowledge graph for agents",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/aws-context-ga/",
+      "publishedOn": "2026-12-02",
+      "summary": "AWS Context is now generally available. It maps how a company's data, business terms, calculations and policies relate, and agents query that map through MCP tools rather than depending only on hand-written prompts. Results inherit the caller's IAM permissions and are meant to be traceable to sources. Teams can add data dictionaries and query examples, with human-reviewed curation and evaluation tests guarding what enters the shared graph. Building and storing graphs for eligible AWS databases such as Aurora, RDS, DynamoDB and Athena has no extra charge. AWS cites an internal test where agents found the right dashboard 40% more often, and BBVA reports default-risk answers rising from 54% to 89% correct in early testing. These are vendor and customer claims, not independent evaluations. It is available in three regions, and ontologies are still in preview.",
+      "whyItMatters": "Many agent failures in enterprises come from the agent not knowing what the company's own terms mean, not from a weak model. A shared semantic layer is a concrete answer when a customer says their agent gives confident but wrong numbers. Ask for their own before-and-after evals, since the headline gains are self-reported."
     },
     {
       "id": "a3",
-      "topic": "science",
-      "title": "Gaia has now spotted 26 hidden black holes by tracking stars",
-      "source": "Science News",
-      "url": "https://www.sciencenews.org/article/gaia-spotted-26-hidden-black-holes-star",
+      "topic": "ai",
+      "title": "Perplexity says it stopped an AI-driven attack aimed at its Bedrock account",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/",
       "publishedOn": "2026-12-02",
-      "summary": "Astronomers combed precise position data from the Gaia telescope for stars that wobble as if orbiting something unseen. A lone star travels in a nearly straight line, while one with a companion traces loops. Where the invisible partner was too massive to be an ordinary star, the team inferred a black hole. The new paper adds 23 dormant black holes to three found earlier, for 26 total. They include the heaviest known of its kind, around 37 Suns, and the first black hole paired with a white dwarf, about 650 light-years away. A Caltech researcher expects more, since only the clearest cases were examined.",
-      "whyItMatters": "Dormant black holes emit no X-rays, so this motion-based method reveals a population that other techniques miss and tests theories of how binaries form."
+      "summary": "Perplexity says it repelled what it calls a relentless AI-powered attack in the first week of November. By its account, the attacker spent several days gathering credentials and then sent a flood of privilege-escalation attempts, aiming to take over the company's Amazon Bedrock account. Perplexity says it found one of the attacker's command servers exposed online, which showed the wider campaign, and that at least two other companies were targeted for accounts with access to frontier models. The tooling was an open-source attack harness called Cairn, which the report compares to another widely exposed hacking tool. The account comes from Perplexity's own post-mortem; the report does not explain how the intrusion was first noticed.",
+      "whyItMatters": "Cloud accounts that hold frontier-model access are now a target in their own right, because stolen access is spendable compute. Worth raising with any customer running agents: scope and rotate model-provider credentials, set spend alarms, and treat unusual privilege-escalation noise as a sign of automated attackers."
     },
     {
       "id": "a4",
-      "topic": "politics",
-      "title": "North Korea vows to make China ties top foreign policy priority",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/02/china-north-korea-kim-jong-un-xi-jinping.html",
-      "publishedOn": "2026-12-02",
-      "summary": "Kim Jong Un made his first state visit to Beijing, meeting Xi Jinping. Chinese state media said the leaders reached a new consensus on expanding partnership, and North Korean media quoted Kim calling ties with China his top foreign policy priority. Those accounts come from official readouts and are not independently verified, and neither mentioned North Korea's nuclear program. Analysts quoted disagree on China's role: one sees an opening for diplomacy with President Trump, while another says Beijing has little reason to broker talks. A report that Kim was heading to Tianjin rests on one unnamed source.",
-      "whyItMatters": "The visit shows how Pyongyang and Beijing are positioning themselves ahead of possible talks with Washington."
+      "topic": "cs",
+      "title": "Optimizely supply-chain attack pushed malware through major brands' websites",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/optimizely-malware-attack/",
+      "publishedOn": "2026-12-01",
+      "summary": "Attackers exploited a flaw in Optimizely's account signup flow on 16 November, letting them act as administrators on customer projects. They inserted malicious code into the customer-configurable Project JavaScript field. Because the files were still served from Optimizely's own CDN with a valid certificate, browsers trusted them. Researchers found 188 infected snippets across 178 organisations, including well-known media and software firms, with payloads for crypto theft, card skimming and iOS exploits. Optimizely says it fixed the flaw within hours and removed the injected code the same day, with Mandiant assisting. Reported mitigations include a strict Content Security Policy, inventorying third-party scripts and monitoring them for change, and treating them as code needing the same scrutiny as dependencies.",
+      "whyItMatters": "Customers often vet their own code but wave through marketing, analytics and testing scripts. This is an easy, concrete example to use when a customer asks where their AI or web stack is exposed, because the weakness sits in a trusted vendor, not in anything the customer wrote."
     },
     {
       "id": "a5",
-      "topic": "economics",
-      "title": "Euro zone inflation eases from three-year high, but rate hike still looms",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html",
+      "topic": "ai",
+      "title": "Hugging Face trains small adapters inside the agent harness where a model will run",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/huggingface-harness-adapters/",
       "publishedOn": "2026-12-01",
-      "summary": "Euro area inflation slowed to 3.7% in November from 4.0% in October, a three-year high, according to Eurostat, below the 3.9% economists expected. Energy inflation fell to 18.1% and core inflation to 2.4%. Reported background is that the energy spike stemmed from wars in Iran and Ukraine, and that oil fell in November. Markets priced a roughly 96% chance of another ECB hike in December after two this year. One economist quoted called the drop a lull rather than a trend and said risks remain on the upside, which is an opinion, not an established outcome.",
-      "whyItMatters": "Central banks weigh whether an energy-driven price surge is spreading into wages and services, which determines whether borrowing costs keep rising."
+      "summary": "Hugging Face published a recipe for harness adapters: small LoRA adapters trained with reinforcement learning while the model runs inside a specific coding agent, with the base model frozen. A proxy records the tokens exchanged between the real harness and the model server, so training matches what the agent actually does in use. For one open model under the Pi harness, Terminal-Bench pass rate rose from 39% to 55% while tokens per task roughly halved. There are caveats. The merge weight was tuned on the same benchmark, a single-harness adapter beat the merged one, and gains were small on a separate automation benchmark. Pi's creator also disputed one explanation, pointing to context compaction.",
+      "whyItMatters": "It suggests that for agent work, tuning a smaller open model to your exact tool loop can beat swapping to a bigger model. It's relevant for customers who need on-premises or low-cost agents, but treat the numbers as vendor-reported until you reproduce them on your own tasks."
     },
     {
       "id": "a6",
       "topic": "tech",
-      "title": "Jeff Dean's new startup Discovery Loop raises $1.2B seed",
+      "title": "Nvidia's Jensen Huang faces Congress over chip diversion to China",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "url": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
       "publishedOn": "2026-12-02",
-      "summary": "Jeff Dean, Google's former chief scientist, announced that his startup Discovery Loop raised a $1.2 billion seed round led by Radical Ventures and Khosla Ventures, with Alphabet among the investors. It is a public benefit corporation with co-founders including Sanjay Ghemawat, Quoc Le and Oriol Vinyals. Dean says it aims to bring science and technology benefits faster and has 43 staff, and that it built its own version control, file system and scheduler. He claims the team is at least ten times as productive per person; that is unverified. No products, revenue plans or research results have been disclosed.",
-      "whyItMatters": "It shows how much capital top AI researchers can command for a company with no disclosed product, and Google's own investment signals ongoing ties."
+      "summary": "Nvidia's CEO testified for nearly 12 hours in closed-door House sessions. Reportedly he acknowledged some Nvidia chips were diverted to China, after telling a 2025 hearing there was no evidence of diversion. Reuters reported that the reseller Megaspeed recorded $13.3 billion in contracts for export-controlled Nvidia hardware. In prepared remarks Huang said that, to his knowledge, Megaspeed did not divert chips and that Nvidia did not knowingly sell to diverters. Lawmakers including Brian Mast and John Moolenaar criticised his answers, and Ro Khanna said Huang conceded Vice President JD Vance had called Nvidia's board over his reinstatement. That last claim rests on Khanna's account, with no response from the White House or Nvidia reported. Chip counts remain unresolved.",
+      "whyItMatters": "Export-control enforcement leans on chipmakers policing resellers, and scrutiny is now rising. Customers building on scarce GPU capacity, or buying through intermediaries, may face supplier due-diligence demands, so it is worth asking early where their compute really comes from."
+    },
+    {
+      "id": "a7",
+      "topic": "economics",
+      "title": "Euro zone inflation eases to 3.7%, but a December rate hike still looks likely",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html",
+      "publishedOn": "2026-12-01",
+      "summary": "Euro area inflation fell to 3.7% in November from 4.0% in October, the highest in three years, and below the 3.9% economists expected, according to Eurostat. Core inflation slipped to 2.4% and energy inflation to 18.1%, still very high. The report ties the earlier surge to energy shocks from the Iran war and the Russia-Ukraine war, and credits a sharp early-November oil price drop for the easing. The ECB raised rates in June and September to 2.5%, and markets priced roughly a 96% chance of another hike in December. An analyst quoted calls the dip a lull rather than a trend, warning that winter gas and power costs could still feed through; the expected oil surplus is also uncertain.",
+      "whyItMatters": "Customers with European operations face higher borrowing costs and energy-driven margin pressure, which tends to tighten discretionary technology budgets and push projects toward clear, near-term savings. Lead with payback timelines when discussing spend there."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "reasoning-model-adoption",
-      "question": "Why do the authors caution against reading too much into the link between benchmark gains and usage growth?",
+      "conceptId": "on-prem-data-boundary",
+      "question": "A bank says it cannot send prompts to any outside cloud, but wants Claude. What does the AWS AI Factories approach change for that conversation?",
       "choices": [
-        "The correlation was only moderate, and benchmark tasks are tidier than real work",
-        "The benchmark was run by a competitor",
-        "Usage fell in departments that improved",
-        "The sample only included free users"
+        "Claude can run in the bank's own facility on AWS-managed hardware, so the bank supplies power and space while the isolation promises still need contractual confirmation",
+        "Claude weights are handed to the bank to operate itself, so the bank takes on all model hosting and patching duties",
+        "Prompts still travel to AWS regions for processing, but the model provider is blocked from seeing them",
+        "Only Bedrock in a public region is supported, so the bank must wait for a future private cloud product"
       ],
       "answer": 0,
-      "explanation": "The summary reports a modest 0.34 correlation and notes benchmark tasks are self-contained while real work is open-ended."
+      "explanation": "The offering places a managed AWS stack in the customer's data center, with the customer supplying only power and space. Isolation claims are Amazon's own and pricing and timing were not given, so they should be confirmed in contract."
     },
     {
       "id": "q2",
       "articleId": "a2",
-      "conceptId": "galactic-algorithm",
-      "question": "What makes an attack described as a 'galactic algorithm' impractical for real cryptosystems?",
+      "conceptId": "context-graph-grounding",
+      "question": "A customer's data agent keeps returning confident but wrong revenue figures, though the model is strong. Which diagnosis fits AWS Context's approach best?",
       "choices": [
-        "It requires the attacker to know the secret key",
-        "Its speedup only appears at scales far beyond real parameters, needing absurd resources",
-        "It only works on classical computers",
-        "It breaks the encryption but is too slow to read the messages"
+        "The model needs a larger context window so it can read the whole warehouse each time",
+        "The agent lacks shared definitions of what the company's terms and calculations mean, so a governed context graph is the fix",
+        "Answers need to be cached so that repeated questions return identical results",
+        "Permissions are too tight, so the agent should run with broader access to find the right data"
       ],
       "answer": 1,
-      "explanation": "The post says the speedup appears only asymptotically and, at deployed parameters, would need more resources than exist."
+      "explanation": "Context maps business terms, calculations and rules so agents query shared meaning rather than guess. Wider access would not fix meaning, and AWS says results inherit the caller's IAM permissions."
     },
     {
       "id": "q3",
-      "articleId": "a3",
-      "conceptId": "astrometric-detection",
-      "question": "How do astronomers find dormant black holes using Gaia data?",
+      "articleId": "a2",
+      "conceptId": "vendor-reported-gains",
+      "question": "BBVA reports agent accuracy rising from 54% to 89% with AWS Context. What is the most sensible way to treat that when advising a customer?",
       "choices": [
-        "By detecting X-rays from gas falling in",
-        "By detecting gravitational waves from mergers",
-        "By spotting stars whose looping motion implies a massive unseen companion",
-        "By measuring the light the black hole reflects"
+        "Expect the same jump anywhere, since the underlying graph technology is the same",
+        "Ignore it, because early customer testing can never say anything useful",
+        "Use it as a reason to test, building your own before-and-after evals on your data, since the figures are early and self-reported",
+        "Assume the gain comes mainly from the model, so switching models would give the same lift"
       ],
       "answer": 2,
-      "explanation": "A star with a companion traces loops; if the partner is too massive to be a star yet invisible, it is inferred to be a black hole."
+      "explanation": "The results are vendor and customer claims from early testing, not independent evaluation. They justify a pilot, and the customer's own eval on their data is what should decide the rollout."
     },
     {
       "id": "q4",
-      "articleId": "a4",
-      "conceptId": "state-media-readouts",
-      "question": "Why should the claims about the Xi and Kim meeting be treated cautiously?",
+      "articleId": "a3",
+      "conceptId": "credential-theft-ai-accounts",
+      "question": "Perplexity says attackers targeted its Bedrock account with privilege-escalation attempts. What does that imply for a customer running agents on a cloud model account?",
       "choices": [
-        "The meeting was secret",
-        "They come from official state readouts that are not independently verified and omit the nuclear issue",
-        "Both leaders denied the meeting",
-        "Analysts all agree the visit was symbolic"
+        "Only the model provider's own systems are at risk, so customer accounts need no extra controls",
+        "Frequent password changes alone make such automated attacks unworkable",
+        "Moving all model calls on-premises removes the credential risk entirely",
+        "Model-access credentials are valuable targets, so scope and rotate them, cap spend, and monitor for escalation attempts"
       ],
-      "answer": 1,
-      "explanation": "The accounts come from Chinese and North Korean state media, and the article cannot verify them."
+      "answer": 3,
+      "explanation": "Stolen access to frontier models is effectively spendable compute, so attackers go after the accounts. Least privilege, rotation, spend alarms and monitoring reduce the exposure; on-prem alone does not remove credential theft."
     },
     {
       "id": "q5",
-      "articleId": "a5",
-      "conceptId": "energy-driven-inflation",
-      "question": "Why might the ECB still raise rates even though inflation eased?",
+      "articleId": "a4",
+      "conceptId": "third-party-script-trust",
+      "question": "Optimizely-served scripts carried malware even though they came from a trusted domain with a valid certificate. What control best addresses that gap?",
       "choices": [
-        "Economists see the drop as a lull and fear energy costs spreading through bills and services",
-        "Inflation fell below target",
-        "Oil prices are rising again for certain",
-        "The ECB has never cut rates"
+        "Moving to a stricter certificate type for the vendor domain",
+        "A strict Content Security Policy plus an inventory that detects when third-party scripts change",
+        "Blocking all vendor access to the customer's admin console",
+        "Scanning the customer's own source repositories more often"
       ],
-      "answer": 0,
-      "explanation": "An economist quoted called the fall a lull with upside risks, and markets priced a likely December hike."
+      "answer": 1,
+      "explanation": "The trust signal was valid, so the weakness was the unchecked code that trusted vendors can serve. A strict CSP and script monitoring limit what such code can load and flag changes. Scanning the customer's own repos would not see it."
     }
   ]
 }
