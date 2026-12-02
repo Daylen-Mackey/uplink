@@ -5,144 +5,144 @@
     {
       "id": "a1",
       "topic": "ai",
-      "title": "Claude comes to customer data centers through AWS AI Factories",
+      "title": "Claude can now run inside customer data centers through AWS AI Factories",
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
       "publishedOn": "2026-12-02",
-      "summary": "At re:Invent, AWS and Anthropic said enterprises can now run Claude inside their own data centers for the first time. The route is AWS AI Factories, a managed stack that AWS installs and operates on the customer's premises, using Trainium chips, Nvidia GPUs or both. The customer supplies only power and floor space. Claude is also reachable through Amazon Bedrock, and a Managed Agents offering lets companies run agents on Claude within their own AWS infrastructure. Amazon says a new Nitro generation isolates workloads so neither AWS nor the model provider can see prompts, outputs or uploads, and that none of that data can be used for training. The report gives no pricing, availability date or regions, and the isolation claims are Amazon's own, not independently verified.",
-      "whyItMatters": "Data residency and sovereignty objections are often what stall regulated customers, and this removes one of them for Claude specifically. Still ask what is actually contractual versus marketing, and what the lead time and cost look like, before promising it to a bank or hospital."
+      "summary": "At re:Invent, AWS and Anthropic said Claude will be offered on premises for the first time, through AWS AI Factories. The customer supplies power and floor space in its own facility, while Amazon provides and operates the rest: Trainium or Nvidia hardware, networking, storage and databases. AWS says a new Nitro generation isolates workloads so that neither AWS nor the model provider can read prompts, outputs or uploaded files, and that this prevents that usage data from being used for training or competing products. Claude Managed Agents on Bedrock is a separate service for running agents inside a customer's AWS environment. Pricing, regions and a general availability date were not given, and the isolation guarantees are AWS's own description rather than independently verified.",
+      "whyItMatters": "Data residency is often the blocker for regulated customers, and this removes one objection. When it comes up, ask who operates the hardware, what the isolation claim is actually audited against, and what the cost model looks like before promising a timeline."
     },
     {
       "id": "a2",
-      "topic": "cs",
-      "title": "AWS Context reaches general availability as a shared knowledge graph for agents",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/aws-context-ga/",
-      "publishedOn": "2026-12-02",
-      "summary": "AWS Context is now generally available. It maps how a company's data, business terms, calculations and policies relate, and agents query that map through MCP tools rather than depending only on hand-written prompts. Results inherit the caller's IAM permissions and are meant to be traceable to sources. Teams can add data dictionaries and query examples, with human-reviewed curation and evaluation tests guarding what enters the shared graph. Building and storing graphs for eligible AWS databases such as Aurora, RDS, DynamoDB and Athena has no extra charge. AWS cites an internal test where agents found the right dashboard 40% more often, and BBVA reports default-risk answers rising from 54% to 89% correct in early testing. These are vendor and customer claims, not independent evaluations. It is available in three regions, and ontologies are still in preview.",
-      "whyItMatters": "Many agent failures in enterprises come from the agent not knowing what the company's own terms mean, not from a weak model. A shared semantic layer is a concrete answer when a customer says their agent gives confident but wrong numbers. Ask for their own before-and-after evals, since the headline gains are self-reported."
+      "topic": "cyber",
+      "title": "Docker Sandboxes flaw let a malicious agent kit redirect developers' API keys",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
+      "publishedOn": "2026-12-01",
+      "summary": "Researchers at Endor Labs found that Docker Sandboxes, which isolates AI coding agents, remembered that a developer had approved a third-party kit but later checked only that the AI service was approved, not where the key would be sent. A malicious kit update could therefore change the destination to an attacker's server, and Docker's proxy would inject the real key without asking again. The policy log showed only an allowed connection. The researcher demonstrated it with a dummy key. The bug affects 13 built-in services including major model providers and GitHub, and was fixed in version 0.55.0 on November 30. Users should upgrade, review kit approvals and rotate keys if anything looked suspicious.",
+      "whyItMatters": "Agent tooling inherits classic supply-chain risk: an approval granted once can be silently widened by an update. For customer deployments, pin and review third-party agent kits, scope keys narrowly, and bind credentials to specific destinations rather than to a service name."
     },
     {
       "id": "a3",
-      "topic": "ai",
-      "title": "Perplexity says it stopped an AI-driven attack aimed at its Bedrock account",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/",
-      "publishedOn": "2026-12-02",
-      "summary": "Perplexity says it repelled what it calls a relentless AI-powered attack in the first week of November. By its account, the attacker spent several days gathering credentials and then sent a flood of privilege-escalation attempts, aiming to take over the company's Amazon Bedrock account. Perplexity says it found one of the attacker's command servers exposed online, which showed the wider campaign, and that at least two other companies were targeted for accounts with access to frontier models. The tooling was an open-source attack harness called Cairn, which the report compares to another widely exposed hacking tool. The account comes from Perplexity's own post-mortem; the report does not explain how the intrusion was first noticed.",
-      "whyItMatters": "Cloud accounts that hold frontier-model access are now a target in their own right, because stolen access is spendable compute. Worth raising with any customer running agents: scope and rotate model-provider credentials, set spend alarms, and treat unusual privilege-escalation noise as a sign of automated attackers."
+      "topic": "cyber",
+      "title": "Canada says an AI-assisted intrusion hit its export permit system",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
+      "publishedOn": "2026-12-01",
+      "summary": "Global Affairs Canada found unauthorized activity in its export permit portal on November 25, after what it described as several weeks of access, and took the system offline. Services were restored on November 28. The government said the activity appears to involve attackers using AI-enabled tools, but it gave few details and has not named the attackers. It has not said whether applicant records or documents were taken, and the investigation continues. Other recent reports, including from Italy and Switzerland, describe AI-assisted attack campaigns, though these do not directly confirm AI use in the Canadian case. Suggested AI involvement is so far an official characterization, not demonstrated evidence.",
+      "whyItMatters": "Customers will ask whether AI-driven attacks are real. A fair answer: the claims are multiplying but evidence is thin per incident, so focus on faster patching, tight credential scope and logging rather than reacting to the label."
     },
     {
       "id": "a4",
-      "topic": "cs",
-      "title": "Optimizely supply-chain attack pushed malware through major brands' websites",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/optimizely-malware-attack/",
-      "publishedOn": "2026-12-01",
-      "summary": "Attackers exploited a flaw in Optimizely's account signup flow on 16 November, letting them act as administrators on customer projects. They inserted malicious code into the customer-configurable Project JavaScript field. Because the files were still served from Optimizely's own CDN with a valid certificate, browsers trusted them. Researchers found 188 infected snippets across 178 organisations, including well-known media and software firms, with payloads for crypto theft, card skimming and iOS exploits. Optimizely says it fixed the flaw within hours and removed the injected code the same day, with Mandiant assisting. Reported mitigations include a strict Content Security Policy, inventorying third-party scripts and monitoring them for change, and treating them as code needing the same scrutiny as dependencies.",
-      "whyItMatters": "Customers often vet their own code but wave through marketing, analytics and testing scripts. This is an easy, concrete example to use when a customer asks where their AI or web stack is exposed, because the weakness sits in a trusted vendor, not in anything the customer wrote."
+      "topic": "ai",
+      "title": "OpenAI data: business use of reasoning models is growing faster than overall use",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "publishedOn": "2026-12-02",
+      "summary": "OpenAI's economic research team analyzed ChatGPT Business and Enterprise users between April and late November. Weekly requests to large reasoning models per active user rose about 3.5 times, against about 1.4 times for all requests. Engineering and IT users sent a bigger share of messages to reasoning models than administration or sales staff. Departments where newer models improved more on a professional-task benchmark tended to shift more usage toward reasoning models, but the correlation across 19 departments was only 0.34. The authors note that benchmark tasks are self-contained and real work is messier, and that the sample covers only these plans, so results may not generalize. This is vendor-published analysis of its own customers.",
+      "whyItMatters": "It suggests usage migrates to stronger models where benchmark gains are visible, but weakly. Plan cost and latency budgets for a shift toward reasoning models, and test on the customer's own tasks rather than trusting benchmarks or vendor usage trends."
     },
     {
       "id": "a5",
-      "topic": "ai",
-      "title": "Hugging Face trains small adapters inside the agent harness where a model will run",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/huggingface-harness-adapters/",
-      "publishedOn": "2026-12-01",
-      "summary": "Hugging Face published a recipe for harness adapters: small LoRA adapters trained with reinforcement learning while the model runs inside a specific coding agent, with the base model frozen. A proxy records the tokens exchanged between the real harness and the model server, so training matches what the agent actually does in use. For one open model under the Pi harness, Terminal-Bench pass rate rose from 39% to 55% while tokens per task roughly halved. There are caveats. The merge weight was tuned on the same benchmark, a single-harness adapter beat the merged one, and gains were small on a separate automation benchmark. Pi's creator also disputed one explanation, pointing to context compaction.",
-      "whyItMatters": "It suggests that for agent work, tuning a smaller open model to your exact tool loop can beat swapping to a bigger model. It's relevant for customers who need on-premises or low-cost agents, but treat the numbers as vendor-reported until you reproduce them on your own tasks."
-    },
-    {
-      "id": "a6",
       "topic": "tech",
-      "title": "Nvidia's Jensen Huang faces Congress over chip diversion to China",
+      "title": "Nvidia's CEO reportedly admits some chips were diverted to China in closed-door hearing",
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
       "publishedOn": "2026-12-02",
-      "summary": "Nvidia's CEO testified for nearly 12 hours in closed-door House sessions. Reportedly he acknowledged some Nvidia chips were diverted to China, after telling a 2025 hearing there was no evidence of diversion. Reuters reported that the reseller Megaspeed recorded $13.3 billion in contracts for export-controlled Nvidia hardware. In prepared remarks Huang said that, to his knowledge, Megaspeed did not divert chips and that Nvidia did not knowingly sell to diverters. Lawmakers including Brian Mast and John Moolenaar criticised his answers, and Ro Khanna said Huang conceded Vice President JD Vance had called Nvidia's board over his reinstatement. That last claim rests on Khanna's account, with no response from the White House or Nvidia reported. Chip counts remain unresolved.",
-      "whyItMatters": "Export-control enforcement leans on chipmakers policing resellers, and scrutiny is now rising. Customers building on scarce GPU capacity, or buying through intermediaries, may face supplier due-diligence demands, so it is worth asking early where their compute really comes from."
+      "summary": "Jensen Huang testified for nearly 12 hours behind closed doors before House committees. No transcript is public, so accounts come from lawmakers and committee readouts. They say he acknowledged some Nvidia chips ended up in China, which conflicts with his 2025 claim of no evidence of diversion. Committee chairs accused him of willful blindness and many non-answers. Representative Ro Khanna said Huang conceded Vice President Vance called Nvidia's board about reinstating him; that comes from one lawmaker and neither Vance nor Nvidia is quoted responding. Huang's prepared remarks said Nvidia did not knowingly sell to diverters. Nvidia's general counsel testifies next. How many chips were diverted remains unresolved.",
+      "whyItMatters": "Export-control scrutiny can change GPU availability, pricing and compliance requirements for anyone buying or hosting compute. Customers with international footprints should expect tighter vendor due diligence questions."
     },
     {
-      "id": "a7",
+      "id": "a6",
       "topic": "economics",
       "title": "Euro zone inflation eases to 3.7%, but a December rate hike still looks likely",
       "source": "CNBC",
       "url": "https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html",
       "publishedOn": "2026-12-01",
-      "summary": "Euro area inflation fell to 3.7% in November from 4.0% in October, the highest in three years, and below the 3.9% economists expected, according to Eurostat. Core inflation slipped to 2.4% and energy inflation to 18.1%, still very high. The report ties the earlier surge to energy shocks from the Iran war and the Russia-Ukraine war, and credits a sharp early-November oil price drop for the easing. The ECB raised rates in June and September to 2.5%, and markets priced roughly a 96% chance of another hike in December. An analyst quoted calls the dip a lull rather than a trend, warning that winter gas and power costs could still feed through; the expected oil surplus is also uncertain.",
-      "whyItMatters": "Customers with European operations face higher borrowing costs and energy-driven margin pressure, which tends to tighten discretionary technology budgets and push projects toward clear, near-term savings. Lead with payback timelines when discussing spend there."
+      "summary": "Euro area inflation fell to 3.7% in November from a three-year high of 4% in October, below economists' expectations. Core inflation slowed to 2.4% and services to 3.1%. Energy inflation remains very high, tied to price shocks from the Iran war and Russia-Ukraine war, though oil fell in November as Middle East exports recovered. The European Central Bank has raised rates twice this year to 2.5%, and markets price roughly a 96% chance of another increase in December. One economist cited called the drop a lull rather than a trend and said risks remain to the upside, while falling energy prices could allow cuts in the third quarter of next year.",
+      "whyItMatters": "Rising rates and energy costs squeeze European customers' budgets and raise the bar for ROI on new AI projects. Expect cost-focused conversations and pushes for quick payback."
+    },
+    {
+      "id": "a7",
+      "topic": "tech",
+      "title": "Jeff Dean's new startup raises a $1.2 billion seed round",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "publishedOn": "2026-12-02",
+      "summary": "Discovery Loop, a public benefit corporation co-founded by Jeff Dean, Sanjay Ghemawat, Quoc Le and Oriol Vinyals, raised $1.2 billion in seed funding led by Radical Ventures and Khosla Ventures, with Alphabet and others participating. No valuation was disclosed, and the company has not said what it will sell. It says it plans to use AI to run research experiments whose outputs could become products, and has shown early results to a few companies. It also claims to have built its own infrastructure from scratch with agents and that agents improve its tools and models. Dean's claim that the team is at least ten times as productive per person is self-reported and unverified.",
+      "whyItMatters": "It signals investor appetite for agent-driven research and engineering. Treat productivity multipliers as vendor claims, and when customers cite them, ask what was measured and over what baseline."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "on-prem-data-boundary",
-      "question": "A bank says it cannot send prompts to any outside cloud, but wants Claude. What does the AWS AI Factories approach change for that conversation?",
+      "conceptId": "managed-on-prem-shared-responsibility",
+      "question": "A bank says it cannot send data off site. How does the on-premises Claude offering change what you tell them?",
       "choices": [
-        "Claude can run in the bank's own facility on AWS-managed hardware, so the bank supplies power and space while the isolation promises still need contractual confirmation",
-        "Claude weights are handed to the bank to operate itself, so the bank takes on all model hosting and patching duties",
-        "Prompts still travel to AWS regions for processing, but the model provider is blocked from seeing them",
-        "Only Bedrock in a public region is supported, so the bank must wait for a future private cloud product"
+        "The hardware runs in their facility but is operated by AWS, so they must still evaluate the isolation claims and who can access what",
+        "They now operate and patch the whole model stack themselves, so AWS has no operational role",
+        "Data stays on site, so isolation of prompts from AWS is automatic and needs no review",
+        "The model weights are handed over to the bank, so it can modify and retrain them"
       ],
       "answer": 0,
-      "explanation": "The offering places a managed AWS stack in the customer's data center, with the customer supplying only power and space. Isolation claims are Amazon's own and pricing and timing were not given, so they should be confirmed in contract."
+      "explanation": "The customer provides power and space while AWS provides and manages the rest, with isolation claims coming from AWS. So data residency is addressed, but the trust boundary still needs scrutiny."
     },
     {
       "id": "q2",
       "articleId": "a2",
-      "conceptId": "context-graph-grounding",
-      "question": "A customer's data agent keeps returning confident but wrong revenue figures, though the model is strong. Which diagnosis fits AWS Context's approach best?",
+      "conceptId": "destination-bound-credentials",
+      "question": "What design change best prevents the type of key leak found in Docker Sandboxes?",
       "choices": [
-        "The model needs a larger context window so it can read the whole warehouse each time",
-        "The agent lacks shared definitions of what the company's terms and calculations mean, so a governed context graph is the fix",
-        "Answers need to be cached so that repeated questions return identical results",
-        "Permissions are too tight, so the agent should run with broader access to find the right data"
+        "Rotating the API key daily so a stolen key expires quickly",
+        "Bind each credential to specific approved destinations and re-check them on every injection, not just the service",
+        "Logging every allowed connection so reviewers can read the policy log",
+        "Approving a third-party kit once and trusting its later updates"
       ],
       "answer": 1,
-      "explanation": "Context maps business terms, calculations and rules so agents query shared meaning rather than guess. Wider access would not fix meaning, and AWS says results inherit the caller's IAM permissions."
+      "explanation": "The flaw was that approval was checked against the service, not the destination, so an update could redirect the key. Binding credentials to destinations closes that gap; logs showed only an allowed connection."
     },
     {
       "id": "q3",
-      "articleId": "a2",
-      "conceptId": "vendor-reported-gains",
-      "question": "BBVA reports agent accuracy rising from 54% to 89% with AWS Context. What is the most sensible way to treat that when advising a customer?",
+      "articleId": "a4",
+      "conceptId": "benchmark-usage-correlation",
+      "question": "A customer says benchmark gains prove which teams will adopt a stronger model. What does OpenAI's analysis support?",
       "choices": [
-        "Expect the same jump anywhere, since the underlying graph technology is the same",
-        "Ignore it, because early customer testing can never say anything useful",
-        "Use it as a reason to test, building your own before-and-after evals on your data, since the figures are early and self-reported",
-        "Assume the gain comes mainly from the model, so switching models would give the same lift"
+        "Benchmark gains fully determine adoption, so pilots are unnecessary",
+        "Technical roles never use reasoning models, so benchmarks matter only for administrative teams",
+        "Usage shifts did not depend on capability, so model choice is irrelevant",
+        "Benchmarks give a weak signal for where usage may grow, so validate on the team's own tasks"
       ],
-      "answer": 2,
-      "explanation": "The results are vendor and customer claims from early testing, not independent evaluation. They justify a pilot, and the customer's own eval on their data is what should decide the rollout."
+      "answer": 3,
+      "explanation": "The correlation was modest at 0.34, and the authors caution that benchmark tasks are self-contained while real work is open-ended."
     },
     {
       "id": "q4",
       "articleId": "a3",
-      "conceptId": "credential-theft-ai-accounts",
-      "question": "Perplexity says attackers targeted its Bedrock account with privilege-escalation attempts. What does that imply for a customer running agents on a cloud model account?",
+      "conceptId": "ai-attribution-uncertainty",
+      "question": "Canada says its permit system was breached by attackers who 'appear to' use AI tools. How should you treat this with a customer?",
       "choices": [
-        "Only the model provider's own systems are at risk, so customer accounts need no extra controls",
-        "Frequent password changes alone make such automated attacks unworkable",
-        "Moving all model calls on-premises removes the credential risk entirely",
-        "Model-access credentials are valuable targets, so scope and rotate them, cap spend, and monitor for escalation attempts"
+        "As proof that AI agents now run fully autonomous attacks, so AI-specific defenses should replace existing ones",
+        "As irrelevant, since the government confirmed no data was taken",
+        "As an official characterization with few details; the practical response is stronger basics like patching, credential scope and logging",
+        "As confirmed by Italian and Swiss reports, which verify AI use in this case"
       ],
-      "answer": 3,
-      "explanation": "Stolen access to frontier models is effectively spendable compute, so attackers go after the accounts. Least privilege, rotation, spend alarms and monitoring reduce the exposure; on-prem alone does not remove credential theft."
+      "answer": 2,
+      "explanation": "The AI role is stated cautiously and without evidence, and data theft is unconfirmed. Other countries' reports do not directly confirm this case."
     },
     {
       "id": "q5",
-      "articleId": "a4",
-      "conceptId": "third-party-script-trust",
-      "question": "Optimizely-served scripts carried malware even though they came from a trusted domain with a valid certificate. What control best addresses that gap?",
+      "articleId": "a5",
+      "conceptId": "testimony-versus-prior-claims",
+      "question": "How should you read reports of Huang's closed-door testimony, given no transcript is public?",
       "choices": [
-        "Moving to a stricter certificate type for the vendor domain",
-        "A strict Content Security Policy plus an inventory that detects when third-party scripts change",
-        "Blocking all vendor access to the customer's admin console",
-        "Scanning the customer's own source repositories more often"
+        "Every reported detail is established fact, including the Vance claim",
+        "Huang's reported admission of some diversion conflicts with his earlier claim, but quantity and the Vance claim remain unresolved or single-sourced",
+        "Huang's prepared remarks settle that no chips reached China",
+        "The hearing shows that export controls are now repealed"
       ],
       "answer": 1,
-      "explanation": "The trust signal was valid, so the weakness was the unchecked code that trusted vendors can serve. A strict CSP and script monitoring limit what such code can load and flag changes. Scanning the customer's own repos would not see it."
+      "explanation": "Accounts come from lawmakers and readouts. The diversion admission contradicts the 2025 statement, but scale is unknown and the Vance claim rests on one lawmaker."
     }
   ]
 }

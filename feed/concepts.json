@@ -8,5 +8,10 @@
   "context-graph-grounding",
   "vendor-reported-gains",
   "credential-theft-ai-accounts",
-  "third-party-script-trust"
+  "third-party-script-trust",
+  "managed-on-prem-shared-responsibility",
+  "destination-bound-credentials",
+  "benchmark-usage-correlation",
+  "ai-attribution-uncertainty",
+  "testimony-versus-prior-claims"
 ]
