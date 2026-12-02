@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-const TOPICS = ['ai', 'cs', 'science', 'politics', 'economics', 'tech'];
+const TOPICS = ['ai', 'cs', 'science', 'politics', 'economics', 'cyber', 'tech'];
 const MAX_BYTES = 100_000;
 const file = process.argv[2];
 const errors = [];

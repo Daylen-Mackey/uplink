@@ -1,6 +1,6 @@
 # Sources
 
-Starting points for each topic. All answered a test fetch on 2026-12-02.
+Starting points for each topic. All answered a test fetch on 2026-12-02, except as noted.
 
 ## ai
 - https://openai.com/news/rss.xml
@@ -53,6 +53,19 @@ Starting points for each topic. All answered a test fetch on 2026-12-02.
 - https://www.cnbc.com/id/20910258/device/rss/rss.html
 - https://cepr.org/rss/vox-content
 - https://www.project-syndicate.org/rss
+
+## cyber
+- https://krebsonsecurity.com/feed/
+- https://www.cisa.gov/cybersecurity-advisories/all.xml
+
+Not yet confirmed (the fetch check could not verify them); try them and skip any that fail:
+- https://www.bleepingcomputer.com/feed/
+- https://therecord.media/feed
+- https://cyberscoop.com/feed/
+- https://www.securityweek.com/feed/
+- https://www.schneier.com/feed/atom/
+- https://security.googleblog.com/feeds/posts/default
+- https://www.microsoft.com/en-us/security/blog/feed/
 
 ## tech
 - https://techcrunch.com/feed/
