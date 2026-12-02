@@ -1,0 +1,12 @@
+# Topics
+
+Edit any time. Keep the ids: the validator expects one article for each.
+
+| id | Topic | Focus |
+|---|---|---|
+| `ai` | AI | Models, research, agents, policy |
+| `cs` | Computer science | New tooling, data engineering advances |
+| `science` | Science | Advances, weighted toward biology |
+| `politics` | Global politics | What changed and why it matters |
+| `economics` | Global economics | Markets, trade, central banks, labor |
+| `tech` | Tech companies | Internal politics, product launches, advancements |
