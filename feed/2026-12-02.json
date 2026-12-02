@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "date": "2026-12-02",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "ai",
+      "title": "The demand for frontier intelligence",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "publishedOn": "2026-12-02",
+      "summary": "Two economists at OpenAI studied how paying business customers use the company's largest reasoning models around three 2026 releases. They report that weekly requests to these frontier models per active user rose 3.5 times between April and November, while total requests per user rose only 1.4 times, so heavier models took a growing share of work. Engineering and IT staff used them most. Departments whose tasks improved most on a professional-task benchmark tended to adopt them faster, but the correlation was a modest 0.34. This is the company's own analysis of its own customers, and the authors note the benchmark tasks are tidier than real work.",
+      "whyItMatters": "It suggests firms will pay for more capable models when they see gains, which drives how much labs invest in training, though a vendor's self-report deserves some caution."
+    },
+    {
+      "id": "a2",
+      "topic": "cs",
+      "title": "Post-quantum cryptography is still safe",
+      "source": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+      "publishedOn": "2026-12-01",
+      "summary": "Cloudflare responded to four new theoretical papers on lattice problems, published by Anthropic on November 30, that propose new attack strategies against the math underlying the ML-KEM and ML-DSA standards. Cloudflare argues nothing deployed is at risk. The attacks would need a quantum computer with billions of logical qubits, far beyond today's machines, and at real parameter sizes the speedup is a so-called galactic algorithm that would need more resources than exist. Cloudflare says about 73% of human traffic to its network already uses post-quantum encryption. It also expects AI-assisted cryptanalysis to speed up how quickly security levels are understood.",
+      "whyItMatters": "Cryptographic standards carry safety margins, and this shows how those margins are tested as AI joins the research. Cloudflare is a stakeholder, so its reassurance is its own assessment."
+    },
+    {
+      "id": "a3",
+      "topic": "science",
+      "title": "Gaia has now spotted 26 hidden black holes by tracking stars",
+      "source": "Science News",
+      "url": "https://www.sciencenews.org/article/gaia-spotted-26-hidden-black-holes-star",
+      "publishedOn": "2026-12-02",
+      "summary": "Astronomers combed precise position data from the Gaia telescope for stars that wobble as if orbiting something unseen. A lone star travels in a nearly straight line, while one with a companion traces loops. Where the invisible partner was too massive to be an ordinary star, the team inferred a black hole. The new paper adds 23 dormant black holes to three found earlier, for 26 total. They include the heaviest known of its kind, around 37 Suns, and the first black hole paired with a white dwarf, about 650 light-years away. A Caltech researcher expects more, since only the clearest cases were examined.",
+      "whyItMatters": "Dormant black holes emit no X-rays, so this motion-based method reveals a population that other techniques miss and tests theories of how binaries form."
+    },
+    {
+      "id": "a4",
+      "topic": "politics",
+      "title": "North Korea vows to make China ties top foreign policy priority",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/02/china-north-korea-kim-jong-un-xi-jinping.html",
+      "publishedOn": "2026-12-02",
+      "summary": "Kim Jong Un made his first state visit to Beijing, meeting Xi Jinping. Chinese state media said the leaders reached a new consensus on expanding partnership, and North Korean media quoted Kim calling ties with China his top foreign policy priority. Those accounts come from official readouts and are not independently verified, and neither mentioned North Korea's nuclear program. Analysts quoted disagree on China's role: one sees an opening for diplomacy with President Trump, while another says Beijing has little reason to broker talks. A report that Kim was heading to Tianjin rests on one unnamed source.",
+      "whyItMatters": "The visit shows how Pyongyang and Beijing are positioning themselves ahead of possible talks with Washington."
+    },
+    {
+      "id": "a5",
+      "topic": "economics",
+      "title": "Euro zone inflation eases from three-year high, but rate hike still looms",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html",
+      "publishedOn": "2026-12-01",
+      "summary": "Euro area inflation slowed to 3.7% in November from 4.0% in October, a three-year high, according to Eurostat, below the 3.9% economists expected. Energy inflation fell to 18.1% and core inflation to 2.4%. Reported background is that the energy spike stemmed from wars in Iran and Ukraine, and that oil fell in November. Markets priced a roughly 96% chance of another ECB hike in December after two this year. One economist quoted called the drop a lull rather than a trend and said risks remain on the upside, which is an opinion, not an established outcome.",
+      "whyItMatters": "Central banks weigh whether an energy-driven price surge is spreading into wages and services, which determines whether borrowing costs keep rising."
+    },
+    {
+      "id": "a6",
+      "topic": "tech",
+      "title": "Jeff Dean's new startup Discovery Loop raises $1.2B seed",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "publishedOn": "2026-12-02",
+      "summary": "Jeff Dean, Google's former chief scientist, announced that his startup Discovery Loop raised a $1.2 billion seed round led by Radical Ventures and Khosla Ventures, with Alphabet among the investors. It is a public benefit corporation with co-founders including Sanjay Ghemawat, Quoc Le and Oriol Vinyals. Dean says it aims to bring science and technology benefits faster and has 43 staff, and that it built its own version control, file system and scheduler. He claims the team is at least ten times as productive per person; that is unverified. No products, revenue plans or research results have been disclosed.",
+      "whyItMatters": "It shows how much capital top AI researchers can command for a company with no disclosed product, and Google's own investment signals ongoing ties."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "reasoning-model-adoption",
+      "question": "Why do the authors caution against reading too much into the link between benchmark gains and usage growth?",
+      "choices": [
+        "The correlation was only moderate, and benchmark tasks are tidier than real work",
+        "The benchmark was run by a competitor",
+        "Usage fell in departments that improved",
+        "The sample only included free users"
+      ],
+      "answer": 0,
+      "explanation": "The summary reports a modest 0.34 correlation and notes benchmark tasks are self-contained while real work is open-ended."
+    },
+    {
+      "id": "q2",
+      "articleId": "a2",
+      "conceptId": "galactic-algorithm",
+      "question": "What makes an attack described as a 'galactic algorithm' impractical for real cryptosystems?",
+      "choices": [
+        "It requires the attacker to know the secret key",
+        "Its speedup only appears at scales far beyond real parameters, needing absurd resources",
+        "It only works on classical computers",
+        "It breaks the encryption but is too slow to read the messages"
+      ],
+      "answer": 1,
+      "explanation": "The post says the speedup appears only asymptotically and, at deployed parameters, would need more resources than exist."
+    },
+    {
+      "id": "q3",
+      "articleId": "a3",
+      "conceptId": "astrometric-detection",
+      "question": "How do astronomers find dormant black holes using Gaia data?",
+      "choices": [
+        "By detecting X-rays from gas falling in",
+        "By detecting gravitational waves from mergers",
+        "By spotting stars whose looping motion implies a massive unseen companion",
+        "By measuring the light the black hole reflects"
+      ],
+      "answer": 2,
+      "explanation": "A star with a companion traces loops; if the partner is too massive to be a star yet invisible, it is inferred to be a black hole."
+    },
+    {
+      "id": "q4",
+      "articleId": "a4",
+      "conceptId": "state-media-readouts",
+      "question": "Why should the claims about the Xi and Kim meeting be treated cautiously?",
+      "choices": [
+        "The meeting was secret",
+        "They come from official state readouts that are not independently verified and omit the nuclear issue",
+        "Both leaders denied the meeting",
+        "Analysts all agree the visit was symbolic"
+      ],
+      "answer": 1,
+      "explanation": "The accounts come from Chinese and North Korean state media, and the article cannot verify them."
+    },
+    {
+      "id": "q5",
+      "articleId": "a5",
+      "conceptId": "energy-driven-inflation",
+      "question": "Why might the ECB still raise rates even though inflation eased?",
+      "choices": [
+        "Economists see the drop as a lull and fear energy costs spreading through bills and services",
+        "Inflation fell below target",
+        "Oil prices are rising again for certain",
+        "The ECB has never cut rates"
+      ],
+      "answer": 0,
+      "explanation": "An economist quoted called the fall a lull with upside risks, and markets priced a likely December hike."
+    }
+  ]
+}
