@@ -26,15 +26,19 @@ check(feed?.version === 1, 'version must be 1');
 check(date(feed?.date), 'date must be yyyy-mm-dd');
 const articles = Array.isArray(feed?.articles) ? feed.articles : [];
 const quiz = Array.isArray(feed?.quiz) ? feed.quiz : [];
-check(articles.length === TOPICS.length, `need ${TOPICS.length} articles`);
+check(articles.length >= 4 && articles.length <= 8, 'need 4 to 8 articles');
 check(quiz.length === 5, 'need 5 quiz questions');
-for (const t of TOPICS) check(articles.filter((a) => a?.topic === t).length === 1, `need exactly one "${t}" article`);
+for (const a of articles) check(TOPICS.includes(a?.topic), `article ${a?.id}: unknown topic`);
+for (const t of TOPICS) check(articles.filter((a) => a?.topic === t).length <= 3, `more than 3 "${t}" articles`);
 
 const unique = (list, label) => check(new Set(list).size === list.length, `duplicate ${label}`);
 unique(articles.map((a) => a?.id), 'article ids');
 unique(articles.map((a) => a?.url), 'article urls');
 unique(quiz.map((q) => q?.id), 'question ids');
-unique(quiz.map((q) => q?.articleId), 'articles in the quiz');
+const used = quiz.map((q) => q?.articleId);
+check(new Set(used).size >= 3, 'quiz must draw on at least 3 articles');
+check(used.every((id) => used.filter((x) => x === id).length <= 2), 'at most 2 questions per article');
+check(new Set(quiz.map((q) => q?.answer)).size >= 3, 'correct choice must use at least 3 positions');
 
 for (const a of articles) {
   const at = `article ${a?.id}`;

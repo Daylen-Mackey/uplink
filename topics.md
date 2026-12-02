@@ -1,6 +1,6 @@
 # Topics
 
-Edit any time. Keep the ids: the validator expects one article for each.
+Edit any time. Keep the ids: the validator checks them. Not every topic appears every day.
 
 | id | Topic | Focus |
 |---|---|---|
