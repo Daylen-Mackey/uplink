@@ -13,5 +13,6 @@
   "destination-bound-credentials",
   "benchmark-usage-correlation",
   "ai-attribution-uncertainty",
-  "testimony-versus-prior-claims"
+  "testimony-versus-prior-claims",
+  "adaptive-probing-defense"
 ]

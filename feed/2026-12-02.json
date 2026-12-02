@@ -15,6 +15,26 @@
     {
       "id": "a2",
       "topic": "cyber",
+      "title": "Perplexity says an autonomous AI agent spent weeks probing it for cloud credentials",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/",
+      "publishedOn": "2026-12-02",
+      "summary": "Perplexity reported that an AI-driven attacker tried for about two weeks from late October to steal cloud credentials that would unlock premium models on Amazon Bedrock. The agent used server-side request forgery to reach cloud metadata services, hunted for exposed secrets in public code, and at its peak sent about 48,000 requests in 13 minutes while rotating over 40 disposable accounts and hundreds of proxies. Perplexity's own agent platform flagged new accounts probing URL-fetching features, and the company says its controls blocked every attempt. An exposed attacker server revealed an open-source AI pentest tool and workspaces aimed at two other companies; those breach details come from the agent's own logs, which Perplexity says may overstate the damage.",
+      "whyItMatters": "Any feature that fetches user-supplied URLs is an attack surface, and automated probing adapts faster than manual rules. Customers building agents should block metadata-service access, scope cloud credentials tightly and use behavior-based detection on new accounts."
+    },
+    {
+      "id": "a3",
+      "topic": "ai",
+      "title": "OpenAI rolls its Dots agent out to ChatGPT Plus, with logins and purchases",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
+      "publishedOn": "2026-12-02",
+      "summary": "OpenAI is expanding Dots, an agent with its own virtual computer, to ChatGPT Plus users, including in the EEA, UK and Switzerland, and says business and premium plans follow. Dots draws on past ChatGPT and Codex conversations for preferences and connects to more than 10,000 plug-ins such as Slack, Gmail, Drive and Atlassian. It can monitor pages, sign in to sites using password managers like 1Password, and, for US Plus users, make purchases through ChatGPT's Wallet. Planned additions include its own email addresses and joining meetings. An activity view to watch and stop tasks is still listed as coming soon, and texting Dots is limited to some Pro users. The report relies on OpenAI's announcement and has no independent testing.",
+      "whyItMatters": "Agents that hold logins and can spend money shift the risk conversation from answer quality to permissions and audit. When customers ask about adopting such agents, raise scoped credentials, spending limits, approval steps and whether task logs exist before rollout."
+    },
+    {
+      "id": "a4",
+      "topic": "cyber",
       "title": "Docker Sandboxes flaw let a malicious agent kit redirect developers' API keys",
       "source": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
@@ -23,17 +43,7 @@
       "whyItMatters": "Agent tooling inherits classic supply-chain risk: an approval granted once can be silently widened by an update. For customer deployments, pin and review third-party agent kits, scope keys narrowly, and bind credentials to specific destinations rather than to a service name."
     },
     {
-      "id": "a3",
-      "topic": "cyber",
-      "title": "Canada says an AI-assisted intrusion hit its export permit system",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
-      "publishedOn": "2026-12-01",
-      "summary": "Global Affairs Canada found unauthorized activity in its export permit portal on November 25, after what it described as several weeks of access, and took the system offline. Services were restored on November 28. The government said the activity appears to involve attackers using AI-enabled tools, but it gave few details and has not named the attackers. It has not said whether applicant records or documents were taken, and the investigation continues. Other recent reports, including from Italy and Switzerland, describe AI-assisted attack campaigns, though these do not directly confirm AI use in the Canadian case. Suggested AI involvement is so far an official characterization, not demonstrated evidence.",
-      "whyItMatters": "Customers will ask whether AI-driven attacks are real. A fair answer: the claims are multiplying but evidence is thin per incident, so focus on faster patching, tight credential scope and logging rather than reacting to the label."
-    },
-    {
-      "id": "a4",
+      "id": "a5",
       "topic": "ai",
       "title": "OpenAI data: business use of reasoning models is growing faster than overall use",
       "source": "OpenAI",
@@ -43,7 +53,17 @@
       "whyItMatters": "It suggests usage migrates to stronger models where benchmark gains are visible, but weakly. Plan cost and latency budgets for a shift toward reasoning models, and test on the customer's own tasks rather than trusting benchmarks or vendor usage trends."
     },
     {
-      "id": "a5",
+      "id": "a6",
+      "topic": "cyber",
+      "title": "Canada says an AI-assisted intrusion hit its export permit system",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
+      "publishedOn": "2026-12-01",
+      "summary": "Global Affairs Canada found unauthorized activity in its export permit portal on November 25, after what it described as several weeks of access, and took the system offline. Services were restored on November 28. The government said the activity appears to involve attackers using AI-enabled tools, but it gave few details and has not named the attackers. It has not said whether applicant records or documents were taken, and the investigation continues. Other recent reports, including from Italy and Switzerland, describe AI-assisted attack campaigns, though these do not directly confirm AI use in the Canadian case. Suggested AI involvement is so far an official characterization, not demonstrated evidence.",
+      "whyItMatters": "Customers will ask whether AI-driven attacks are real. A fair answer: the claims are multiplying but evidence is thin per incident, so focus on faster patching, tight credential scope and logging rather than reacting to the label."
+    },
+    {
+      "id": "a7",
       "topic": "tech",
       "title": "Nvidia's CEO reportedly admits some chips were diverted to China in closed-door hearing",
       "source": "TechCrunch",
@@ -53,7 +73,7 @@
       "whyItMatters": "Export-control scrutiny can change GPU availability, pricing and compliance requirements for anyone buying or hosting compute. Customers with international footprints should expect tighter vendor due diligence questions."
     },
     {
-      "id": "a6",
+      "id": "a8",
       "topic": "economics",
       "title": "Euro zone inflation eases to 3.7%, but a December rate hike still looks likely",
       "source": "CNBC",
@@ -61,16 +81,6 @@
       "publishedOn": "2026-12-01",
       "summary": "Euro area inflation fell to 3.7% in November from a three-year high of 4% in October, below economists' expectations. Core inflation slowed to 2.4% and services to 3.1%. Energy inflation remains very high, tied to price shocks from the Iran war and Russia-Ukraine war, though oil fell in November as Middle East exports recovered. The European Central Bank has raised rates twice this year to 2.5%, and markets price roughly a 96% chance of another increase in December. One economist cited called the drop a lull rather than a trend and said risks remain to the upside, while falling energy prices could allow cuts in the third quarter of next year.",
       "whyItMatters": "Rising rates and energy costs squeeze European customers' budgets and raise the bar for ROI on new AI projects. Expect cost-focused conversations and pushes for quick payback."
-    },
-    {
-      "id": "a7",
-      "topic": "tech",
-      "title": "Jeff Dean's new startup raises a $1.2 billion seed round",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
-      "publishedOn": "2026-12-02",
-      "summary": "Discovery Loop, a public benefit corporation co-founded by Jeff Dean, Sanjay Ghemawat, Quoc Le and Oriol Vinyals, raised $1.2 billion in seed funding led by Radical Ventures and Khosla Ventures, with Alphabet and others participating. No valuation was disclosed, and the company has not said what it will sell. It says it plans to use AI to run research experiments whose outputs could become products, and has shown early results to a few companies. It also claims to have built its own infrastructure from scratch with agents and that agents improve its tools and models. Dean's claim that the team is at least ten times as productive per person is self-reported and unverified.",
-      "whyItMatters": "It signals investor appetite for agent-driven research and engineering. Treat productivity multipliers as vendor claims, and when customers cite them, ask what was measured and over what baseline."
     }
   ],
   "quiz": [
@@ -80,10 +90,10 @@
       "conceptId": "managed-on-prem-shared-responsibility",
       "question": "A bank says it cannot send data off site. How does the on-premises Claude offering change what you tell them?",
       "choices": [
-        "The hardware runs in their facility but is operated by AWS, so they must still evaluate the isolation claims and who can access what",
-        "They now operate and patch the whole model stack themselves, so AWS has no operational role",
-        "Data stays on site, so isolation of prompts from AWS is automatic and needs no review",
-        "The model weights are handed over to the bank, so it can modify and retrain them"
+        "AWS still operates the on-site hardware, so they must still weigh the isolation claims and who can access what",
+        "They now run and patch the entire model stack themselves, leaving AWS with no operational role in the deployment",
+        "Data stays in their building, so isolation of prompts from AWS and the model provider is automatic and needs no review",
+        "The model weights are handed over to the bank, which can then modify, fine-tune and retrain them on its own data"
       ],
       "answer": 0,
       "explanation": "The customer provides power and space while AWS provides and manages the rest, with isolation claims coming from AWS. So data residency is addressed, but the trust boundary still needs scrutiny."
@@ -91,55 +101,55 @@
     {
       "id": "q2",
       "articleId": "a2",
-      "conceptId": "destination-bound-credentials",
-      "question": "What design change best prevents the type of key leak found in Docker Sandboxes?",
+      "conceptId": "adaptive-probing-defense",
+      "question": "An AI agent probed a company's URL-fetching features through disposable accounts. Which defense best fits what Perplexity described?",
       "choices": [
-        "Rotating the API key daily so a stolen key expires quickly",
-        "Bind each credential to specific approved destinations and re-check them on every injection, not just the service",
-        "Logging every allowed connection so reviewers can read the policy log",
-        "Approving a third-party kit once and trusting its later updates"
+        "Rate limit each IP address, since a single noisy source is the usual sign of automated probing",
+        "Block metadata-service access, scope credentials narrowly, and flag new accounts by behavior",
+        "Rely on a bigger model to read every incoming request and judge the intent behind each one",
+        "Treat the agent's own logs as proof of exactly which other companies were breached and how badly"
       ],
       "answer": 1,
-      "explanation": "The flaw was that approval was checked against the service, not the destination, so an update could redirect the key. Binding credentials to destinations closes that gap; logs showed only an allowed connection."
+      "explanation": "The attacker rotated hundreds of proxies and 40 accounts, so single-IP limits fail. Blocking metadata access and scoping credentials limits SSRF damage, and behavior flags caught it. The other-company details came from agent logs that may overstate harm."
     },
     {
       "id": "q3",
       "articleId": "a4",
-      "conceptId": "benchmark-usage-correlation",
-      "question": "A customer says benchmark gains prove which teams will adopt a stronger model. What does OpenAI's analysis support?",
+      "conceptId": "destination-bound-credentials",
+      "question": "What design change best prevents the type of key leak found in Docker Sandboxes?",
       "choices": [
-        "Benchmark gains fully determine adoption, so pilots are unnecessary",
-        "Technical roles never use reasoning models, so benchmarks matter only for administrative teams",
-        "Usage shifts did not depend on capability, so model choice is irrelevant",
-        "Benchmarks give a weak signal for where usage may grow, so validate on the team's own tasks"
+        "Rotate the API key daily, so that any stolen key expires within a day and does little harm",
+        "Log every allowed connection so reviewers can later spot suspicious destinations in the policy log",
+        "Approve a third-party kit once and then trust its later updates, since the first review covered it",
+        "Bind each credential to approved destinations and re-check on every use, not just the service"
       ],
       "answer": 3,
-      "explanation": "The correlation was modest at 0.34, and the authors caution that benchmark tasks are self-contained while real work is open-ended."
+      "explanation": "The flaw was that approval was checked against the service, not the destination, so an update could redirect the key. Binding credentials to destinations closes that gap; logs showed only an allowed connection."
     },
     {
       "id": "q4",
-      "articleId": "a3",
-      "conceptId": "ai-attribution-uncertainty",
-      "question": "Canada says its permit system was breached by attackers who 'appear to' use AI tools. How should you treat this with a customer?",
+      "articleId": "a5",
+      "conceptId": "benchmark-usage-correlation",
+      "question": "A customer says benchmark gains prove which teams will adopt a stronger model. What does OpenAI's analysis support?",
       "choices": [
-        "As proof that AI agents now run fully autonomous attacks, so AI-specific defenses should replace existing ones",
-        "As irrelevant, since the government confirmed no data was taken",
-        "As an official characterization with few details; the practical response is stronger basics like patching, credential scope and logging",
-        "As confirmed by Italian and Swiss reports, which verify AI use in this case"
+        "Benchmark gains fully determine which teams adopt a stronger model, so customer pilots are unnecessary",
+        "Technical roles never use reasoning models, so benchmark results matter only for administrative teams",
+        "Benchmarks give only a weak signal for growth, so validate on the team's own tasks",
+        "Usage shifts did not depend on model capability at all, so model choice is irrelevant to adoption"
       ],
       "answer": 2,
-      "explanation": "The AI role is stated cautiously and without evidence, and data theft is unconfirmed. Other countries' reports do not directly confirm this case."
+      "explanation": "The correlation was modest at 0.34, and the authors caution that benchmark tasks are self-contained while real work is open-ended."
     },
     {
       "id": "q5",
-      "articleId": "a5",
+      "articleId": "a7",
       "conceptId": "testimony-versus-prior-claims",
       "question": "How should you read reports of Huang's closed-door testimony, given no transcript is public?",
       "choices": [
-        "Every reported detail is established fact, including the Vance claim",
-        "Huang's reported admission of some diversion conflicts with his earlier claim, but quantity and the Vance claim remain unresolved or single-sourced",
-        "Huang's prepared remarks settle that no chips reached China",
-        "The hearing shows that export controls are now repealed"
+        "Every reported detail is established fact, including the claim about the Vice President calling Nvidia's board",
+        "The reported diversion admission conflicts with his 2025 claim, but scale and the Vance call stay unresolved",
+        "His prepared remarks settle the matter, since they say Nvidia never knowingly sold chips to diverters",
+        "The hearing shows that export controls on advanced chips to China have effectively been repealed by Congress"
       ],
       "answer": 1,
       "explanation": "Accounts come from lawmakers and readouts. The diversion admission contradicts the 2025 statement, but scale is unknown and the Vance claim rests on one lawmaker."
