@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "date": "2026-12-03",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "ai",
+      "title": "OpenAI reverses its planned Cursor cutoff after a new deal with SpaceX",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
+      "publishedOn": "2026-12-02",
+      "summary": "OpenAI announced it had reversed its plan to cut off Cursor, the coding product SpaceX bought for a reported $60 billion in August. OpenAI had said access would end on November 12 because of the acquisition, then pushed that date back. Under a new agreement, its models stay available in the product, now called Grok Build, and access to its Astra models will widen to more developers and businesses. OpenAI says the deal adds stronger protections on how its models and their outputs may be used. No financial terms were disclosed. TechCrunch's reading, which neither company has confirmed, is that OpenAI did not want to give up a popular coding tool while pursuing revenue growth ahead of an IPO.",
+      "whyItMatters": "A model vendor can restrict or restore access to a product built on it when ownership changes, so dependence on one provider is a business risk and not only a technical one. With customers, ask which products depend on a single model, what the contract says about a change of control, and whether the application can swap providers without a rewrite."
+    },
+    {
+      "id": "a2",
+      "topic": "ai",
+      "title": "Jeff Dean's new startup Discovery Loop raises a $1.2 billion seed round",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "publishedOn": "2026-12-02",
+      "summary": "Jeff Dean, who left Google in August, announced Discovery Loop with a $1.2 billion seed round led by Radical Ventures and Khosla Ventures, with Alphabet among the participants. His co-founders include Sanjay Ghemawat, Quoc Le and Oriol Vinyals. The company is a public benefit corporation with 43 staff and no announced product. TechCrunch infers it will use AI to run research experiments whose results could become products. Dean says the team built its own version control, file system and cluster scheduler, that agents improve those tools automatically, and that each person is at least ten times as productive as elsewhere. Those productivity figures are his claims, with no metrics given.",
+      "whyItMatters": "Capital is flowing to teams that treat agents as part of their own engineering process, not only as a product feature. Treat the ten-times claim as unverified. When a customer cites a similar gain, ask what was measured and against what baseline, and look for where agent-built tooling still needs human review."
+    },
+    {
+      "id": "a3",
+      "topic": "ai",
+      "title": "AI legal startup Manifest buys a New York immigration law firm",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/",
+      "publishedOn": "2026-12-02",
+      "summary": "Manifest, a New York AI legal company, announced that it acquired DiRaimondo & Schroeder, a 14-year-old immigration law firm. The firm's staff will join Manifest Law, which runs on Manifest OS, software that automates administrative work. Manifest calls the deal the first AI-native law firm roll-up in the U.S. and says the founding partners turned down a larger private equity offer. An unnamed source put the price near $5 million, mostly in equity; that figure is unverified. The article notes similar moves already exist, including Lawhive in the U.K. and the Sequoia-backed firm Crosby. The suggestion that this starts a wider roll-up trend is the reporter's inference.",
+      "whyItMatters": "Some AI companies now buy service businesses and run them on their own software instead of selling tools to them. That changes competition for professional-services customers and puts regulated work under AI-run operations. A customer in services may ask whether to buy tooling or be disrupted; a useful reply starts with which tasks are routine enough to automate and who stays accountable."
+    },
+    {
+      "id": "a4",
+      "topic": "economics",
+      "title": "South Korea's exports double in November as chip shipments surge",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/01/south-korea-exports-double-as-chip-shipments-surge-265percent.html",
+      "publishedOn": "2026-12-01",
+      "summary": "South Korea's exports rose 100.2% from a year earlier to a record $121.64 billion in November, following a 93.9% rise in October. Semiconductors accounted for more than half of that, up 264.9% to $62.98 billion. The trade ministry credited strong demand for high-bandwidth memory and enterprise solid-state drives for data centers, which kept memory prices elevated. Electrical equipment, steel and machinery also grew, partly on AI infrastructure spending. Shipments to the U.S. and China both rose by more than 150%. Imports rose 42.4%, leaving a $48.61 billion surplus, and the president has pledged to nearly double spending on chips, physical AI and data centers in 2027.",
+      "whyItMatters": "Memory is a bottleneck and its prices are elevated, so the cost of AI infrastructure may stay high or rise, and one country's trade figures now track the AI build-out. When customers budget for GPUs, inference or on-prem hardware, plan for tight supply and price risk instead of assuming steady declines."
+    },
+    {
+      "id": "a5",
+      "topic": "economics",
+      "title": "Report: immigration crackdown is trimming U.S. growth and shrinking the workforce",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/01/trump-immigration-gdp-population-growth.html",
+      "publishedOn": "2026-12-01",
+      "summary": "Researchers at the Brookings Institution and the American Enterprise Institute estimate that lower immigration will cut U.S. GDP growth by about 0.2 percentage points in 2026, after roughly 0.15 points in 2025, and may keep weighing on growth in 2027 and 2028. They say that is probably an understatement because it leaves out longer-term fiscal and productivity benefits. They project net migration was negative in 2025 and 2026, which could shrink the population for the first time in World Bank data going back to 1961. The monthly job gains needed to hold unemployment steady have fallen from about 190,000 in 2024 to a much lower level, so weak payroll numbers may mean less than they used to.",
+      "whyItMatters": "These are researchers' estimates and the policy is contested, but a smaller labor pool affects hiring plans, wages and consumer demand. Customers facing labor shortages may have a stronger case for automation, while slower headline job growth no longer reliably signals a weakening economy."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "provider-change-of-control-risk",
+      "question": "A customer's coding product is built entirely on one vendor's models, and the product's owner has just been acquired by a company that competes with that vendor. What is the most useful lesson from the OpenAI and Cursor episode?",
+      "choices": [
+        "Check change-of-control terms and keep the option to switch providers, since access can be restricted after a sale.",
+        "Expect the vendor to withdraw access quickly, so plan to migrate off that vendor's models before the acquisition closes.",
+        "Assume the vendor will keep supporting the product once usage is large, because popular products are rarely cut off by vendors.",
+        "Rely on the acquirer's own models as a replacement, since owners of acquired products can usually substitute them without losing quality."
+      ],
+      "answer": 0,
+      "explanation": "OpenAI announced a cutoff after the acquisition, delayed it, then reversed it after a new deal. Access was uncertain for months, so contracts and portability matter. Neither immediate exit nor assuming continuity is supported."
+    },
+    {
+      "id": "q2",
+      "articleId": "a2",
+      "conceptId": "unverified-productivity-claims",
+      "question": "A customer's vendor says its AI-assisted team is ten times as productive per person, as Dean says of Discovery Loop. What is the best way to respond?",
+      "choices": [
+        "Take it as a sign the team has strong engineers, since small elite teams commonly reach such gains when starting fresh.",
+        "Ask what was measured and against what baseline, because the figure came from the founder without published metrics.",
+        "Treat it as likely true given the funding, since a $1.2 billion round suggests investors verified the claim.",
+        "Discount it because building in-house infrastructure usually slows teams down, which contradicts any productivity gain."
+      ],
+      "answer": 1,
+      "explanation": "The ten-times figure is Dean's own claim with unspecified metrics. Funding shows investor confidence in the team, not a verified measurement, so asking about method and baseline is the right response."
+    },
+    {
+      "id": "q3",
+      "articleId": "a3",
+      "conceptId": "ai-run-services-firm",
+      "question": "Why might an AI company buying a law firm matter to a professional-services customer more than another legal software launch?",
+      "choices": [
+        "It shows legal software vendors will stop selling to law firms, since they now plan to acquire each firm they currently serve.",
+        "It shows an AI company can compete in the service itself, running the firm on its own software and owning the work.",
+        "It shows regulators have approved AI-run legal practice nationwide, which removes the compliance concerns for similar firms.",
+        "It shows private equity buyers have lost interest in professional firms, because AI companies can now outbid them on price."
+      ],
+      "answer": 1,
+      "explanation": "Manifest runs the acquired firm on its own software, so it competes in the service itself instead of selling a tool. The article says nothing about nationwide approval, vendors abandoning sales, or PE retreat."
+    },
+    {
+      "id": "q4",
+      "articleId": "a4",
+      "conceptId": "memory-bottleneck-pricing",
+      "question": "South Korea's chip exports tripled in part because memory prices stayed elevated on data center demand. What should this change in a customer's AI infrastructure plan?",
+      "choices": [
+        "Move all workloads to the cloud, since memory price changes affect only buyers of on-prem hardware and never hosted services.",
+        "Cut model usage until prices fall, since elevated memory prices make most new AI deployments uneconomic for now.",
+        "Budget for tight supply and possible price increases in hardware and inference, instead of assuming costs will keep falling.",
+        "Expect prices to fall soon because record export volumes signal that supply is catching up with demand."
+      ],
+      "answer": 2,
+      "explanation": "Elevated memory prices reflect demand outrunning supply for high-bandwidth memory and server drives, which can pass through to cloud and hardware costs. Record export values here reflect price and demand, not easing supply."
+    },
+    {
+      "id": "q5",
+      "articleId": "a5",
+      "conceptId": "job-breakeven-shift",
+      "question": "The report says the monthly jobs needed to hold unemployment steady has fallen sharply. How should that change how a business reads a weak payroll report?",
+      "choices": [
+        "Weak payroll growth is a stronger recession signal than before, because fewer workers are available to fill jobs.",
+        "Weak payroll growth is now meaningless, because slower population growth removes any link between jobs and the economy.",
+        "Weak payroll growth should be read against a lower breakeven, so the same number may indicate less slack than it used to.",
+        "Weak payroll growth shows consumer demand is rising, because fewer workers means higher wages per person."
+      ],
+      "answer": 2,
+      "explanation": "With fewer new workers entering, fewer jobs are needed to keep unemployment flat, so a modest payroll number can coexist with a stable labor market. It still carries information; it just needs a lower benchmark."
+    }
+  ]
+}
