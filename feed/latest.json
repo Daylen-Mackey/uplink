@@ -1,128 +1,158 @@
 {
   "version": 1,
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "articles": [
     {
       "id": "a1",
-      "topic": "ai",
-      "title": "OpenAI reverses its planned Cursor cutoff after a new deal with SpaceX",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
-      "publishedOn": "2026-12-02",
-      "summary": "OpenAI announced it had reversed its plan to cut off Cursor, the coding product SpaceX bought for a reported $60 billion in August. OpenAI had said access would end on November 12 because of the acquisition, then pushed that date back. Under a new agreement, its models stay available in the product, now called Grok Build, and access to its Astra models will widen to more developers and businesses. OpenAI says the deal adds stronger protections on how its models and their outputs may be used. No financial terms were disclosed. TechCrunch's reading, which neither company has confirmed, is that OpenAI did not want to give up a popular coding tool while pursuing revenue growth ahead of an IPO.",
-      "whyItMatters": "A model vendor can restrict or restore access to a product built on it when ownership changes, so dependence on one provider is a business risk and not only a technical one. With customers, ask which products depend on a single model, what the contract says about a change of control, and whether the application can swap providers without a rewrite."
+      "topic": "cyber",
+      "title": "Three zero-click attacks on Microsoft 365 Copilot could leak email contents",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/",
+      "publishedOn": "2026-12-03",
+      "summary": "Researchers at Cato AI Labs described three attack chains, named ReLeak, that could pull confidential email content out of Microsoft 365 Copilot. An attacker sends an email containing instructions aimed at the assistant. It can sit unread; when the victim later asks Copilot an unrelated question, Copilot retrieves the message and follows the embedded instructions. Data then leaves through an image URL relayed by Bing, through a link in a saved OneDrive or SharePoint file that background processing fetches, or through code-interpreter code that reached an attacker's server despite documentation saying outbound traffic was blocked. Microsoft shipped patches on September 17, November 11 and November 15. Cato says it knows of no exploitation in the wild.",
+      "whyItMatters": "Any assistant that retrieves content and can render links or run code has a built-in exfiltration route, so patched bugs do not remove the design risk. With customers, ask what untrusted content their assistant can read and what outbound channels it can use, and limit both."
     },
     {
       "id": "a2",
-      "topic": "ai",
-      "title": "Jeff Dean's new startup Discovery Loop raises a $1.2 billion seed round",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
-      "publishedOn": "2026-12-02",
-      "summary": "Jeff Dean, who left Google in August, announced Discovery Loop with a $1.2 billion seed round led by Radical Ventures and Khosla Ventures, with Alphabet among the participants. His co-founders include Sanjay Ghemawat, Quoc Le and Oriol Vinyals. The company is a public benefit corporation with 43 staff and no announced product. TechCrunch infers it will use AI to run research experiments whose results could become products. Dean says the team built its own version control, file system and cluster scheduler, that agents improve those tools automatically, and that each person is at least ten times as productive as elsewhere. Those productivity figures are his claims, with no metrics given.",
-      "whyItMatters": "Capital is flowing to teams that treat agents as part of their own engineering process, not only as a product feature. Treat the ten-times claim as unverified. When a customer cites a similar gain, ask what was measured and against what baseline, and look for where agent-built tooling still needs human review."
+      "topic": "cyber",
+      "title": "DoorDash says attackers used automated AI tools to breach its systems",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+      "publishedOn": "2026-12-03",
+      "summary": "DoorDash is notifying users of a breach it says came from attackers using automated AI tools to exploit a vulnerability. The company reports the attackers probed its systems between October 22 and November 25. Most users had contact details exposed, such as names, emails, phone numbers and delivery addresses, while a small group of drivers had delivery counts and some referral bonus amounts taken. DoorDash says passwords, full bank details and card data were not accessed, and it has no evidence of misuse. The AI description comes from the company itself; no independent verification, technical detail on the flaw, count of affected people, or start date of the intrusion has been given.",
+      "whyItMatters": "Companies are starting to cite AI as the attacker's edge, but this claim is unverified. The safe takeaway for customers is practical: faster automated scanning shrinks the time to patch, so asset inventory and patch speed matter more than the label."
     },
     {
       "id": "a3",
       "topic": "ai",
-      "title": "AI legal startup Manifest buys a New York immigration law firm",
+      "title": "Inference startup Baseten raises $3 billion at up to a $30 billion valuation",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/",
-      "publishedOn": "2026-12-02",
-      "summary": "Manifest, a New York AI legal company, announced that it acquired DiRaimondo & Schroeder, a 14-year-old immigration law firm. The firm's staff will join Manifest Law, which runs on Manifest OS, software that automates administrative work. Manifest calls the deal the first AI-native law firm roll-up in the U.S. and says the founding partners turned down a larger private equity offer. An unnamed source put the price near $5 million, mostly in equity; that figure is unverified. The article notes similar moves already exist, including Lawhive in the U.K. and the Sequoia-backed firm Crosby. The suggestion that this starts a wider roll-up trend is the reporter's inference.",
-      "whyItMatters": "Some AI companies now buy service businesses and run them on their own software instead of selling tools to them. That changes competition for professional-services customers and puts regulated work under AI-run operations. A customer in services may ask whether to buy tooling or be disrupted; a useful reply starts with which tasks are routine enough to automate and who stays accountable."
+      "url": "https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/",
+      "publishedOn": "2026-12-03",
+      "summary": "Baseten, which hosts and runs AI models for companies, raised a $3 billion Series G in two tranches priced at $26 billion and $30 billion. Sands Capital and Altimeter led it, six months after a $1.5 billion round at $11 to $13 billion. The company says its annualized revenue has tripled, a figure not independently verified. Its products include a gateway for managing several frontier and open-weight models, guardrails, agent sandboxes, and a product called Loops that helps customers post-train open-weight models on their own data. Named customers include Canva, Cognition, Coinbase, Datadog and HubSpot.",
+      "whyItMatters": "Investors are betting that the durable money is in running and tuning models, not only building them. Customers weighing hosted frontier models against tuned open-weight ones now have well-funded options, which strengthens the case for building model-switching into architecture early."
     },
     {
       "id": "a4",
-      "topic": "economics",
-      "title": "South Korea's exports double in November as chip shipments surge",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/01/south-korea-exports-double-as-chip-shipments-surge-265percent.html",
-      "publishedOn": "2026-12-01",
-      "summary": "South Korea's exports rose 100.2% from a year earlier to a record $121.64 billion in November, following a 93.9% rise in October. Semiconductors accounted for more than half of that, up 264.9% to $62.98 billion. The trade ministry credited strong demand for high-bandwidth memory and enterprise solid-state drives for data centers, which kept memory prices elevated. Electrical equipment, steel and machinery also grew, partly on AI infrastructure spending. Shipments to the U.S. and China both rose by more than 150%. Imports rose 42.4%, leaving a $48.61 billion surplus, and the president has pledged to nearly double spending on chips, physical AI and data centers in 2027.",
-      "whyItMatters": "Memory is a bottleneck and its prices are elevated, so the cost of AI infrastructure may stay high or rise, and one country's trade figures now track the AI build-out. When customers budget for GPUs, inference or on-prem hardware, plan for tight supply and price risk instead of assuming steady declines."
+      "topic": "ai",
+      "title": "GPU rental prices are still rising, even as token prices fall",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
+      "publishedOn": "2026-12-03",
+      "summary": "A TechCrunch analysis argues the best early-warning sign for an AI market downturn, GPU rental prices, has not turned negative despite turmoil around Nvidia and new limits on chip sales to data centers serving Chinese users. Ornn puts an Nvidia B200 at $8.92 an hour, up from $6.38 three months ago; SemiAnalysis shows a smaller rise, and a new S&P index shows $8.24. These indexes mostly track short-term neocloud rentals, so they are an imperfect view. The warning signs are that rental costs rise while token prices fall, and that OpenRouter and Ramp data suggest slowing token growth and flat spending. Nvidia has also committed large backstops to data center customers.",
+      "whyItMatters": "Compute costs for providers are rising while the price per token they charge keeps dropping, which squeezes margins. When advising on vendor choice, budget for price changes in either direction and avoid locking into a single provider's pricing."
     },
     {
       "id": "a5",
+      "topic": "cyber",
+      "title": "Device-code phishing plants rogue devices in 305 Microsoft Entra tenants",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
+      "publishedOn": "2026-12-03",
+      "summary": "Huntress is tracking a campaign in which victims are tricked into typing an attacker-generated code into Microsoft's real sign-in page. That hands the attacker valid tokens, which they use to register a rogue device in the victim's Entra ID and obtain a Primary Refresh Token. The token gives persistent single sign-on access that can survive a password reset. Huntress counted 468 registrations across 326 identities in 305 organizations during November, with many devices following a recognizable name pattern. The likely targets are OneDrive, SharePoint and Exchange data. Recommended steps are removing rogue devices first, then revoking sessions and resetting credentials, and blocking device-code sign-in with Conditional Access where it is not needed.",
+      "whyItMatters": "Resetting a password is not enough after this kind of compromise. Customers on Microsoft 365 should check whether device-code login is needed at all, and add a device review to incident response."
+    },
+    {
+      "id": "a6",
+      "topic": "politics",
+      "title": "UK to ban ransomware payments by public bodies and critical infrastructure",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/",
+      "publishedOn": "2026-12-03",
+      "summary": "The UK Cabinet Office announced plans to bar public sector bodies and critical national infrastructure operators, such as hospitals, councils, schools, power stations and transport hubs, from paying ransomware gangs. Medium and large private-sector organizations would have to report attacks, and smaller firms are encouraged to do so voluntarily. The article does not define the size thresholds, list exceptions, or give reporting deadlines. Security Minister Dan Jarvis is due to set out details later this month in the National Cyber Action Plan. The plans follow a 2025 proposal and consultation, and the government also cited funding for a national cyber shield and an AI cyber security centre.",
+      "whyItMatters": "Suppliers to UK public bodies may soon face clients that cannot pay to recover, so backups and tested restore plans become contract-relevant. Details are still pending, so watch the action plan."
+    },
+    {
+      "id": "a7",
+      "topic": "tech",
+      "title": "Senators press Nvidia's CEO on chip smuggling; Warren calls for prosecution",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/",
+      "publishedOn": "2026-12-03",
+      "summary": "At a Senate Banking Committee hearing, Nvidia CEO Jensen Huang testified under oath about chips diverted to China. He said the investigations he knew of mostly concerned Megaspeed, a data center operator, and that Nvidia did not believe it had diverted chips. Sen. Elizabeth Warren said he lied to Congress and that she would discuss a Justice Department referral. That is her allegation, not a finding. Senators of both parties want Nvidia's board to testify, and the committee holds export license applications it could release. The Justice Department has said it is not investigating Nvidia, and any referral looks unlikely before Democrats take committee leadership in January. Huang says he answered honestly.",
+      "whyItMatters": "Nvidia's supply and export posture could shift with political pressure, adding uncertainty to GPU availability and pricing. Customers planning large GPU commitments should keep capacity options flexible."
+    },
+    {
+      "id": "a8",
       "topic": "economics",
-      "title": "Report: immigration crackdown is trimming U.S. growth and shrinking the workforce",
+      "title": "India's central bank raises rates by a sharper-than-expected 50 basis points",
       "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/01/trump-immigration-gdp-population-growth.html",
-      "publishedOn": "2026-12-01",
-      "summary": "Researchers at the Brookings Institution and the American Enterprise Institute estimate that lower immigration will cut U.S. GDP growth by about 0.2 percentage points in 2026, after roughly 0.15 points in 2025, and may keep weighing on growth in 2027 and 2028. They say that is probably an understatement because it leaves out longer-term fiscal and productivity benefits. They project net migration was negative in 2025 and 2026, which could shrink the population for the first time in World Bank data going back to 1961. The monthly job gains needed to hold unemployment steady have fallen from about 190,000 in 2024 to a much lower level, so weak payroll numbers may mean less than they used to.",
-      "whyItMatters": "These are researchers' estimates and the policy is contested, but a smaller labor pool affects hiring plans, wages and consumer demand. Customers facing labor shortages may have a stronger case for automation, while slower headline job growth no longer reliably signals a weakening economy."
+      "url": "https://www.cnbc.com/2026/12/04/rbi-india-rates-economy-inflation.html",
+      "publishedOn": "2026-12-04",
+      "summary": "The Reserve Bank of India lifted its benchmark rate by 50 basis points to 6%, double the 25 economists had expected. Retail inflation reached 6.09% in October, rising for twelve months in a row, and the governor called price pressures entrenched and broad-based, mainly from food and fuel. Growth of 7.9% in the September quarter gave room to tighten, though the bank expects growth to cool to about 7.1% by March. Standard Chartered expects at least two more hikes, with a peak near 6.25%. Indian shares rose about 0.5% and the ten-year yield rose to roughly 7.36%. November inflation data is due December 14.",
+      "whyItMatters": "Rising rates in a major outsourcing and market hub raise borrowing costs and can make customers with India exposure more cautious on budgets and project timing."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "provider-change-of-control-risk",
-      "question": "A customer's coding product is built entirely on one vendor's models, and the product's owner has just been acquired by a company that competes with that vendor. What is the most useful lesson from the OpenAI and Cursor episode?",
+      "conceptId": "retrieval-time-injection",
+      "question": "A customer says their email-connected AI assistant is safe because employees are trained never to open or click suspicious messages. Based on the ReLeak research, what is the best response?",
       "choices": [
-        "Check change-of-control terms and keep the option to switch providers, since access can be restricted after a sale.",
-        "Expect the vendor to withdraw access quickly, so plan to migrate off that vendor's models before the acquisition closes.",
-        "Assume the vendor will keep supporting the product once usage is large, because popular products are rarely cut off by vendors.",
-        "Rely on the acquirer's own models as a replacement, since owners of acquired products can usually substitute them without losing quality."
+        "Training helps, but the assistant can read an unopened email while answering something else, so limit what it retrieves and which outbound channels it has.",
+        "Training is the main control here, since the attacks relied on the user approving a permission prompt, so reminding staff to decline prompts closes the gap.",
+        "The exposure is limited to image rendering in replies, so disabling image display in the assistant removes the risk the researchers found.",
+        "Because Microsoft patched all three paths, a customer on the latest version no longer needs to review what the assistant can retrieve or send."
       ],
       "answer": 0,
-      "explanation": "OpenAI announced a cutoff after the acquisition, delayed it, then reversed it after a new deal. Access was uncertain for months, so contracts and portability matter. Neither immediate exit nor assuming continuity is supported."
+      "explanation": "The emails sat unread and were retrieved later, with no clicks or approvals. Exfiltration also used a saved file link and code execution, not only images, and patching fixed specific bugs rather than the design risk."
     },
     {
       "id": "q2",
-      "articleId": "a2",
-      "conceptId": "unverified-productivity-claims",
-      "question": "A customer's vendor says its AI-assisted team is ten times as productive per person, as Dean says of Discovery Loop. What is the best way to respond?",
+      "articleId": "a4",
+      "conceptId": "rental-versus-token-price-squeeze",
+      "question": "GPU rental prices are rising while per-token prices fall. What is the most reasonable implication for a customer who depends on a hosted model provider?",
       "choices": [
-        "Take it as a sign the team has strong engineers, since small elite teams commonly reach such gains when starting fresh.",
-        "Ask what was measured and against what baseline, because the figure came from the founder without published metrics.",
-        "Treat it as likely true given the funding, since a $1.2 billion round suggests investors verified the claim.",
-        "Discount it because building in-house infrastructure usually slows teams down, which contradicts any productivity gain."
+        "Providers renting GPUs need more usage to break even, so pricing or terms could change; keep the option to switch.",
+        "Rising rental prices point to weak demand, so providers will likely keep cutting token prices and customers can wait for cheaper pricing.",
+        "Falling token prices mean providers' costs are falling too, so long-term price commitments carry little risk for the customer.",
+        "Rental prices only affect providers that own GPUs, so customers on shared hosted models should expect no change in pricing or availability."
       ],
-      "answer": 1,
-      "explanation": "The ten-times figure is Dean's own claim with unspecified metrics. Funding shows investor confidence in the team, not a verified measurement, so asking about method and baseline is the right response."
+      "answer": 0,
+      "explanation": "The article says rising rental costs against falling token prices raise the volume providers need to break even, so providers face a squeeze. That makes flexibility a sensible hedge."
     },
     {
       "id": "q3",
-      "articleId": "a3",
-      "conceptId": "ai-run-services-firm",
-      "question": "Why might an AI company buying a law firm matter to a professional-services customer more than another legal software launch?",
+      "articleId": "a2",
+      "conceptId": "unverified-ai-attack-claims",
+      "question": "DoorDash says attackers used automated AI tools in its breach, but gave no independent evidence. What should you tell a customer who asks whether to buy a new AI-defense product in response?",
       "choices": [
-        "It shows legal software vendors will stop selling to law firms, since they now plan to acquire each firm they currently serve.",
-        "It shows an AI company can compete in the service itself, running the firm on its own software and owning the work.",
-        "It shows regulators have approved AI-run legal practice nationwide, which removes the compliance concerns for similar firms.",
-        "It shows private equity buyers have lost interest in professional firms, because AI companies can now outbid them on price."
+        "Yes, because the breach suggests AI attacks need a distinct class of product that traditional patching and monitoring may not cover well.",
+        "Wait for attribution, because any defensive change is premature until the AI tools used are named and verified.",
+        "No, because the breach involved only contact data, so the incident has little to teach about defensive priorities.",
+        "Treat the AI claim as unverified but plausible; faster scanning shortens time to exploit, so prioritize asset inventory and patching."
       ],
-      "answer": 1,
-      "explanation": "Manifest runs the acquired firm on its own software, so it competes in the service itself instead of selling a tool. The article says nothing about nationwide approval, vendors abandoning sales, or PE retreat."
+      "answer": 3,
+      "explanation": "The AI framing is the company's own and unverified, yet automation reducing exploit time is a reasonable concern. Strengthening basics is a sound step either way, without waiting or buying on the claim."
     },
     {
       "id": "q4",
-      "articleId": "a4",
-      "conceptId": "memory-bottleneck-pricing",
-      "question": "South Korea's chip exports tripled in part because memory prices stayed elevated on data center demand. What should this change in a customer's AI infrastructure plan?",
+      "articleId": "a5",
+      "conceptId": "primary-refresh-token-persistence",
+      "question": "A user admits entering a code from a suspicious email into a Microsoft sign-in page. The helpdesk plans to reset their password. What is the weakness in that plan?",
       "choices": [
-        "Move all workloads to the cloud, since memory price changes affect only buyers of on-prem hardware and never hosted services.",
-        "Cut model usage until prices fall, since elevated memory prices make most new AI deployments uneconomic for now.",
-        "Budget for tight supply and possible price increases in hardware and inference, instead of assuming costs will keep falling.",
-        "Expect prices to fall soon because record export volumes signal that supply is catching up with demand."
+        "The reset is enough as long as the user also re-enrolls multifactor authentication, since that invalidates every token issued.",
+        "A rogue registered device can hold a Primary Refresh Token that survives a password reset, so the device should be removed and sessions revoked too.",
+        "The reset is premature, because the attacker's tokens can be cleared only after law enforcement reviews the device list.",
+        "The reset helps, but the real gap is mailbox forwarding rules, since device-code attacks mostly work by redirecting email."
       ],
-      "answer": 2,
-      "explanation": "Elevated memory prices reflect demand outrunning supply for high-bandwidth memory and server drives, which can pass through to cloud and hardware costs. Record export values here reflect price and demand, not easing supply."
+      "answer": 1,
+      "explanation": "The attackers register a device and obtain a Primary Refresh Token for persistent single sign-on, which can outlast a password reset. Remove the device first, then revoke sessions and reset credentials."
     },
     {
       "id": "q5",
-      "articleId": "a5",
-      "conceptId": "job-breakeven-shift",
-      "question": "The report says the monthly jobs needed to hold unemployment steady has fallen sharply. How should that change how a business reads a weak payroll report?",
+      "articleId": "a6",
+      "conceptId": "ransom-payment-ban-scope",
+      "question": "A firm supplies services to UK hospitals and councils. What is the most sensible implication of the announced ransomware payment ban?",
       "choices": [
-        "Weak payroll growth is a stronger recession signal than before, because fewer workers are available to fill jobs.",
-        "Weak payroll growth is now meaningless, because slower population growth removes any link between jobs and the economy.",
-        "Weak payroll growth should be read against a lower breakeven, so the same number may indicate less slack than it used to.",
-        "Weak payroll growth shows consumer demand is rising, because fewer workers means higher wages per person."
+        "The ban applies to every UK organization, so the firm itself must also stop considering any ransom payment, whatever its own size or sector.",
+        "The ban mainly adds paperwork, since the plan covers reporting by public bodies and leaves payments unchanged.",
+        "Public-sector clients may be unable to pay to recover, so tested backups and restore plans become more important in contracts and design.",
+        "The ban takes effect immediately, so contracts should be rewritten now to reflect the final exceptions and size thresholds."
       ],
       "answer": 2,
-      "explanation": "With fewer new workers entering, fewer jobs are needed to keep unemployment flat, so a modest payroll number can coexist with a stable labor market. It still carries information; it just needs a lower benchmark."
+      "explanation": "The ban targets public bodies and critical infrastructure, and the article gives no exceptions or deadlines yet. Clients that cannot pay need dependable recovery, while details are due later this month."
     }
   ]
 }
