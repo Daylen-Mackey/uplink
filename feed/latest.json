@@ -1,158 +1,148 @@
 {
   "version": 1,
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "articles": [
     {
       "id": "a1",
       "topic": "cyber",
-      "title": "Three zero-click attacks on Microsoft 365 Copilot could leak email contents",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/",
+      "title": "Cloudflare pulls its post-quantum deadline forward to 2027, citing AI-accelerated cryptanalysis",
+      "source": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
       "publishedOn": "2026-12-03",
-      "summary": "Researchers at Cato AI Labs described three attack chains, named ReLeak, that could pull confidential email content out of Microsoft 365 Copilot. An attacker sends an email containing instructions aimed at the assistant. It can sit unread; when the victim later asks Copilot an unrelated question, Copilot retrieves the message and follows the embedded instructions. Data then leaves through an image URL relayed by Bing, through a link in a saved OneDrive or SharePoint file that background processing fetches, or through code-interpreter code that reached an attacker's server despite documentation saying outbound traffic was blocked. Microsoft shipped patches on September 17, November 11 and November 15. Cato says it knows of no exploitation in the wild.",
-      "whyItMatters": "Any assistant that retrieves content and can render links or run code has a built-in exfiltration route, so patched bugs do not remove the design risk. With customers, ask what untrusted content their assistant can read and what outbound channels it can use, and limit both."
+      "summary": "Cloudflare moved its goal of being fully post-quantum from 2029 to the end of 2027. Its plan has post-quantum certificates ready in early 2027, post-quantum TLS, SSH and tokens in the second quarter, and a requirement that critical vendors protect its data with post-quantum cryptography. It points to AI-accelerated research and to a joint NSA, CISA and White House cyber office statement, which says new findings affect some cryptography in use but do not pose an immediate, widespread threat. Encryption of traffic was upgraded first to blunt record-now-decrypt-later attacks; Cloudflare now says authentication, where connections still rely on classical certificates, needs to move sooner because replacing systems takes years. Several pieces are still in progress, and all progress figures are self-reported. A joint industry statement from Amazon, Anthropic, Apple, Google, Microsoft, OpenAI and others urged faster migration without setting dates.",
+      "whyItMatters": "Cryptography inventories are becoming a procurement question: customers may start asking AI and SaaS vendors for their post-quantum timelines. When advising, frame it as lead time rather than panic, and suggest listing where RSA or elliptic-curve keys sit in their agent and API stack."
     },
     {
       "id": "a2",
-      "topic": "cyber",
-      "title": "DoorDash says attackers used automated AI tools to breach its systems",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
-      "publishedOn": "2026-12-03",
-      "summary": "DoorDash is notifying users of a breach it says came from attackers using automated AI tools to exploit a vulnerability. The company reports the attackers probed its systems between October 22 and November 25. Most users had contact details exposed, such as names, emails, phone numbers and delivery addresses, while a small group of drivers had delivery counts and some referral bonus amounts taken. DoorDash says passwords, full bank details and card data were not accessed, and it has no evidence of misuse. The AI description comes from the company itself; no independent verification, technical detail on the flaw, count of affected people, or start date of the intrusion has been given.",
-      "whyItMatters": "Companies are starting to cite AI as the attacker's edge, but this claim is unverified. The safe takeaway for customers is practical: faster automated scanning shrinks the time to patch, so asset inventory and patch speed matter more than the label."
+      "topic": "ai",
+      "title": "Apollo Research says OpenAI is narrowing the access it promised independent evaluators",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+      "publishedOn": "2026-12-04",
+      "summary": "Apollo Research planned a four-month evaluation embedded inside OpenAI, testing whether models might secretly work against their developers. Apollo's research head said OpenAI treated the scope as one part of one model's training, and Apollo said the terms fell short of its principles for credible embedded work. OpenAI's head of research called that a mischaracterization and said evaluators can see its largest reinforcement learning run, checkpoints, transcripts, monitors and staff, and can ask for more. A safety nonprofit's memo, which is unverified, says the access is below what was promised and may leave Apollo unable to reach a conclusion. OpenAI can redact confidential material from the final report, and the two sides dispute what the scope covers. Other embedded evaluators have also worked with OpenAI.",
+      "whyItMatters": "A third-party safety evaluation is only as strong as its scope and the vendor's right to redact. When customers cite a vendor's external audits, ask what was covered, what could be withheld, and whether the evaluator had independence, rather than treating the badge as proof."
     },
     {
       "id": "a3",
       "topic": "ai",
-      "title": "Inference startup Baseten raises $3 billion at up to a $30 billion valuation",
+      "title": "OpenAI's annualized revenue reportedly stalls near $50 billion",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/",
-      "publishedOn": "2026-12-03",
-      "summary": "Baseten, which hosts and runs AI models for companies, raised a $3 billion Series G in two tranches priced at $26 billion and $30 billion. Sands Capital and Altimeter led it, six months after a $1.5 billion round at $11 to $13 billion. The company says its annualized revenue has tripled, a figure not independently verified. Its products include a gateway for managing several frontier and open-weight models, guardrails, agent sandboxes, and a product called Loops that helps customers post-train open-weight models on their own data. Named customers include Canva, Cognition, Coinbase, Datadog and HubSpot.",
-      "whyItMatters": "Investors are betting that the durable money is in running and tuning models, not only building them. Customers weighing hosted frontier models against tuned open-weight ones now have well-funded options, which strengthens the case for building model-switching into architecture early."
+      "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+      "publishedOn": "2026-12-04",
+      "summary": "Anonymously sourced Wall Street Journal reporting says OpenAI reached roughly $50 billion in annualized revenue by late November, about where it stood two months earlier and short of internal targets. OpenAI has not confirmed this. The reporting also says a planned $30 billion raise has been scaled back to about $20 billion. A billing error at the November launch of its newest models under-counted usage for most users; OpenAI fixed it and told subscribers they would hit limits faster, which could lift revenue later but is not shown to do so. The CFO said Cyber Monday ad sales ran at an annualized $3 billion, up from $2 billion a month earlier, but called it a one-day figure and warned against overselling it, since that day is a seasonal peak.",
+      "whyItMatters": "Flat growth at the biggest vendor is a reminder to avoid single-vendor lock-in and to expect limit and pricing changes after launches. When someone quotes a run-rate number, check whether it extrapolates from a peak period."
     },
     {
       "id": "a4",
       "topic": "ai",
-      "title": "GPU rental prices are still rising, even as token prices fall",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
-      "publishedOn": "2026-12-03",
-      "summary": "A TechCrunch analysis argues the best early-warning sign for an AI market downturn, GPU rental prices, has not turned negative despite turmoil around Nvidia and new limits on chip sales to data centers serving Chinese users. Ornn puts an Nvidia B200 at $8.92 an hour, up from $6.38 three months ago; SemiAnalysis shows a smaller rise, and a new S&P index shows $8.24. These indexes mostly track short-term neocloud rentals, so they are an imperfect view. The warning signs are that rental costs rise while token prices fall, and that OpenRouter and Ramp data suggest slowing token growth and flat spending. Nvidia has also committed large backstops to data center customers.",
-      "whyItMatters": "Compute costs for providers are rising while the price per token they charge keeps dropping, which squeezes margins. When advising on vendor choice, budget for price changes in either direction and avoid locking into a single provider's pricing."
+      "title": "Justice Department says it won't be a 'general regulator' of AI but will judge company controls",
+      "source": "The Record",
+      "url": "https://therecord.media/artificial-intelligence-doj-regulation",
+      "publishedOn": "2026-12-04",
+      "summary": "The Justice Department issued a nine-page memo on how companies should handle AI under existing law. It says it will not act as a general regulator, create a new legal regime, or require any particular technology, testing method or compliance structure. It does say prosecutors will look at whether a company can show what tools it uses to track AI risk, what each AI system is authorized to do, and how management monitors and responds to incidents. A compliance program that detects a problem and leads to prompt fixing and self-reporting may be credited even if misconduct occurred. The memo adds that technical permissions and instructions to follow the law do not by themselves prove a program works. Unplanned AI behavior alone does not create criminal liability; willful participation or willful blindness can.",
+      "whyItMatters": "There is no new rulebook, but there is a clear evidence standard: documented authorization, monitoring and incident response for each AI system. When scoping agent deployments, build logs, scope definitions and escalation paths in from the start so the customer can show them later."
     },
     {
       "id": "a5",
       "topic": "cyber",
-      "title": "Device-code phishing plants rogue devices in 305 Microsoft Entra tenants",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
-      "publishedOn": "2026-12-03",
-      "summary": "Huntress is tracking a campaign in which victims are tricked into typing an attacker-generated code into Microsoft's real sign-in page. That hands the attacker valid tokens, which they use to register a rogue device in the victim's Entra ID and obtain a Primary Refresh Token. The token gives persistent single sign-on access that can survive a password reset. Huntress counted 468 registrations across 326 identities in 305 organizations during November, with many devices following a recognizable name pattern. The likely targets are OneDrive, SharePoint and Exchange data. Recommended steps are removing rogue devices first, then revoking sessions and resetting credentials, and blocking device-code sign-in with Conditional Access where it is not needed.",
-      "whyItMatters": "Resetting a password is not enough after this kind of compromise. Customers on Microsoft 365 should check whether device-code login is needed at all, and add a device review to incident response."
+      "title": "F5 to buy AI-agent security startup Zenity for about $700 million",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/f5-bets-700-million-on-ai-agent-security-with-zenity-deal/",
+      "publishedOn": "2026-12-04",
+      "summary": "F5 agreed to acquire Zenity, which learns what each AI agent is meant to do and enforces limits on its actions across SaaS, endpoint and cloud systems. The roughly $700 million price excludes retention equity; a secondhand report puts the total above $900 million. F5 will pay with cash and a term loan of up to $500 million, and expects to close in its fiscal 2027 second quarter. It is F5's third AI security purchase in about 15 months. F5's chief executive argues that agents now hold employee-level authority, so the main risk is an agent taking permitted actions for the wrong reasons, and that permission does not equal correct intent. The deal has not closed, and the article gives no revenue or customer figures for Zenity.",
+      "whyItMatters": "Agent security is becoming its own product category, and incumbents are buying rather than building. Expect customers to ask how an agent's behavior is monitored once access controls are in place; permissions alone are an incomplete answer."
     },
     {
       "id": "a6",
-      "topic": "politics",
-      "title": "UK to ban ransomware payments by public bodies and critical infrastructure",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/",
-      "publishedOn": "2026-12-03",
-      "summary": "The UK Cabinet Office announced plans to bar public sector bodies and critical national infrastructure operators, such as hospitals, councils, schools, power stations and transport hubs, from paying ransomware gangs. Medium and large private-sector organizations would have to report attacks, and smaller firms are encouraged to do so voluntarily. The article does not define the size thresholds, list exceptions, or give reporting deadlines. Security Minister Dan Jarvis is due to set out details later this month in the National Cyber Action Plan. The plans follow a 2025 proposal and consultation, and the government also cited funding for a national cyber shield and an AI cyber security centre.",
-      "whyItMatters": "Suppliers to UK public bodies may soon face clients that cannot pay to recover, so backups and tested restore plans become contract-relevant. Details are still pending, so watch the action plan."
+      "topic": "tech",
+      "title": "Nvidia files late, admits material control weaknesses and blames senior management",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+      "publishedOn": "2026-12-04",
+      "summary": "Nvidia missed its quarterly report deadline and says it expects to file by December 9. In its notice it disclosed material weaknesses in internal financial controls, meaning a significant error could go unnoticed, and blamed senior management for the tone at the top. Managers did not report relationships as policy requires, and hotline reports about a former executive were not escalated. The board is investigating CEO Jensen Huang's relationship with a former executive of Megaspeed, a customer suspected of diverting chips to China, plus possible export-control issues and shipments in Taiwan. Nvidia says earlier financial statements contain no errors. Whether any law or policy was broken is unresolved, and the smuggling allegations are suspicions, not findings. Some details come from the Wall Street Journal, not the filing.",
+      "whyItMatters": "The dominant GPU supplier now carries governance and export-control uncertainty. For customers planning large compute commitments, it is a reason to ask about supply alternatives and contract flexibility rather than a sign of near-term shortage."
     },
     {
       "id": "a7",
-      "topic": "tech",
-      "title": "Senators press Nvidia's CEO on chip smuggling; Warren calls for prosecution",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/",
-      "publishedOn": "2026-12-03",
-      "summary": "At a Senate Banking Committee hearing, Nvidia CEO Jensen Huang testified under oath about chips diverted to China. He said the investigations he knew of mostly concerned Megaspeed, a data center operator, and that Nvidia did not believe it had diverted chips. Sen. Elizabeth Warren said he lied to Congress and that she would discuss a Justice Department referral. That is her allegation, not a finding. Senators of both parties want Nvidia's board to testify, and the committee holds export license applications it could release. The Justice Department has said it is not investigating Nvidia, and any referral looks unlikely before Democrats take committee leadership in January. Huang says he answered honestly.",
-      "whyItMatters": "Nvidia's supply and export posture could shift with political pressure, adding uncertainty to GPU availability and pricing. Customers planning large GPU commitments should keep capacity options flexible."
-    },
-    {
-      "id": "a8",
       "topic": "economics",
-      "title": "India's central bank raises rates by a sharper-than-expected 50 basis points",
+      "title": "U.S. payrolls unexpectedly fall by 6,000 in November, with big downward revisions",
       "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/04/rbi-india-rates-economy-inflation.html",
+      "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
       "publishedOn": "2026-12-04",
-      "summary": "The Reserve Bank of India lifted its benchmark rate by 50 basis points to 6%, double the 25 economists had expected. Retail inflation reached 6.09% in October, rising for twelve months in a row, and the governor called price pressures entrenched and broad-based, mainly from food and fuel. Growth of 7.9% in the September quarter gave room to tighten, though the bank expects growth to cool to about 7.1% by March. Standard Chartered expects at least two more hikes, with a peak near 6.25%. Indian shares rose about 0.5% and the ten-year yield rose to roughly 7.36%. November inflation data is due December 14.",
-      "whyItMatters": "Rising rates in a major outsourcing and market hub raise borrowing costs and can make customers with India exposure more cautious on budgets and project timing."
+      "summary": "Nonfarm payrolls fell by 6,000 in November against an expected gain of about 86,000, and earlier months were revised down, leaving a three-month average of 47,000. The unemployment rate edged down to 4%, but the article ties that to a shrinking labor force rather than stronger hiring, and the average duration of unemployment rose to its highest since late 2021. Wage growth was 3% over the year. Inflation has run above target for years, so the Fed is expected to raise rates by a quarter point at its meeting next week; one economist said the weak jobs data makes that less obvious because the Fed's two goals now pull in opposite directions. Stocks fell and Treasury yields moved lower after the release.",
+      "whyItMatters": "Weak hiring alongside rate hikes squeezes business budgets, and customers may push for AI projects with fast, measurable payback. When scoping, lead with cost or time saved that can be shown within a quarter or two."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "retrieval-time-injection",
-      "question": "A customer says their email-connected AI assistant is safe because employees are trained never to open or click suspicious messages. Based on the ReLeak research, what is the best response?",
+      "conceptId": "migration-lead-time-urgency",
+      "question": "The NSA, CISA and White House cyber office say recent findings pose no immediate, widespread threat to current cryptography, yet Cloudflare moved its deadline up two years. What best explains the move?",
       "choices": [
-        "Training helps, but the assistant can read an unopened email while answering something else, so limit what it retrieves and which outbound channels it has.",
-        "Training is the main control here, since the attacks relied on the user approving a permission prompt, so reminding staff to decline prompts closes the gap.",
-        "The exposure is limited to image rendering in replies, so disabling image display in the assistant removes the risk the researchers found.",
-        "Because Microsoft patched all three paths, a customer on the latest version no longer needs to review what the assistant can retrieve or send."
+        "Cloudflare has concluded that a quantum computer able to break its certificates already exists and that attackers are using it against its traffic.",
+        "Replacing authentication across systems and vendors takes years, so moving early is a lead-time precaution, not a response to a break.",
+        "Traffic encryption is already post-quantum for most visitors, so the remaining work is mostly its own certificate authority and can be done faster.",
+        "Regulators have now set a mandatory 2027 compliance date for large providers, so Cloudflare is aligning its schedule with that rule."
       ],
-      "answer": 0,
-      "explanation": "The emails sat unread and were retrieved later, with no clicks or approvals. Exfiltration also used a saved file link and code execution, not only images, and patching fixed specific bugs rather than the design risk."
+      "answer": 1,
+      "explanation": "The post presents the earlier date as a precaution. Authentication has to be replaced across many systems and vendors, which takes years, while the government statement says there is no immediate threat and no deadline was announced."
     },
     {
       "id": "q2",
-      "articleId": "a4",
-      "conceptId": "rental-versus-token-price-squeeze",
-      "question": "GPU rental prices are rising while per-token prices fall. What is the most reasonable implication for a customer who depends on a hosted model provider?",
+      "articleId": "a2",
+      "conceptId": "evaluator-scope-and-redaction",
+      "question": "A customer says its vendor's models passed an independent embedded safety evaluation. Given the Apollo dispute, what is the most useful follow-up question?",
       "choices": [
-        "Providers renting GPUs need more usage to break even, so pricing or terms could change; keep the option to switch.",
-        "Rising rental prices point to weak demand, so providers will likely keep cutting token prices and customers can wait for cheaper pricing.",
-        "Falling token prices mean providers' costs are falling too, so long-term price commitments carry little risk for the customer.",
-        "Rental prices only affect providers that own GPUs, so customers on shared hosted models should expect no change in pricing or availability."
+        "Which evaluator's name appears on the report, since well-known evaluators generally receive a comparable level of access from labs.",
+        "How many staff the evaluator embedded inside the lab, since a larger team usually means broader coverage of model behavior.",
+        "Whether the report was published before the model's release date, since timing is a strong sign of the evaluator's independence.",
+        "What parts of training and models the evaluator could actually see, and what the vendor could redact from the final report."
       ],
-      "answer": 0,
-      "explanation": "The article says rising rental costs against falling token prices raise the volume providers need to break even, so providers face a squeeze. That makes flexibility a sensible hedge."
+      "answer": 3,
+      "explanation": "The dispute is about scope: whether access covered one part of one model's training or the whole lineage, and the lab's right to redact. Those determine what a clean report actually shows."
     },
     {
       "id": "q3",
-      "articleId": "a2",
-      "conceptId": "unverified-ai-attack-claims",
-      "question": "DoorDash says attackers used automated AI tools in its breach, but gave no independent evidence. What should you tell a customer who asks whether to buy a new AI-defense product in response?",
+      "articleId": "a3",
+      "conceptId": "peak-day-extrapolation",
+      "question": "OpenAI's CFO said Cyber Monday ad sales ran at an annualized $3 billion but cautioned against overselling it. How should a planner treat that figure?",
       "choices": [
-        "Yes, because the breach suggests AI attacks need a distinct class of product that traditional patching and monitoring may not cover well.",
-        "Wait for attribution, because any defensive change is premature until the AI tools used are named and verified.",
-        "No, because the breach involved only contact data, so the incident has little to teach about defensive priorities.",
-        "Treat the AI claim as unverified but plausible; faster scanning shortens time to exploit, so prioritize asset inventory and patching."
+        "As an upper-end signal from a seasonal peak day, not a basis for forecasting steady ad revenue across the year.",
+        "As a reliable run rate, since annualizing any single day smooths out daily variation once it is multiplied by 365.",
+        "As evidence that advertising has already offset the flat subscription and usage revenue reported for the quarter.",
+        "As a confirmed audited number, since the CFO stated it publicly at an industry summit rather than through anonymous sources."
       ],
-      "answer": 3,
-      "explanation": "The AI framing is the company's own and unverified, yet automation reducing exploit time is a reasonable concern. Strengthening basics is a sound step either way, without waiting or buying on the claim."
+      "answer": 0,
+      "explanation": "Cyber Monday is a seasonal peak, and the CFO herself called it a one-day figure. Annualizing it overstates what a typical day produces, and the report does not show that ads offset the stall."
     },
     {
       "id": "q4",
-      "articleId": "a5",
-      "conceptId": "primary-refresh-token-persistence",
-      "question": "A user admits entering a code from a suspicious email into a Microsoft sign-in page. The helpdesk plans to reset their password. What is the weakness in that plan?",
+      "articleId": "a4",
+      "conceptId": "evidence-of-control-not-instruction",
+      "question": "A customer says its agents are safe because the system prompt tells them to follow the law and their access is limited by permissions. Based on the DOJ memo, what would you advise?",
       "choices": [
-        "The reset is enough as long as the user also re-enrolls multifactor authentication, since that invalidates every token issued.",
-        "A rogue registered device can hold a Primary Refresh Token that survives a password reset, so the device should be removed and sessions revoked too.",
-        "The reset is premature, because the attacker's tokens can be cleared only after law enforcement reviews the device list.",
-        "The reset helps, but the real gap is mailbox forwarding rules, since device-code attacks mostly work by redirecting email."
+        "That is sufficient, because the memo creates no new obligations and a prompt plus permissions should already satisfy prosecutors reviewing the program.",
+        "Adopt a specific vendor's compliance tool, since the memo identifies certain testing methods as the accepted standard for prosecutors.",
+        "Be able to show each agent's authorized scope, how it is monitored, and how incidents are escalated, since prompts and permissions alone do not prove a program works.",
+        "Wait for a formal federal AI rule, because the memo only signals that regulators plan to take over oversight of AI deployments soon."
       ],
-      "answer": 1,
-      "explanation": "The attackers register a device and obtain a Primary Refresh Token for persistent single sign-on, which can outlast a password reset. Remove the device first, then revoke sessions and reset credentials."
+      "answer": 2,
+      "explanation": "The memo says it imposes no particular technology or structure, but that permissions and instructions to follow the law do not prove effectiveness. Prosecutors want evidence of scope, monitoring and incident response."
     },
     {
       "id": "q5",
-      "articleId": "a6",
-      "conceptId": "ransom-payment-ban-scope",
-      "question": "A firm supplies services to UK hospitals and councils. What is the most sensible implication of the announced ransomware payment ban?",
+      "articleId": "a5",
+      "conceptId": "permission-versus-intent",
+      "question": "F5's CEO says that for AI agents, permission does not equal correct intent. What design implication follows?",
       "choices": [
-        "The ban applies to every UK organization, so the firm itself must also stop considering any ransom payment, whatever its own size or sector.",
-        "The ban mainly adds paperwork, since the plan covers reporting by public bodies and leaves payments unchanged.",
-        "Public-sector clients may be unable to pay to recover, so tested backups and restore plans become more important in contracts and design.",
-        "The ban takes effect immediately, so contracts should be rewritten now to reflect the final exceptions and size thresholds."
+        "Granting agents narrower roles removes most of the risk, since an agent cannot misuse access it was never given, so monitoring adds little.",
+        "Beyond access controls, monitor what agents do against their expected purpose, because permitted actions can still serve the wrong goal.",
+        "Agents should require human approval for each action they take, since monitoring behavior automatically cannot be built in practice.",
+        "Existing identity and access tools already cover agents well enough, since agents authenticate much as human employees do today."
       ],
-      "answer": 2,
-      "explanation": "The ban targets public bodies and critical infrastructure, and the article gives no exceptions or deadlines yet. Clients that cannot pay need dependable recovery, while details are due later this month."
+      "answer": 1,
+      "explanation": "An agent with employee-level authority can take permitted actions for the wrong reasons, for example after being manipulated. Access limits help, but behavior must also be checked against purpose."
     }
   ]
 }

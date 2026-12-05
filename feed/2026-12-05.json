@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "date": "2026-12-05",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "cyber",
+      "title": "Cloudflare pulls its post-quantum deadline forward to 2027, citing AI-accelerated cryptanalysis",
+      "source": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "publishedOn": "2026-12-03",
+      "summary": "Cloudflare moved its goal of being fully post-quantum from 2029 to the end of 2027. Its plan has post-quantum certificates ready in early 2027, post-quantum TLS, SSH and tokens in the second quarter, and a requirement that critical vendors protect its data with post-quantum cryptography. It points to AI-accelerated research and to a joint NSA, CISA and White House cyber office statement, which says new findings affect some cryptography in use but do not pose an immediate, widespread threat. Encryption of traffic was upgraded first to blunt record-now-decrypt-later attacks; Cloudflare now says authentication, where connections still rely on classical certificates, needs to move sooner because replacing systems takes years. Several pieces are still in progress, and all progress figures are self-reported. A joint industry statement from Amazon, Anthropic, Apple, Google, Microsoft, OpenAI and others urged faster migration without setting dates.",
+      "whyItMatters": "Cryptography inventories are becoming a procurement question: customers may start asking AI and SaaS vendors for their post-quantum timelines. When advising, frame it as lead time rather than panic, and suggest listing where RSA or elliptic-curve keys sit in their agent and API stack."
+    },
+    {
+      "id": "a2",
+      "topic": "ai",
+      "title": "Apollo Research says OpenAI is narrowing the access it promised independent evaluators",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+      "publishedOn": "2026-12-04",
+      "summary": "Apollo Research planned a four-month evaluation embedded inside OpenAI, testing whether models might secretly work against their developers. Apollo's research head said OpenAI treated the scope as one part of one model's training, and Apollo said the terms fell short of its principles for credible embedded work. OpenAI's head of research called that a mischaracterization and said evaluators can see its largest reinforcement learning run, checkpoints, transcripts, monitors and staff, and can ask for more. A safety nonprofit's memo, which is unverified, says the access is below what was promised and may leave Apollo unable to reach a conclusion. OpenAI can redact confidential material from the final report, and the two sides dispute what the scope covers. Other embedded evaluators have also worked with OpenAI.",
+      "whyItMatters": "A third-party safety evaluation is only as strong as its scope and the vendor's right to redact. When customers cite a vendor's external audits, ask what was covered, what could be withheld, and whether the evaluator had independence, rather than treating the badge as proof."
+    },
+    {
+      "id": "a3",
+      "topic": "ai",
+      "title": "OpenAI's annualized revenue reportedly stalls near $50 billion",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+      "publishedOn": "2026-12-04",
+      "summary": "Anonymously sourced Wall Street Journal reporting says OpenAI reached roughly $50 billion in annualized revenue by late November, about where it stood two months earlier and short of internal targets. OpenAI has not confirmed this. The reporting also says a planned $30 billion raise has been scaled back to about $20 billion. A billing error at the November launch of its newest models under-counted usage for most users; OpenAI fixed it and told subscribers they would hit limits faster, which could lift revenue later but is not shown to do so. The CFO said Cyber Monday ad sales ran at an annualized $3 billion, up from $2 billion a month earlier, but called it a one-day figure and warned against overselling it, since that day is a seasonal peak.",
+      "whyItMatters": "Flat growth at the biggest vendor is a reminder to avoid single-vendor lock-in and to expect limit and pricing changes after launches. When someone quotes a run-rate number, check whether it extrapolates from a peak period."
+    },
+    {
+      "id": "a4",
+      "topic": "ai",
+      "title": "Justice Department says it won't be a 'general regulator' of AI but will judge company controls",
+      "source": "The Record",
+      "url": "https://therecord.media/artificial-intelligence-doj-regulation",
+      "publishedOn": "2026-12-04",
+      "summary": "The Justice Department issued a nine-page memo on how companies should handle AI under existing law. It says it will not act as a general regulator, create a new legal regime, or require any particular technology, testing method or compliance structure. It does say prosecutors will look at whether a company can show what tools it uses to track AI risk, what each AI system is authorized to do, and how management monitors and responds to incidents. A compliance program that detects a problem and leads to prompt fixing and self-reporting may be credited even if misconduct occurred. The memo adds that technical permissions and instructions to follow the law do not by themselves prove a program works. Unplanned AI behavior alone does not create criminal liability; willful participation or willful blindness can.",
+      "whyItMatters": "There is no new rulebook, but there is a clear evidence standard: documented authorization, monitoring and incident response for each AI system. When scoping agent deployments, build logs, scope definitions and escalation paths in from the start so the customer can show them later."
+    },
+    {
+      "id": "a5",
+      "topic": "cyber",
+      "title": "F5 to buy AI-agent security startup Zenity for about $700 million",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/f5-bets-700-million-on-ai-agent-security-with-zenity-deal/",
+      "publishedOn": "2026-12-04",
+      "summary": "F5 agreed to acquire Zenity, which learns what each AI agent is meant to do and enforces limits on its actions across SaaS, endpoint and cloud systems. The roughly $700 million price excludes retention equity; a secondhand report puts the total above $900 million. F5 will pay with cash and a term loan of up to $500 million, and expects to close in its fiscal 2027 second quarter. It is F5's third AI security purchase in about 15 months. F5's chief executive argues that agents now hold employee-level authority, so the main risk is an agent taking permitted actions for the wrong reasons, and that permission does not equal correct intent. The deal has not closed, and the article gives no revenue or customer figures for Zenity.",
+      "whyItMatters": "Agent security is becoming its own product category, and incumbents are buying rather than building. Expect customers to ask how an agent's behavior is monitored once access controls are in place; permissions alone are an incomplete answer."
+    },
+    {
+      "id": "a6",
+      "topic": "tech",
+      "title": "Nvidia files late, admits material control weaknesses and blames senior management",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+      "publishedOn": "2026-12-04",
+      "summary": "Nvidia missed its quarterly report deadline and says it expects to file by December 9. In its notice it disclosed material weaknesses in internal financial controls, meaning a significant error could go unnoticed, and blamed senior management for the tone at the top. Managers did not report relationships as policy requires, and hotline reports about a former executive were not escalated. The board is investigating CEO Jensen Huang's relationship with a former executive of Megaspeed, a customer suspected of diverting chips to China, plus possible export-control issues and shipments in Taiwan. Nvidia says earlier financial statements contain no errors. Whether any law or policy was broken is unresolved, and the smuggling allegations are suspicions, not findings. Some details come from the Wall Street Journal, not the filing.",
+      "whyItMatters": "The dominant GPU supplier now carries governance and export-control uncertainty. For customers planning large compute commitments, it is a reason to ask about supply alternatives and contract flexibility rather than a sign of near-term shortage."
+    },
+    {
+      "id": "a7",
+      "topic": "economics",
+      "title": "U.S. payrolls unexpectedly fall by 6,000 in November, with big downward revisions",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+      "publishedOn": "2026-12-04",
+      "summary": "Nonfarm payrolls fell by 6,000 in November against an expected gain of about 86,000, and earlier months were revised down, leaving a three-month average of 47,000. The unemployment rate edged down to 4%, but the article ties that to a shrinking labor force rather than stronger hiring, and the average duration of unemployment rose to its highest since late 2021. Wage growth was 3% over the year. Inflation has run above target for years, so the Fed is expected to raise rates by a quarter point at its meeting next week; one economist said the weak jobs data makes that less obvious because the Fed's two goals now pull in opposite directions. Stocks fell and Treasury yields moved lower after the release.",
+      "whyItMatters": "Weak hiring alongside rate hikes squeezes business budgets, and customers may push for AI projects with fast, measurable payback. When scoping, lead with cost or time saved that can be shown within a quarter or two."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "migration-lead-time-urgency",
+      "question": "The NSA, CISA and White House cyber office say recent findings pose no immediate, widespread threat to current cryptography, yet Cloudflare moved its deadline up two years. What best explains the move?",
+      "choices": [
+        "Cloudflare has concluded that a quantum computer able to break its certificates already exists and that attackers are using it against its traffic.",
+        "Replacing authentication across systems and vendors takes years, so moving early is a lead-time precaution, not a response to a break.",
+        "Traffic encryption is already post-quantum for most visitors, so the remaining work is mostly its own certificate authority and can be done faster.",
+        "Regulators have now set a mandatory 2027 compliance date for large providers, so Cloudflare is aligning its schedule with that rule."
+      ],
+      "answer": 1,
+      "explanation": "The post presents the earlier date as a precaution. Authentication has to be replaced across many systems and vendors, which takes years, while the government statement says there is no immediate threat and no deadline was announced."
+    },
+    {
+      "id": "q2",
+      "articleId": "a2",
+      "conceptId": "evaluator-scope-and-redaction",
+      "question": "A customer says its vendor's models passed an independent embedded safety evaluation. Given the Apollo dispute, what is the most useful follow-up question?",
+      "choices": [
+        "Which evaluator's name appears on the report, since well-known evaluators generally receive a comparable level of access from labs.",
+        "How many staff the evaluator embedded inside the lab, since a larger team usually means broader coverage of model behavior.",
+        "Whether the report was published before the model's release date, since timing is a strong sign of the evaluator's independence.",
+        "What parts of training and models the evaluator could actually see, and what the vendor could redact from the final report."
+      ],
+      "answer": 3,
+      "explanation": "The dispute is about scope: whether access covered one part of one model's training or the whole lineage, and the lab's right to redact. Those determine what a clean report actually shows."
+    },
+    {
+      "id": "q3",
+      "articleId": "a3",
+      "conceptId": "peak-day-extrapolation",
+      "question": "OpenAI's CFO said Cyber Monday ad sales ran at an annualized $3 billion but cautioned against overselling it. How should a planner treat that figure?",
+      "choices": [
+        "As an upper-end signal from a seasonal peak day, not a basis for forecasting steady ad revenue across the year.",
+        "As a reliable run rate, since annualizing any single day smooths out daily variation once it is multiplied by 365.",
+        "As evidence that advertising has already offset the flat subscription and usage revenue reported for the quarter.",
+        "As a confirmed audited number, since the CFO stated it publicly at an industry summit rather than through anonymous sources."
+      ],
+      "answer": 0,
+      "explanation": "Cyber Monday is a seasonal peak, and the CFO herself called it a one-day figure. Annualizing it overstates what a typical day produces, and the report does not show that ads offset the stall."
+    },
+    {
+      "id": "q4",
+      "articleId": "a4",
+      "conceptId": "evidence-of-control-not-instruction",
+      "question": "A customer says its agents are safe because the system prompt tells them to follow the law and their access is limited by permissions. Based on the DOJ memo, what would you advise?",
+      "choices": [
+        "That is sufficient, because the memo creates no new obligations and a prompt plus permissions should already satisfy prosecutors reviewing the program.",
+        "Adopt a specific vendor's compliance tool, since the memo identifies certain testing methods as the accepted standard for prosecutors.",
+        "Be able to show each agent's authorized scope, how it is monitored, and how incidents are escalated, since prompts and permissions alone do not prove a program works.",
+        "Wait for a formal federal AI rule, because the memo only signals that regulators plan to take over oversight of AI deployments soon."
+      ],
+      "answer": 2,
+      "explanation": "The memo says it imposes no particular technology or structure, but that permissions and instructions to follow the law do not prove effectiveness. Prosecutors want evidence of scope, monitoring and incident response."
+    },
+    {
+      "id": "q5",
+      "articleId": "a5",
+      "conceptId": "permission-versus-intent",
+      "question": "F5's CEO says that for AI agents, permission does not equal correct intent. What design implication follows?",
+      "choices": [
+        "Granting agents narrower roles removes most of the risk, since an agent cannot misuse access it was never given, so monitoring adds little.",
+        "Beyond access controls, monitor what agents do against their expected purpose, because permitted actions can still serve the wrong goal.",
+        "Agents should require human approval for each action they take, since monitoring behavior automatically cannot be built in practice.",
+        "Existing identity and access tools already cover agents well enough, since agents authenticate much as human employees do today."
+      ],
+      "answer": 1,
+      "explanation": "An agent with employee-level authority can take permitted actions for the wrong reasons, for example after being manipulated. Access limits help, but behavior must also be checked against purpose."
+    }
+  ]
+}
