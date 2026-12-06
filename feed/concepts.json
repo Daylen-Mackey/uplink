@@ -29,5 +29,10 @@
   "evaluator-scope-and-redaction",
   "peak-day-extrapolation",
   "evidence-of-control-not-instruction",
-  "permission-versus-intent"
+  "permission-versus-intent",
+  "no-public-exploit-versus-planning",
+  "ca-key-distrust-deadline",
+  "executive-claims-without-metrics",
+  "vendor-side-secret-rotation",
+  "build-system-trust-boundary"
 ]

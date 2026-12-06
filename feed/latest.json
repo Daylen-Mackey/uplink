@@ -1,148 +1,138 @@
 {
   "version": 1,
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "articles": [
     {
       "id": "a1",
       "topic": "cyber",
-      "title": "Cloudflare pulls its post-quantum deadline forward to 2027, citing AI-accelerated cryptanalysis",
-      "source": "Cloudflare Blog",
-      "url": "https://blog.cloudflare.com/project-quantum-leap/",
-      "publishedOn": "2026-12-03",
-      "summary": "Cloudflare moved its goal of being fully post-quantum from 2029 to the end of 2027. Its plan has post-quantum certificates ready in early 2027, post-quantum TLS, SSH and tokens in the second quarter, and a requirement that critical vendors protect its data with post-quantum cryptography. It points to AI-accelerated research and to a joint NSA, CISA and White House cyber office statement, which says new findings affect some cryptography in use but do not pose an immediate, widespread threat. Encryption of traffic was upgraded first to blunt record-now-decrypt-later attacks; Cloudflare now says authentication, where connections still rely on classical certificates, needs to move sooner because replacing systems takes years. Several pieces are still in progress, and all progress figures are self-reported. A joint industry statement from Amazon, Anthropic, Apple, Google, Microsoft, OpenAI and others urged faster migration without setting dates.",
-      "whyItMatters": "Cryptography inventories are becoming a procurement question: customers may start asking AI and SaaS vendors for their post-quantum timelines. When advising, frame it as lead time rather than panic, and suggest listing where RSA or elliptic-curve keys sit in their agent and API stack."
+      "title": "Anthropic and OpenAI say they found weaknesses in internet cryptography, but call them no immediate threat",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
+      "publishedOn": "2026-12-05",
+      "summary": "Researchers at Anthropic and OpenAI, working separately with unreleased models, say they found weaknesses in cryptography that secures the internet. The two companies reported the findings to the U.S. government and are consulting officials on what to disclose and when. They have not named the affected algorithms, saying only that the problems lie in the underlying mathematics rather than in implementation bugs. They state the findings do not affect NIST's post-quantum standards and pose no immediate public threat. Both are pulling their own post-quantum migrations forward to the first half of 2027. The NSA has separately urged national security systems to speed up. Details are unverified: Bruce Schneier says a source told him P-256 elliptic-curve cryptography was broken, but he cautions that cryptographers define broken differently. The companies say this is unrelated to earlier Anthropic lattice research.",
+      "whyItMatters": "Customers may ask whether their encryption is at risk. The honest answer is that nothing public shows an exploit, but vendors are moving timelines up, so an inventory of where classical cryptography is used and a migration plan are now sensible, not premature."
     },
     {
       "id": "a2",
-      "topic": "ai",
-      "title": "Apollo Research says OpenAI is narrowing the access it promised independent evaluators",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+      "topic": "cyber",
+      "title": "Chrome will stop trusting certificate authorities that use ECDSA P-256 keys from March 2027",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/",
       "publishedOn": "2026-12-04",
-      "summary": "Apollo Research planned a four-month evaluation embedded inside OpenAI, testing whether models might secretly work against their developers. Apollo's research head said OpenAI treated the scope as one part of one model's training, and Apollo said the terms fell short of its principles for credible embedded work. OpenAI's head of research called that a mischaracterization and said evaluators can see its largest reinforcement learning run, checkpoints, transcripts, monitors and staff, and can ask for more. A safety nonprofit's memo, which is unverified, says the access is below what was promised and may leave Apollo unable to reach a conclusion. OpenAI can redact confidential material from the final report, and the two sides dispute what the scope covers. Other embedded evaluators have also worked with OpenAI.",
-      "whyItMatters": "A third-party safety evaluation is only as strong as its scope and the vendor's right to redact. When customers cite a vendor's external audits, ask what was covered, what could be withheld, and whether the evaluator had independence, rather than treating the badge as proof."
+      "summary": "Google plans to distrust certificate authority keys based on ECDSA P-256 starting March 15, 2027. After that date, Chrome would show a full-page warning to visitors of sites whose certificate chains include such keys. Google frames this as part of an accelerated move to post-quantum cryptography. BleepingComputer found many prominent sites use P-256 CA keys, including Google, Cloudflare, OpenAI, xAI, Anthropic's API and the FBI. Administrators are told to work with their certificate authority or host to get replacement certificates in time, to consider replacing their own P-256 server keys, and to look at hybrid ML-KEM key agreement for HTTPS. Google is also working with CAs on Merkle Tree Certificates early next year. Whether this is linked to the AI labs' cryptography findings is unclear.",
+      "whyItMatters": "This is a concrete deadline that can break customer-facing endpoints and API integrations if certificate chains are not replaced. A good question to put to a customer is who owns certificate inventory and whether their hosted AI endpoints and internal services depend on P-256 chains."
     },
     {
       "id": "a3",
       "topic": "ai",
-      "title": "OpenAI's annualized revenue reportedly stalls near $50 billion",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+      "title": "Pfizer describes gradual, widespread AI use across drug development, with few measured results",
+      "source": "MIT Technology Review",
+      "url": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
       "publishedOn": "2026-12-04",
-      "summary": "Anonymously sourced Wall Street Journal reporting says OpenAI reached roughly $50 billion in annualized revenue by late November, about where it stood two months earlier and short of internal targets. OpenAI has not confirmed this. The reporting also says a planned $30 billion raise has been scaled back to about $20 billion. A billing error at the November launch of its newest models under-counted usage for most users; OpenAI fixed it and told subscribers they would hit limits faster, which could lift revenue later but is not shown to do so. The CFO said Cyber Monday ad sales ran at an annualized $3 billion, up from $2 billion a month earlier, but called it a one-day figure and warned against overselling it, since that day is a seasonal peak.",
-      "whyItMatters": "Flat growth at the biggest vendor is a reminder to avoid single-vendor lock-in and to expect limit and pricing changes after launches. When someone quotes a run-rate number, check whether it extrapolates from a peak period."
+      "summary": "In an interview, Pfizer's head of R&D says the company is working AI into nearly all of its drug development, from drafting documents to sorting thousands of safety reports arriving in dozens of languages from the 140 countries where it sells medicines. Pfizer also built its own generative model, FLOWR, which proposes candidate molecules. The stated goal is to double the number of promising drugs it can carry into late-stage trials. He says AI is already improving the odds of technical success but gave no figures, and the article reports no measured outcomes for FLOWR or the wider program. He stresses the progress is gradual. Everything comes from the executive, and the piece does not say what was tried and dropped.",
+      "whyItMatters": "Large enterprises are adopting AI mainly through many unglamorous workflow tasks, such as multilingual document triage, not one breakthrough. When a customer cites a big-company success story, ask what was actually measured, since executive claims often come without numbers."
     },
     {
       "id": "a4",
-      "topic": "ai",
-      "title": "Justice Department says it won't be a 'general regulator' of AI but will judge company controls",
-      "source": "The Record",
-      "url": "https://therecord.media/artificial-intelligence-doj-regulation",
-      "publishedOn": "2026-12-04",
-      "summary": "The Justice Department issued a nine-page memo on how companies should handle AI under existing law. It says it will not act as a general regulator, create a new legal regime, or require any particular technology, testing method or compliance structure. It does say prosecutors will look at whether a company can show what tools it uses to track AI risk, what each AI system is authorized to do, and how management monitors and responds to incidents. A compliance program that detects a problem and leads to prompt fixing and self-reporting may be credited even if misconduct occurred. The memo adds that technical permissions and instructions to follow the law do not by themselves prove a program works. Unplanned AI behavior alone does not create criminal liability; willful participation or willful blindness can.",
-      "whyItMatters": "There is no new rulebook, but there is a clear evidence standard: documented authorization, monitoring and incident response for each AI system. When scoping agent deployments, build logs, scope definitions and escalation paths in from the start so the customer can show them later."
+      "topic": "cyber",
+      "title": "Mixpanel discloses a second breach through open-source software in its web application",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
+      "publishedOn": "2026-12-05",
+      "summary": "Analytics provider Mixpanel says attackers got in earlier this week through a flaw in third-party open-source software used by its web application, affecting a subset of customers. The company patched the flaw, signed out all users, rotated internal credentials, disabled project API-secret authentication on its export and query APIs so only service accounts work, and revoked OAuth access for connected third-party apps. It has not said which vulnerability was used, how many customers were hit or whether data was stolen, and declined to answer when asked. Affected customers were notified directly and warned about phishing. This follows a November 2025 breach caused by SMS phishing. Mixpanel disputes that data later used in an extortion attempt came from that earlier incident.",
+      "whyItMatters": "Analytics and event pipelines often hold user-level data and API secrets. Customers should know which vendors receive their data, treat vendor-side secret rotation as part of an incident plan, and expect vague disclosures early on."
     },
     {
       "id": "a5",
-      "topic": "cyber",
-      "title": "F5 to buy AI-agent security startup Zenity for about $700 million",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/f5-bets-700-million-on-ai-agent-security-with-zenity-deal/",
+      "topic": "economics",
+      "title": "OECD nudges global growth forecast up but warns an AI-driven market sell-off could hit growth",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html",
       "publishedOn": "2026-12-04",
-      "summary": "F5 agreed to acquire Zenity, which learns what each AI agent is meant to do and enforces limits on its actions across SaaS, endpoint and cloud systems. The roughly $700 million price excludes retention equity; a secondhand report puts the total above $900 million. F5 will pay with cash and a term loan of up to $500 million, and expects to close in its fiscal 2027 second quarter. It is F5's third AI security purchase in about 15 months. F5's chief executive argues that agents now hold employee-level authority, so the main risk is an agent taking permitted actions for the wrong reasons, and that permission does not equal correct intent. The deal has not closed, and the article gives no revenue or customer figures for Zenity.",
-      "whyItMatters": "Agent security is becoming its own product category, and incumbents are buying rather than building. Expect customers to ask how an agent's behavior is monitored once access controls are in place; permissions alone are an incomplete answer."
+      "summary": "The OECD's latest outlook sees global growth of 3.2% this year and 3.3% in 2027 and 2028, a small upgrade, with the economy absorbing a Middle East energy shock better than expected thanks to fiscal support, alternative energy, inventory drawdowns and AI-related investment. It warns that markets could reprice sharply if expected returns on AI spending fail to arrive, citing circular financing, heavy capital spending and rising AI-related debt that could spread stress to the wider financial system. Its simulations of high energy prices plus an equity correction and higher risk premiums cut global growth by about 0.7 points in 2027. Its secretary-general says the buffers for the next shock are wearing thin. These are scenario estimates, not predictions.",
+      "whyItMatters": "Customer budgets may tighten if AI valuations fall or energy prices rise. Projects tied to clear, near-term cost savings are easier to defend than ones that depend on future AI returns, and vendor financial health is worth asking about."
     },
     {
       "id": "a6",
-      "topic": "tech",
-      "title": "Nvidia files late, admits material control weaknesses and blames senior management",
+      "topic": "politics",
+      "title": "New U.S. permitting law speeds infrastructure and bars data centers from shifting grid costs to other ratepayers",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+      "url": "https://techcrunch.com/2026/12/04/data-centers-and-startups-face-big-changes-with-new-permitting-bill/",
       "publishedOn": "2026-12-04",
-      "summary": "Nvidia missed its quarterly report deadline and says it expects to file by December 9. In its notice it disclosed material weaknesses in internal financial controls, meaning a significant error could go unnoticed, and blamed senior management for the tone at the top. Managers did not report relationships as policy requires, and hotline reports about a former executive were not escalated. The board is investigating CEO Jensen Huang's relationship with a former executive of Megaspeed, a customer suspected of diverting chips to China, plus possible export-control issues and shipments in Taiwan. Nvidia says earlier financial statements contain no errors. Whether any law or policy was broken is unresolved, and the smuggling allegations are suspicions, not findings. Some details come from the Wall Street Journal, not the filing.",
-      "whyItMatters": "The dominant GPU supplier now carries governance and export-control uncertainty. For customers planning large compute commitments, it is a reason to ask about supply alternatives and contract flexibility rather than a sign of near-term shortage."
-    },
-    {
-      "id": "a7",
-      "topic": "economics",
-      "title": "U.S. payrolls unexpectedly fall by 6,000 in November, with big downward revisions",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
-      "publishedOn": "2026-12-04",
-      "summary": "Nonfarm payrolls fell by 6,000 in November against an expected gain of about 86,000, and earlier months were revised down, leaving a three-month average of 47,000. The unemployment rate edged down to 4%, but the article ties that to a shrinking labor force rather than stronger hiring, and the average duration of unemployment rose to its highest since late 2021. Wage growth was 3% over the year. Inflation has run above target for years, so the Fed is expected to raise rates by a quarter point at its meeting next week; one economist said the weak jobs data makes that less obvious because the Fed's two goals now pull in opposite directions. Stocks fell and Treasury yields moved lower after the release.",
-      "whyItMatters": "Weak hiring alongside rate hikes squeezes business budgets, and customers may push for AI projects with fast, measurable payback. When scoping, lead with cost or time saved that can be shown within a quarter or two."
+      "summary": "A newly signed U.S. law, the Bipartisan American Affordability and Jobs Act, is described as the biggest overhaul of federal permitting rules in decades. It rewrites environmental and historic-preservation review laws, shortens federal timelines, narrows ways to oppose projects and aims to protect issued permits from later revocation. It tells the Department of Energy and FERC to define best available transmission materials within a year. Data centers may not push their interconnection and generation costs onto other ratepayers. How that rule will work is unclear: it could mean data centers fund grid upgrades or rely mainly on their own power. Energy developers broadly welcome the law, while environmental groups criticize weakened protections for wildlife and water.",
+      "whyItMatters": "Power is a limiting factor for AI capacity. Faster permitting could ease supply over time, but cost-allocation rules may raise the price of hosted compute. Customers planning large on-premises or colocated deployments should watch how power costs are assigned."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "migration-lead-time-urgency",
-      "question": "The NSA, CISA and White House cyber office say recent findings pose no immediate, widespread threat to current cryptography, yet Cloudflare moved its deadline up two years. What best explains the move?",
+      "conceptId": "no-public-exploit-versus-planning",
+      "question": "A customer asks whether the AI labs' cryptography findings mean their data is exposed today. What is the most defensible response?",
       "choices": [
-        "Cloudflare has concluded that a quantum computer able to break its certificates already exists and that attackers are using it against its traffic.",
-        "Replacing authentication across systems and vendors takes years, so moving early is a lead-time precaution, not a response to a break.",
-        "Traffic encryption is already post-quantum for most visitors, so the remaining work is mostly its own certificate authority and can be done faster.",
-        "Regulators have now set a mandatory 2027 compliance date for large providers, so Cloudflare is aligning its schedule with that rule."
+        "Nothing public shows an exploit or a break of NIST's post-quantum standards, but timelines are moving, so begin inventorying cryptography.",
+        "The findings are confirmed to break ECC P-256, so certificates using that curve should be treated as compromised and replaced at once.",
+        "Only organizations already on post-quantum standards are at risk, so classical cryptography users can wait for details before planning anything.",
+        "The weaknesses come from implementation bugs in widely used libraries, so patching affected libraries is the main way to reduce exposure."
       ],
-      "answer": 1,
-      "explanation": "The post presents the earlier date as a precaution. Authentication has to be replaced across many systems and vendors, which takes years, while the government statement says there is no immediate threat and no deadline was announced."
+      "answer": 0,
+      "explanation": "The labs say the issue is in the mathematics, does not affect NIST's post-quantum standards and is no immediate threat. The P-256 claim is an unconfirmed report, and algorithms are unnamed. Planning is justified because vendors are accelerating."
     },
     {
       "id": "q2",
       "articleId": "a2",
-      "conceptId": "evaluator-scope-and-redaction",
-      "question": "A customer says its vendor's models passed an independent embedded safety evaluation. Given the Apollo dispute, what is the most useful follow-up question?",
+      "conceptId": "ca-key-distrust-deadline",
+      "question": "A team runs public API endpoints and has not looked at its certificates. What does Chrome's planned P-256 CA distrust mean for them?",
       "choices": [
-        "Which evaluator's name appears on the report, since well-known evaluators generally receive a comparable level of access from labs.",
-        "How many staff the evaluator embedded inside the lab, since a larger team usually means broader coverage of model behavior.",
-        "Whether the report was published before the model's release date, since timing is a strong sign of the evaluator's independence.",
-        "What parts of training and models the evaluator could actually see, and what the vendor could redact from the final report."
+        "Only sites with their own P-256 server keys are affected, so a CA chain built on P-256 needs no attention from the site owner.",
+        "Their TLS traffic stops being encrypted in Chrome after the date, so they should add hybrid key agreement to keep encryption on.",
+        "Visitors could see full-page warnings if the chain includes an affected CA key, so confirm replacement certificates before the date.",
+        "The change applies to sites that use no post-quantum algorithms, so enabling hybrid ML-KEM removes any need to change certificates."
       ],
-      "answer": 3,
-      "explanation": "The dispute is about scope: whether access covered one part of one model's training or the whole lineage, and the lab's right to redact. Those determine what a clean report actually shows."
+      "answer": 2,
+      "explanation": "The distrust applies to CA keys in the certificate chain, and the result is a full-page warning, not unencrypted traffic. Hybrid key agreement is a separate recommendation and does not replace the certificates."
     },
     {
       "id": "q3",
       "articleId": "a3",
-      "conceptId": "peak-day-extrapolation",
-      "question": "OpenAI's CFO said Cyber Monday ad sales ran at an annualized $3 billion but cautioned against overselling it. How should a planner treat that figure?",
+      "conceptId": "executive-claims-without-metrics",
+      "question": "A customer cites Pfizer's AI program as proof their own R&D should adopt it quickly. What is the best point to raise?",
       "choices": [
-        "As an upper-end signal from a seasonal peak day, not a basis for forecasting steady ad revenue across the year.",
-        "As a reliable run rate, since annualizing any single day smooths out daily variation once it is multiplied by 365.",
-        "As evidence that advertising has already offset the flat subscription and usage revenue reported for the quarter.",
-        "As a confirmed audited number, since the CFO stated it publicly at an industry summit rather than through anonymous sources."
+        "Pfizer's results are strong enough that the customer should copy its approach, including building its own molecule-generating model.",
+        "Value comes from routine tasks like sorting multilingual safety reports, but no figures were given, so agree what to measure.",
+        "Pfizer's progress shows AI mainly helps with documents, so the customer should not expect it to affect trial success rates at all.",
+        "Pfizer's stated aim of doubling late-stage candidates is already achieved, so the customer can plan around that rate of improvement."
       ],
-      "answer": 0,
-      "explanation": "Cyber Monday is a seasonal peak, and the CFO herself called it a one-day figure. Annualizing it overstates what a typical day produces, and the report does not show that ads offset the stall."
+      "answer": 1,
+      "explanation": "The article reports broad, gradual use and a goal, but no measured outcomes and only the executive's account. Treating it as proof, or as proof of no effect, both go beyond the evidence."
     },
     {
       "id": "q4",
       "articleId": "a4",
-      "conceptId": "evidence-of-control-not-instruction",
-      "question": "A customer says its agents are safe because the system prompt tells them to follow the law and their access is limited by permissions. Based on the DOJ memo, what would you advise?",
+      "conceptId": "vendor-side-secret-rotation",
+      "question": "Mixpanel disabled project API-secret authentication on its export and query APIs after the breach. What does this suggest a customer using such a vendor should do?",
       "choices": [
-        "That is sufficient, because the memo creates no new obligations and a prompt plus permissions should already satisfy prosecutors reviewing the program.",
-        "Adopt a specific vendor's compliance tool, since the memo identifies certain testing methods as the accepted standard for prosecutors.",
-        "Be able to show each agent's authorized scope, how it is monitored, and how incidents are escalated, since prompts and permissions alone do not prove a program works.",
-        "Wait for a formal federal AI rule, because the memo only signals that regulators plan to take over oversight of AI deployments soon."
+        "Assume no customer data was taken, since the vendor's quick fixes show the intrusion was contained before any data access.",
+        "Wait for the vendor to name the vulnerability and the affected customer count before changing any integration or credential.",
+        "Rely on the vendor's forced sign-out of users, since that already invalidates any secrets held in the customer's own systems.",
+        "Review what secrets and data the vendor holds, rotate those, and watch for phishing, even while the details remain unclear."
       ],
-      "answer": 2,
-      "explanation": "The memo says it imposes no particular technology or structure, but that permissions and instructions to follow the law do not prove effectiveness. Prosecutors want evidence of scope, monitoring and incident response."
+      "answer": 3,
+      "explanation": "The vendor has not said whether data was stolen or who was affected, and customers were warned about phishing. Rotating exposed secrets and watching for follow-on phishing is sensible without waiting for full disclosure."
     },
     {
       "id": "q5",
       "articleId": "a5",
-      "conceptId": "permission-versus-intent",
-      "question": "F5's CEO says that for AI agents, permission does not equal correct intent. What design implication follows?",
+      "conceptId": "scenario-estimate-not-forecast",
+      "question": "The OECD's simulation shows an AI-related equity correction plus high energy prices cutting global growth by about 0.7 points in 2027. How should an advisor treat that figure when discussing customer budgets?",
       "choices": [
-        "Granting agents narrower roles removes most of the risk, since an agent cannot misuse access it was never given, so monitoring adds little.",
-        "Beyond access controls, monitor what agents do against their expected purpose, because permitted actions can still serve the wrong goal.",
-        "Agents should require human approval for each action they take, since monitoring behavior automatically cannot be built in practice.",
-        "Existing identity and access tools already cover agents well enough, since agents authenticate much as human employees do today."
+        "As a scenario of stacked shocks hurting growth, which supports prioritizing projects with near-term, defensible returns.",
+        "As the OECD's central forecast, which means customers should expect AI spending cuts in 2027 and pause any new deployments.",
+        "As evidence that AI investment is what is holding up growth today, so cutting it would be the main cause of any slowdown.",
+        "As a reason to expect AI vendors to fail, so customers should avoid any multi-year commitments with providers in this area."
       ],
-      "answer": 1,
-      "explanation": "An agent with employee-level authority can take permitted actions for the wrong reasons, for example after being manipulated. Access limits help, but behavior must also be checked against purpose."
+      "answer": 0,
+      "explanation": "The 0.7-point figure is a simulation of combined risks, not the baseline forecast, which is a slight upgrade. It argues for resilience and clear returns, not for pausing everything or predicting vendor failures."
     }
   ]
 }
