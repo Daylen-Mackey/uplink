@@ -1,138 +1,158 @@
 {
   "version": 1,
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "articles": [
     {
       "id": "a1",
-      "topic": "cyber",
-      "title": "Anthropic and OpenAI say they found weaknesses in internet cryptography, but call them no immediate threat",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
-      "publishedOn": "2026-12-05",
-      "summary": "Researchers at Anthropic and OpenAI, working separately with unreleased models, say they found weaknesses in cryptography that secures the internet. The two companies reported the findings to the U.S. government and are consulting officials on what to disclose and when. They have not named the affected algorithms, saying only that the problems lie in the underlying mathematics rather than in implementation bugs. They state the findings do not affect NIST's post-quantum standards and pose no immediate public threat. Both are pulling their own post-quantum migrations forward to the first half of 2027. The NSA has separately urged national security systems to speed up. Details are unverified: Bruce Schneier says a source told him P-256 elliptic-curve cryptography was broken, but he cautions that cryptographers define broken differently. The companies say this is unrelated to earlier Anthropic lattice research.",
-      "whyItMatters": "Customers may ask whether their encryption is at risk. The honest answer is that nothing public shows an exploit, but vendors are moving timelines up, so an inventory of where classical cryptography is used and a migration plan are now sensible, not premature."
+      "topic": "ai",
+      "title": "AWS previews Greenlight, which enforces agent rules outside the model",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/aws-greenlight-agents/",
+      "publishedOn": "2026-12-04",
+      "summary": "AWS released Greenlight in preview, a service that drafts policies for an agent's tool calls, checks them with a formal solver, and enforces approved ones at the gateway rather than in the prompt. An LLM proposes rules from procedures, regulations and recorded traces; a person must approve the set before anything takes effect. Enforcement keeps running if Greenlight itself is down. The limits are real: a proof only shows the policies would block a sequence, tool inputs are treated as any value of their type, checks can come back inconclusive, and temporal rules typically look back about 24 hours. An early tester found a $500 refund cap verified while a duplicate refund of the same order still slipped through.",
+      "whyItMatters": "Rules held in a system prompt can be ignored, so moving them into infrastructure is the pattern to bring to customers who worry about agents touching money or data. Pair it with trace replay and review, because a verified result only covers the rules someone thought to write."
     },
     {
       "id": "a2",
-      "topic": "cyber",
-      "title": "Chrome will stop trusting certificate authorities that use ECDSA P-256 keys from March 2027",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/",
+      "topic": "cs",
+      "title": "Uber's AutoClean uses agents to delete 16,000 stale feature flags",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/uber-autoclean-flag-cleanup/",
       "publishedOn": "2026-12-04",
-      "summary": "Google plans to distrust certificate authority keys based on ECDSA P-256 starting March 15, 2027. After that date, Chrome would show a full-page warning to visitors of sites whose certificate chains include such keys. Google frames this as part of an accelerated move to post-quantum cryptography. BleepingComputer found many prominent sites use P-256 CA keys, including Google, Cloudflare, OpenAI, xAI, Anthropic's API and the FBI. Administrators are told to work with their certificate authority or host to get replacement certificates in time, to consider replacing their own P-256 server keys, and to look at hybrid ML-KEM key agreement for HTTPS. Google is also working with CAs on Merkle Tree Certificates early next year. Whether this is linked to the AI labs' cryptography findings is unclear.",
-      "whyItMatters": "This is a concrete deadline that can break customer-facing endpoints and API integrations if certificate chains are not replaced. A good question to put to a customer is who owns certificate inventory and whether their hosted AI endpoints and internal services depend on P-256 chains."
+      "summary": "Uber described AutoClean, a system that removes finished feature flags and the code left behind, reporting more than 16,000 flags and over a million lines cleaned. An agent swaps each flag for its permanent value and follows it through callers, but the behavior-changing rewrites go to a deterministic transformation engine called through MCP. CI is treated as the source of truth, and repair loops use fixers with narrow scopes, such as a test fixer that cannot edit production code. Separate reviewers then check for added code, preserved semantics and intent drift before the owning team makes the final call. These are Uber's own figures; failure rates and costs were not given.",
+      "whyItMatters": "This is a template for agentic code maintenance: let deterministic tools make risky edits, keep the agent on judgment calls, and verify with independent checks. When a customer asks how to trust agent-authored changes, the narrow-scope fixers and human sign-off are the concrete answer."
     },
     {
       "id": "a3",
-      "topic": "ai",
-      "title": "Pfizer describes gradual, widespread AI use across drug development, with few measured results",
-      "source": "MIT Technology Review",
-      "url": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
-      "publishedOn": "2026-12-04",
-      "summary": "In an interview, Pfizer's head of R&D says the company is working AI into nearly all of its drug development, from drafting documents to sorting thousands of safety reports arriving in dozens of languages from the 140 countries where it sells medicines. Pfizer also built its own generative model, FLOWR, which proposes candidate molecules. The stated goal is to double the number of promising drugs it can carry into late-stage trials. He says AI is already improving the odds of technical success but gave no figures, and the article reports no measured outcomes for FLOWR or the wider program. He stresses the progress is gradual. Everything comes from the executive, and the piece does not say what was tried and dropped.",
-      "whyItMatters": "Large enterprises are adopting AI mainly through many unglamorous workflow tasks, such as multilingual document triage, not one breakthrough. When a customer cites a big-company success story, ask what was actually measured, since executive claims often come without numbers."
+      "topic": "cs",
+      "title": "Google ships A2UI 1.0, a protocol for agents that return interactive screens",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/google-a2ui-1/",
+      "publishedOn": "2026-12-07",
+      "summary": "Google released version 1.0 of A2UI, an open protocol that lets agents reply with forms, charts and pickers rendered natively instead of plain text. The main addition is bidirectional function calls, so a screen can check something like availability without another trip through the chat. Agents send only the names of functions the host app has registered, never executable code, and each function declares who may call it; sensitive actions can require a real user gesture. Renderers exist for React, Angular, Flutter and SwiftUI. Atlassian and Alation are named adopters. Critics warn about UI impersonation, and one open issue notes the Python SDK lacks helpers for the new call flow.",
+      "whyItMatters": "Generative UI is moving toward a standard, which lowers the cost of building agent front ends that customers can embed in their own apps. Treat the host-registered function list as the security boundary and review it like any API surface."
     },
     {
       "id": "a4",
-      "topic": "cyber",
-      "title": "Mixpanel discloses a second breach through open-source software in its web application",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
-      "publishedOn": "2026-12-05",
-      "summary": "Analytics provider Mixpanel says attackers got in earlier this week through a flaw in third-party open-source software used by its web application, affecting a subset of customers. The company patched the flaw, signed out all users, rotated internal credentials, disabled project API-secret authentication on its export and query APIs so only service accounts work, and revoked OAuth access for connected third-party apps. It has not said which vulnerability was used, how many customers were hit or whether data was stolen, and declined to answer when asked. Affected customers were notified directly and warned about phishing. This follows a November 2025 breach caused by SMS phishing. Mixpanel disputes that data later used in an extortion attempt came from that earlier incident.",
-      "whyItMatters": "Analytics and event pipelines often hold user-level data and API secrets. Customers should know which vendors receive their data, treat vendor-side secret rotation as part of an incident plan, and expect vague disclosures early on."
+      "topic": "tech",
+      "title": "Vibe-coding startup Anything shuts down its app builder with about a month's notice",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+      "publishedOn": "2026-12-06",
+      "summary": "Anything, which raised $11 million at a $100 million valuation in 2025, told users it will stop being an AI app builder. The editor is disabled December 11, hosting ends January 4, and projects must be exported by March 4, after which code and databases are deleted. Its agent product, Skydive, is also closing, with refunds for unused credits. The company points users to Replit and offers a ZIP export of code, databases, assets and secrets. TechCrunch says it is unclear what prompted the decision, and the founders did not respond. A rival, Rocket, announced its own closure days earlier.",
+      "whyItMatters": "Platforms built on fast-moving AI products can disappear on short notice. Before a customer builds production apps on one, ask whether code, data and secrets can be exported on their own terms and how long they would have to move."
     },
     {
       "id": "a5",
-      "topic": "economics",
-      "title": "OECD nudges global growth forecast up but warns an AI-driven market sell-off could hit growth",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html",
-      "publishedOn": "2026-12-04",
-      "summary": "The OECD's latest outlook sees global growth of 3.2% this year and 3.3% in 2027 and 2028, a small upgrade, with the economy absorbing a Middle East energy shock better than expected thanks to fiscal support, alternative energy, inventory drawdowns and AI-related investment. It warns that markets could reprice sharply if expected returns on AI spending fail to arrive, citing circular financing, heavy capital spending and rising AI-related debt that could spread stress to the wider financial system. Its simulations of high energy prices plus an equity correction and higher risk premiums cut global growth by about 0.7 points in 2027. Its secretary-general says the buffers for the next shock are wearing thin. These are scenario estimates, not predictions.",
-      "whyItMatters": "Customer budgets may tighten if AI valuations fall or energy prices rise. Projects tied to clear, near-term cost savings are easier to defend than ones that depend on future AI returns, and vendor financial health is worth asking about."
+      "topic": "cyber",
+      "title": "LG Energy Solution halts battery plants worldwide after a cyberattack",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/7/south-koreas-lg-battery-plants-hit-by-cyberattack-what-we-know",
+      "publishedOn": "2026-12-07",
+      "summary": "South Korea's LG Energy Solution said it detected an external attack, shut down its global network, and restarted production in phases; seven of 15 plants were back by Monday. Its IT provider, LG CNS, reported a suspected intrusion into cloud systems and shut them down. Neither company has said whether the two incidents are linked, who is responsible, or what data was exposed. LGES shares fell as much as 5.5% and the KOSPI dropped 1.3%. Al Jazeera places the attack beside recent AI-agent intrusions at Korean financial firms, but does not say AI was used here. CrowdStrike's attribution to a likely Chinese-speaking, financially motivated actor concerns the financial attacks, not LG.",
+      "whyItMatters": "A shared IT provider can turn one intrusion into a group-wide shutdown, so customers should know what a forced pause of their central systems would stop. Be cautious about attributing attacks to AI or a named actor before investigators do."
     },
     {
       "id": "a6",
-      "topic": "politics",
-      "title": "New U.S. permitting law speeds infrastructure and bars data centers from shifting grid costs to other ratepayers",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/04/data-centers-and-startups-face-big-changes-with-new-permitting-bill/",
+      "topic": "economics",
+      "title": "Fed expected to hike again on December 9 as Trump pushes for cuts",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
+      "publishedOn": "2026-12-03",
+      "summary": "Trump said Fed Chair Kevin Warsh phoned him days before the policy meeting and described a strong economy. Warsh has declined to discuss his conversations with the president, and the Fed would not comment, so the account is Trump's alone. The Fed raised rates a quarter point in September and is widely expected to do so again on Wednesday, December 9. Trump says rates should fall instead. Warsh told senators in July he is comfortable taking calls from the president. The episode revives questions about how independent the central bank is, though the reported call does not show that policy has been changed.",
+      "whyItMatters": "A further hike would keep borrowing costs high just as November payrolls unexpectedly fell, which can slow customer budget approvals. Expect rate and Fed-independence questions from finance leads when you discuss multi-year AI spending."
+    },
+    {
+      "id": "a7",
+      "topic": "economics",
+      "title": "CNBC: AI is reshaping jobs and hiring more than it is destroying them",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
+      "publishedOn": "2026-12-05",
+      "summary": "CNBC reports that four years after ChatGPT, AI has not caused mass job losses, though it is shifting who gets hired. Moody's estimates AI has created about 800,000 more jobs than it automated since late 2022, while ADP and Stanford data show payrolls in the most AI-exposed occupations down 0.8% year over year against 0.3% growth in the least exposed. Indeed says the share of postings mentioning AI doubled to above 7%. Entry-level knowledge work looks most pressured, with computer science enrollment reportedly down 12%. ServiceNow's CEO has predicted recent-graduate unemployment above 30%, a forecast rather than a measured result.",
+      "whyItMatters": "Customers are asking whether AI means fewer people or different work. The evidence so far supports redesigning roles and training junior staff rather than promising headcount cuts, and treat executive forecasts as opinions."
+    },
+    {
+      "id": "a8",
+      "topic": "ai",
+      "title": "Anthropic argues pretraining loss is a poor gate for pacing frontier AI",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
       "publishedOn": "2026-12-04",
-      "summary": "A newly signed U.S. law, the Bipartisan American Affordability and Jobs Act, is described as the biggest overhaul of federal permitting rules in decades. It rewrites environmental and historic-preservation review laws, shortens federal timelines, narrows ways to oppose projects and aims to protect issued permits from later revocation. It tells the Department of Energy and FERC to define best available transmission materials within a year. Data centers may not push their interconnection and generation costs onto other ratepayers. How that rule will work is unclear: it could mean data centers fund grid upgrades or rely mainly on their own power. Energy developers broadly welcome the law, while environmental groups criticize weakened protections for wildlife and water.",
-      "whyItMatters": "Power is a limiting factor for AI capacity. Faster permitting could ease supply over time, but cost-allocation rules may raise the price of hosted compute. Customers planning large on-premises or colocated deployments should watch how power costs are assigned."
+      "summary": "Anthropic's chief science officer replied to an OpenAI proposal that labs set shared limits using pretraining loss. He argues loss misses gains from reinforcement learning, since models with similar loss differ sharply in capability, and can be gamed. A loss cap could also push labs toward heavily RL-trained models. He proposes tracking several measures instead: overall capability, ability to evade monitors, and how much AI speeds up AI research, with independent evaluators who have employee-like access. Anthropic calls its own evidence on pretraining versus RL safety suggestive, not conclusive.",
+      "whyItMatters": "Safety pacing rules for frontier labs are still being negotiated, and they could affect release cadence and model availability. For customers, the practical point is that independent evaluation access is becoming a requirement worth asking vendors about."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "no-public-exploit-versus-planning",
-      "question": "A customer asks whether the AI labs' cryptography findings mean their data is exposed today. What is the most defensible response?",
+      "conceptId": "out-of-agent-policy-enforcement",
+      "question": "A customer wants an agent to reliably refuse refunds over $500. What does Greenlight's design suggest as the stronger approach?",
       "choices": [
-        "Nothing public shows an exploit or a break of NIST's post-quantum standards, but timelines are moving, so begin inventorying cryptography.",
-        "The findings are confirmed to break ECC P-256, so certificates using that curve should be treated as compromised and replaced at once.",
-        "Only organizations already on post-quantum standards are at risk, so classical cryptography users can wait for details before planning anything.",
-        "The weaknesses come from implementation bugs in widely used libraries, so patching affected libraries is the main way to reduce exposure."
+        "Write the limit into the system prompt in firm, explicit wording and test it against a large set of recorded customer conversations before launch.",
+        "Add a second model that reads every agent reply and sends it back for another attempt whenever the reply seems to break the limit.",
+        "Enforce the limit at the gateway on every tool call, outside the agent, so it holds even if the model ignores its instructions.",
+        "Have support staff approve each refund by hand until the agent has built a long, clean record of handling refunds without mistakes."
       ],
-      "answer": 0,
-      "explanation": "The labs say the issue is in the mathematics, does not affect NIST's post-quantum standards and is no immediate threat. The P-256 claim is an unconfirmed report, and algorithms are unnamed. Planning is justified because vendors are accelerating."
+      "answer": 2,
+      "explanation": "Greenlight moves rules out of the prompt and enforces them at the gateway or box, where the model cannot ignore them. Prompt wording, a reviewing model, and manual approval are weaker or slower substitutes."
     },
     {
       "id": "q2",
-      "articleId": "a2",
-      "conceptId": "ca-key-distrust-deadline",
-      "question": "A team runs public API endpoints and has not looked at its certificates. What does Chrome's planned P-256 CA distrust mean for them?",
+      "articleId": "a1",
+      "conceptId": "proof-bounded-by-policy-set",
+      "question": "An early tester saw the $500 refund cap verify, yet a second refund of the same order was not blocked. What is the best lesson?",
       "choices": [
-        "Only sites with their own P-256 server keys are affected, so a CA chain built on P-256 needs no attention from the site owner.",
-        "Their TLS traffic stops being encrypted in Chrome after the date, so they should add hybrid key agreement to keep encryption on.",
-        "Visitors could see full-page warnings if the chain includes an affected CA key, so confirm replacement certificates before the date.",
-        "The change applies to sites that use no post-quantum algorithms, so enabling hybrid ML-KEM removes any need to change certificates."
+        "A verified result covers only the rules that were written, so missing rules still have to be found through trace replay and human review.",
+        "The solver checks too few call sequences, so giving the verification step more compute would have caught the duplicate refund.",
+        "Natural-language rules are hard to translate into logic faithfully, so hand-written code is the safer default for most teams.",
+        "Starting the gateway in log-only mode would have blocked the duplicate refund by watching all calls across the session."
       ],
-      "answer": 2,
-      "explanation": "The distrust applies to CA keys in the certificate chain, and the result is a full-page warning, not unencrypted traffic. Hybrid key agreement is a separate recommendation and does not replace the certificates."
+      "answer": 0,
+      "explanation": "The proof applies to the policies as written; a per-transaction cap says nothing about duplicate refunds. Gaps in coverage are a rule-design problem, not a solver-power problem, and log-only mode does not block anything."
     },
     {
       "id": "q3",
-      "articleId": "a3",
-      "conceptId": "executive-claims-without-metrics",
-      "question": "A customer cites Pfizer's AI program as proof their own R&D should adopt it quickly. What is the best point to raise?",
+      "articleId": "a2",
+      "conceptId": "scoped-repair-agents",
+      "question": "Why does AutoClean limit its test-fixing agent to test files and keep it out of production code?",
       "choices": [
-        "Pfizer's results are strong enough that the customer should copy its approach, including building its own molecule-generating model.",
-        "Value comes from routine tasks like sorting multilingual safety reports, but no figures were given, so agree what to measure.",
-        "Pfizer's progress shows AI mainly helps with documents, so the customer should not expect it to affect trial success rates at all.",
-        "Pfizer's stated aim of doubling late-stage candidates is already achieved, so the customer can plan around that rate of improvement."
+        "It keeps CI costs down by limiting how many files and build targets each repair attempt has to rebuild and rerun.",
+        "It lets human reviewers skip the final sign-off on flag removal because edits confined to tests are considered low risk.",
+        "It speeds up repair retries because test-only edits no longer need to pass the static checks that run after CI.",
+        "It stops an agent from turning CI green by changing the behavior a test checks, so CI stays a trustworthy signal."
       ],
-      "answer": 1,
-      "explanation": "The article reports broad, gradual use and a goal, but no measured outcomes and only the executive's account. Treating it as proof, or as proof of no effect, both go beyond the evidence."
+      "answer": 3,
+      "explanation": "If the same agent could edit both tests and production code, it could make a failing test pass by altering what is being tested. Narrow scopes keep CI meaningful as the source of truth; human review still happens."
     },
     {
       "id": "q4",
       "articleId": "a4",
-      "conceptId": "vendor-side-secret-rotation",
-      "question": "Mixpanel disabled project API-secret authentication on its export and query APIs after the breach. What does this suggest a customer using such a vendor should do?",
+      "conceptId": "vendor-wind-down-exit-plan",
+      "question": "A customer asks whether to build production apps on a young AI app-builder platform, given the Anything shutdown. What is the strongest advice?",
       "choices": [
-        "Assume no customer data was taken, since the vendor's quick fixes show the intrusion was contained before any data access.",
-        "Wait for the vendor to name the vulnerability and the affected customer count before changing any integration or credential.",
-        "Rely on the vendor's forced sign-out of users, since that already invalidates any secrets held in the customer's own systems.",
-        "Review what secrets and data the vendor holds, rotate those, and watch for phishing, even while the details remain unclear."
+        "Wait for the vendor's chosen partner to publish a migration plan, since export tools usually arrive late in a wind-down.",
+        "Confirm now that code, databases and secrets can be exported on the customer's own terms, and keep a tested exit path.",
+        "Prefer vendors with large valuations, since the amount raised is a dependable sign a product will be supported long term.",
+        "Move to the successor the vendor recommends right away, since it will likely offer the best migration support."
       ],
-      "answer": 3,
-      "explanation": "The vendor has not said whether data was stolen or who was affected, and customers were warned about phishing. Rotating exposed secrets and watching for follow-on phishing is sensible without waiting for full disclosure."
+      "answer": 1,
+      "explanation": "Anything had a $100 million valuation and still closed with about a month before hosting ended. Portability that the customer controls is the protection; valuation and vendor-recommended successors are not."
     },
     {
       "id": "q5",
       "articleId": "a5",
-      "conceptId": "scenario-estimate-not-forecast",
-      "question": "The OECD's simulation shows an AI-related equity correction plus high energy prices cutting global growth by about 0.7 points in 2027. How should an advisor treat that figure when discussing customer budgets?",
+      "conceptId": "attack-attribution-restraint",
+      "question": "Which statement about the LG Energy Solution attack is best supported by the reporting?",
       "choices": [
-        "As a scenario of stacked shocks hurting growth, which supports prioritizing projects with near-term, defensible returns.",
-        "As the OECD's central forecast, which means customers should expect AI spending cuts in 2027 and pause any new deployments.",
-        "As evidence that AI investment is what is holding up growth today, so cutting it would be the main cause of any slowdown.",
-        "As a reason to expect AI vendors to fail, so customers should avoid any multi-year commitments with providers in this area."
+        "An AI agent carried out the attack on LG's systems, matching the October intrusions at South Korean banks and brokerages.",
+        "A financially motivated, likely Chinese-speaking group was linked to the LG plants by CrowdStrike's published analysis.",
+        "LG halted and restarted production in phases, but the cause, actor, data exposure and any AI role remain unconfirmed.",
+        "LG's fast shutdown showed that no data was taken, so customers of its IT provider can reasonably assume that nothing leaked."
       ],
-      "answer": 0,
-      "explanation": "The 0.7-point figure is a simulation of combined risks, not the baseline forecast, which is a slight upgrade. It argues for resilience and clear returns, not for pausing everything or predicting vendor failures."
+      "answer": 2,
+      "explanation": "The article does not say AI was used, CrowdStrike's attribution concerns the financial-sector attacks, and LG only said a breach was unlikely. Separating confirmed facts from adjacent context is the point."
     }
   ]
 }

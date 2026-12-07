@@ -34,5 +34,10 @@
   "ca-key-distrust-deadline",
   "executive-claims-without-metrics",
   "vendor-side-secret-rotation",
-  "build-system-trust-boundary"
+  "build-system-trust-boundary",
+  "out-of-agent-policy-enforcement",
+  "proof-bounded-by-policy-set",
+  "scoped-repair-agents",
+  "vendor-wind-down-exit-plan",
+  "attack-attribution-restraint"
 ]
