@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "date": "2026-12-08",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "cs",
+      "title": "AWS re:Invent lines up agent identities, a credential broker and database branching",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/",
+      "publishedOn": "2026-12-06",
+      "summary": "AWS used re:Invent to preview tooling for running agents inside a company's existing controls. Agents and other non-human workloads get verifiable identities built on IAM roles, and a credential broker manages OAuth tokens and API keys for outside services so the agent code does not hold them. A Bedrock gateway, in gated preview, centralizes model access, spending limits and monitoring across AWS and other providers. Aurora PostgreSQL adds branching, letting developers, agents or pull requests test migrations against isolated copies of production. Compliance automation (Assurance) and continuous penetration testing (Continuum) are listed as generally available, but most identity and gateway pieces are still previews, and the performance and cost figures are AWS's own.",
+      "whyItMatters": "Customers asking how to give agents access to real systems now have a vendor-supported pattern: identity per agent, secrets held by a broker, spend caps at a gateway. Worth raising as a design target, while noting that previews can change before they are safe to depend on."
+    },
+    {
+      "id": "a2",
+      "topic": "cyber",
+      "title": "Object capabilities offer a way to keep agents from ever holding credentials",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/",
+      "publishedOn": "2026-12-07",
+      "summary": "In a podcast, engineers from Edera describe object capabilities as a way to limit what a prompt-injected agent can leak. Instead of ambient permissions, authority sits in a transferable object that can be narrowed, or attenuated, to specific uses. A local broker on the same host holds the real OAuth token and makes calls for the agent, so the agent can use the capability but cannot extract the secret. Their guidance is to create one narrow capability per API or task, avoid grant-everything capabilities, and have a parent agent attenuate further before handing anything to a sub-agent, since it can only pass on what it holds. They estimate added latency at a few milliseconds. These are the vendor's own claims.",
+      "whyItMatters": "It reframes agent security from detecting injection to limiting blast radius, which is an easier conversation with a security team. A good question for a customer is what a hijacked agent could actually do with the access it holds today."
+    },
+    {
+      "id": "a3",
+      "topic": "tech",
+      "title": "OpenAI details how ChatGPT ads are selected apart from the answer",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/openai-chatgpt-llm-ad-stack/",
+      "publishedOn": "2026-12-07",
+      "summary": "Based on an OpenAI technical post, InfoQ describes how ChatGPT's ad system works. A custom post-trained model condenses the conversation into retrieval queries, embedding search finds candidate ads, filters check targeting, policy and budgets, and a separate auction service ranks and prices them. Ad selection runs in different services and models from answer generation, so ChatGPT still replies if ads are slow, and late ads are dropped; showing no ad counts as a success. OpenAI says ChatGPT Ads passed a $1 billion annualized run rate in under 200 days with more than 100,000 advertisers. The performance claims are OpenAI's and unverified, and commenters raised privacy concerns about using conversation context.",
+      "whyItMatters": "It is a concrete reference architecture for adding optional features next to an assistant without risking the core answer. It also signals that conversation data is becoming an ad signal, which customers may ask about when choosing consumer versus enterprise tiers."
+    },
+    {
+      "id": "a4",
+      "topic": "tech",
+      "title": "Allstate's CEO says its multiweek outage was a deliberate shutdown",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally/",
+      "publishedOn": "2026-12-07",
+      "summary": "Allstate's systems went down on November 23 and stayed disrupted for over a week. In an internal video TechCrunch verified, CEO Tom Wilson said the shutdown was necessary and intentional and that resilience plans worked, while admitting not everything went well. He did not say what triggered it, citing the risk of helping others bypass security, and did not confirm a cyberattack. Allstate has not filed a cybersecurity disclosure. Agency owners say communication was poor, that quoting and policy sales suffered, and that compensation of about $2,000 per agency does not cover lost customers. Sources said some internal systems were still down on December 7. Allstate said on December 1 that customer support was largely back.",
+      "whyItMatters": "Deliberate containment can be the right call, but partners and front-line sellers judge the response by communication and restoration order. When advising on incident or AI-risk plans, include who gets told what, and which tools return first."
+    },
+    {
+      "id": "a5",
+      "topic": "cyber",
+      "title": "CISA adds an actively exploited Microsoft Exchange XSS flaw to its catalog",
+      "source": "CISA",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "publishedOn": "2026-12-07",
+      "summary": "On December 7 CISA added CVE-2026-145693, a cross-site scripting flaw in Microsoft Exchange Server, to its Known Exploited Vulnerabilities catalog on evidence of active exploitation. The alert page lists no due date; a same-day trade-press headline says federal agencies must mitigate by Thursday, which I did not confirm from CISA. Under its directive BOD 26-04, federal agencies must prioritize rapid fixes for exposed, high-risk catalog entries and check whether systems were compromised before patching. Other organizations are not bound by it, though CISA urges them to treat catalog entries as priorities. Microsoft has reportedly published mitigations for an Exchange zero-day exploited against Outlook Web Access users, though I did not read that advisory.",
+      "whyItMatters": "Customers running self-hosted Exchange should confirm mitigation status and review logs for earlier compromise, not only patch. The catalog is a simple, free signal to point teams toward when they ask what to fix first."
+    },
+    {
+      "id": "a6",
+      "topic": "politics",
+      "title": "A confidential Nvidia deal with Beijing regulators draws export-control scrutiny",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+      "publishedOn": "2026-12-07",
+      "summary": "Chinese regulators approved Nvidia's 2019 purchase of networking maker Mellanox only after Nvidia agreed to nonpublic provisions meant to keep Chinese firms' access to the technology, according to reporting that began at CBS News. DeepSeek's own report on its 2024 V3 model says it added extra InfiniBand network cards to offset the limited bandwidth of export-approved H800 chips, which is the basis for linking the two. Jensen Huang told lawmakers it was a non-public agreement, not a secret. Whether export controls were violated is under scrutiny, not established, and the article says remote cloud access and diverted chips may matter more. Nvidia did not comment.",
+      "whyItMatters": "Chip policy, not just chip sales, shapes hardware supply and model competition, and cases like this can change availability and pricing. Customers worried about vendor geopolitics are best helped by separating confirmed facts from inference."
+    },
+    {
+      "id": "a7",
+      "topic": "tech",
+      "title": "Tesla and SpaceX call off merger talks over valuation",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
+      "publishedOn": "2026-12-07",
+      "summary": "Tesla said in a regulatory filing on Monday that merger talks with SpaceX have ended, with the companies' special committees unable to agree on terms including valuation. Tesla is dissolving its committee and ending its advisers' engagements. No valuation figures or other sticking points were disclosed. The Wall Street Journal reportedly said a deal would have forced Tesla to sell its China operations because of SpaceX's defense contracts; neither company has confirmed that. Tesla shares were expected to open down about 9 percent and SpaceX rose slightly premarket. The article does not say whether talks could resume. The companies still collaborate on a joint chip manufacturing project, Terafab.",
+      "whyItMatters": "Consolidation across AI, chips and cloud keeps being floated and unwinding, so customers should not assume supplier structures are stable. Contracts and exit plans matter more than merger rumors."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "agent-identity-broker",
+      "question": "A customer wants an agent to call several SaaS APIs on its own. Based on the AWS preview pattern, what does a credential broker add?",
+      "choices": [
+        "Tokens are encrypted inside the agent's prompt, so injected instructions can only read scrambled values.",
+        "The agent acts under its own verifiable identity while the broker keeps the OAuth tokens, so a hijacked agent has no secret to leak.",
+        "The agent receives the developer's own credentials but with a much shorter expiry, which limits how long any stolen token stays useful to an attacker.",
+        "A gateway filters outgoing text for secret-shaped strings, which reduces the need to scope what each agent may call."
+      ],
+      "answer": 1,
+      "explanation": "The broker keeps the secrets outside the agent and the agent acts under its own identity. The other choices leave a secret in the agent's reach or rely on filtering instead of limiting authority."
+    },
+    {
+      "id": "q2",
+      "articleId": "a2",
+      "conceptId": "attenuated-delegation",
+      "question": "An orchestrator agent will hand part of a task to a sub-agent under an object-capability design. What is the sound approach?",
+      "choices": [
+        "Pass the parent's full capability set to the sub-agent, since the broker already stops it from extracting any raw tokens.",
+        "Give the parent one broad capability and rely on prompt instructions to keep each sub-agent within its task.",
+        "Issue each sub-agent its own raw token with a short expiry so revocation is simpler.",
+        "Narrow the capability to what the sub-task needs before delegating, since a parent can only pass on what it holds."
+      ],
+      "answer": 3,
+      "explanation": "Attenuation limits blast radius at each hop. Full inheritance and prompt-only limits leave too much authority, and raw tokens defeat the broker."
+    },
+    {
+      "id": "q3",
+      "articleId": "a3",
+      "conceptId": "fail-open-side-path",
+      "question": "You are adding product recommendations alongside a customer's support assistant. Which design follows the lesson from OpenAI's ad stack?",
+      "choices": [
+        "Run recommendations as a separate service with a delivery deadline, drop them if late, and treat showing nothing as acceptable.",
+        "Put the recommendation logic in the assistant's own prompt so that context is shared, only one model call is needed, and latency stays predictable.",
+        "Hold the reply until recommendations return so every answer is consistent and no opportunity is missed.",
+        "Run recommendations separately but retry until they succeed so no slot goes unfilled during an outage."
+      ],
+      "answer": 0,
+      "explanation": "Isolation plus a deadline keeps the core answer working when the optional path is slow, and counting no result as success avoids pressure to fill slots badly."
+    },
+    {
+      "id": "q4",
+      "articleId": "a4",
+      "conceptId": "partner-facing-incident-plan",
+      "question": "Allstate's CEO called its shutdown intentional and said resilience plans worked, yet agencies were angry. What does this suggest for a customer's incident plan?",
+      "choices": [
+        "Judge the response mainly by how fast customer-facing core systems come back online, treating partner and agency tools as a secondary concern.",
+        "Give agencies and partners the technical trigger details early, accepting some security exposure, so that they have less reason to be frustrated.",
+        "Plan partner communication and the restoration order for seller-facing tools, as containment can be right while the response still fails them.",
+        "Avoid deliberate shutdowns where possible, because an outage the company chose is harder to defend to customers than one attackers caused."
+      ],
+      "answer": 2,
+      "explanation": "The tension was less about the decision than about communication and which systems came back first for agencies. Sharing the trigger or avoiding shutdowns do not address that."
+    },
+    {
+      "id": "q5",
+      "articleId": "a6",
+      "conceptId": "inference-versus-established-violation",
+      "question": "A customer asks whether Nvidia violated export controls through its Mellanox deal. What is the best-supported answer?",
+      "choices": [
+        "Yes, because the deal let Chinese labs work around chip limits, and enabling that workaround is itself a violation of the controls.",
+        "The deal and DeepSeek's use of InfiniBand are linked by reporting, but whether controls were violated is under scrutiny, not established.",
+        "No, because the CEO described it as a non-public agreement rather than a secret one, which indicates it was handled lawfully.",
+        "No reporting connects the deal to Chinese AI labs' hardware choices, so the question cannot be meaningfully asked until regulators publish findings."
+      ],
+      "answer": 1,
+      "explanation": "The link rests on DeepSeek's own report and the deal's terms, while a violation remains unproven; a legal conclusion either way goes beyond the evidence."
+    }
+  ]
+}

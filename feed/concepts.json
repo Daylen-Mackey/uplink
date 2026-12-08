@@ -39,5 +39,10 @@
   "proof-bounded-by-policy-set",
   "scoped-repair-agents",
   "vendor-wind-down-exit-plan",
-  "attack-attribution-restraint"
+  "attack-attribution-restraint",
+  "agent-identity-broker",
+  "attenuated-delegation",
+  "fail-open-side-path",
+  "partner-facing-incident-plan",
+  "inference-versus-established-violation"
 ]
