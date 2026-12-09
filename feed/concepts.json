@@ -44,5 +44,10 @@
   "attenuated-delegation",
   "fail-open-side-path",
   "partner-facing-incident-plan",
-  "inference-versus-established-violation"
+  "inference-versus-established-violation",
+  "forced-choice-overconfidence",
+  "no-cve-patch-lag",
+  "patch-does-not-revoke-secrets",
+  "capability-policy-scope",
+  "vendor-benchmarks-and-region-limits"
 ]
