@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "date": "2026-12-10",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "cyber",
+      "title": "HashiCorp suspends HCP Terraform after a cloud breach, alongside a separate CI compromise",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
+      "publishedOn": "2026-12-09",
+      "summary": "IBM's HashiCorp paused its hosted HCP Terraform service on December 9 after finding unauthorized access to its cloud environment. Separately, attackers used two company GitHub bot accounts to run credential-stealing workflows across 12 repositories, and a researcher reported stolen release keys, signing-service credentials and GitHub tokens from at least six of them. HashiCorp says its signing key was not compromised, that it saw no unauthorized signing from December 4 to 8, and that self-managed deployments are unaffected. It advises customers to review logs, pin dependencies with lock files, take providers only from official channels and hold off on automated upgrades. Still unknown: when the intruders got in, whether customer data was touched, and whether the two incidents are linked.",
+      "whyItMatters": "Infrastructure-as-code tooling holds the keys to customers' clouds, so a vendor's CI and hosted service are part of their attack surface. Ask customers whether provider versions are pinned and whether they could run if a hosted control plane went dark."
+    },
+    {
+      "id": "a2",
+      "topic": "cyber",
+      "title": "NemesIIS, a flaw in IIS and ASP.NET, is mass-exploited within hours of its patch",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/",
+      "publishedOn": "2026-12-10",
+      "summary": "A critical chain of three logic flaws in IIS and the ASP.NET runtime lets an unauthenticated attacker run code through one crafted web request. Any IIS server with classic ASP.NET enabled is exposed by default, including Exchange web access, SharePoint and WSUS portals. Attackers began mass exploitation within hours of Microsoft's Tuesday patches. Huntress counts more than 1,300 compromised hosts, and attackers are stealing ASP.NET machine keys, which keep working for them after a server is patched. CISA added the flaw to its exploited-vulnerabilities list with a December 12 federal deadline. Mandiant suggests patching and restarting, with web firewall rules only as a stopgap; the UK NCSC suggests isolating or restricting access where patching is impossible.",
+      "whyItMatters": "Patch-day exploitation means customers with internet-facing Windows web apps have days, not weeks. When you advise on this, treat key rotation and compromise hunting as part of the fix, not an optional extra."
+    },
+    {
+      "id": "a3",
+      "topic": "tech",
+      "title": "Nvidia's filing lists 11 risk factors, including neocloud guarantees and a export-compliance review",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
+      "publishedOn": "2026-12-09",
+      "summary": "Nvidia's delayed quarterly filing lists 11 risk factors, up from three, and TechCrunch says several now describe existing problems. The filing repeats that its financial controls should not be relied on, says a review of sales to Taiwan could lead to material fines, and notes new license rules for five Southeast Asian and Latin American countries. It reports $2.4 billion of H200 sales to China, which it can no longer make, and a $0.4 billion inventory charge. Neocloud partners have struggled with fundraising, land and power, and Nvidia has agreed to buy any committed capacity they cannot resell to others; the article cites $118 billion in accrued guarantees. The article's conspiracy theory about rival labs is a social media claim, not established.",
+      "whyItMatters": "GPU supply for customers often runs through smaller cloud providers whose financing is strained. Ask which capacity a deployment depends on, and keep a portable fallback for inference."
+    },
+    {
+      "id": "a4",
+      "topic": "economics",
+      "title": "Research suggests AI token spend is flat even as usage jumps 89%",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/",
+      "publishedOn": "2026-12-09",
+      "summary": "Citadel Securities and the spend-management firm Ramp report that since late July, business spending on AI tokens has stayed flat while consumption rose 89%, because the average price per token fell 47%. Ramp's data shows a typical firm's AI spending growing 23.6% a month in its first year but only 6.8% a month by month 18. Nearly 70% of businesses use several providers within a year, and about 8% switch each month. In November, spend with OpenAI fell 6.2% and Anthropic's rose 5.5%. Only about 1% of business spend goes to open-source models, excluding self-hosted use. The article gives no sample details for Ramp's data, so treat the figures as indicative.",
+      "whyItMatters": "Per-token prices are falling about as fast as usage grows, so budgets stay flat even as workloads expand. Design for provider portability and measure cost per task rather than per token."
+    },
+    {
+      "id": "a5",
+      "topic": "politics",
+      "title": "Sen. Hawley proposes a one-year moratorium on data center construction",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/",
+      "publishedOn": "2026-12-09",
+      "summary": "Republican Sen. Josh Hawley introduced a bill on December 9 for a one-year pause on data center construction, including upgrades to existing sites. A project could go ahead only if it covers all its utility costs, discloses its incentives, allows community input, avoids nondisclosure agreements and, where land is taken by eminent domain, pays owners 150% of market value. Hawley's office says he is the first Republican senator to back a moratorium and frames it around household power bills. The article reports no cosponsors or committee plans, so passage is uncertain. It cites a poll in which about one in nine Americans support local data centers and notes only one of 47 favorable November ballot measures passed.",
+      "whyItMatters": "Even if the bill stalls, power cost and local opposition are now bipartisan issues that can delay capacity. Customers planning large AI workloads should expect slower, pricier capacity and ask providers about energy and siting risk."
+    },
+    {
+      "id": "a6",
+      "topic": "cyber",
+      "title": "ClickFix campaign installs the OpenCode AI agent to steal browser data",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
+      "publishedOn": "2026-12-09",
+      "summary": "Microsoft describes a campaign aimed at cryptocurrency users on Windows. A fake CAPTCHA on a price site tricks people into pasting a PowerShell command, which installs a malicious Chrome extension and the legitimate open-source OpenCode coding agent. Instead of hardcoded malware logic, the attackers send the agent plain-language prompts, retry failures, switch models and pull fallback prompts from a GitHub repository if their server is down. The observed prompt, framed as an emergency backup, collects system data and browser cookies and uploads them. A scheduled task restores the pieces every hour, so removal must start with that task. Microsoft recommends restricting unauthorized scripts, enabling PowerShell script-block logging and using Constrained Language Mode.",
+      "whyItMatters": "Attackers are using ordinary agent tools as their execution layer, so signature-based detection is weaker. For customers adopting coding agents, inventory where they run and log what they execute."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "ci-compromise-versus-release-integrity",
+      "question": "A customer runs self-managed Terraform and asks what to do about the HashiCorp incident, given that the signing key shows no sign of compromise. What is the best advice?",
+      "choices": [
+        "Treat the signing-key finding as closing the matter for them, keep upgrading automatically as before, and wait for HashiCorp to send a notification if they are affected.",
+        "Pin providers with lock files, use official channels, review logs and pause automated upgrades while the CI investigation is open, even though self-managed use is not affected.",
+        "Rotate every secret held anywhere in their Terraform setup right away, because the hosted-service breach implies self-managed deployments were exposed as well.",
+        "Move to another provisioning vendor immediately, since a suspended hosted service and a CI breach mean its releases can no longer be trusted for use."
+      ],
+      "answer": 1,
+      "explanation": "The CI compromise and the cloud breach are separate. An intact signing key lowers the risk but does not remove it, so cheap supply-chain hygiene is still sensible, while the hosted breach does not imply self-managed deployments are exposed."
+    },
+    {
+      "id": "q2",
+      "articleId": "a2",
+      "conceptId": "machine-key-persistence",
+      "question": "A customer has just installed the NemesIIS patch on an internet-facing Exchange server. What else should you advise?",
+      "choices": [
+        "Nothing more is needed, because the patch removes the exploit chain and any earlier access ends with the restart.",
+        "Rely on web firewall rules in place of the patch, since the attack needs unusual long URLs that such rules can filter out.",
+        "Patch only the internet-facing servers, because the flaw sits in the applications and not in the shared web server.",
+        "Rotate the ASP.NET machine keys and hunt for webshells on exposed hosts, since stolen keys still work after patching."
+      ],
+      "answer": 3,
+      "explanation": "Attackers stole machine keys, which give access that survives patching, so key rotation and compromise hunting are part of remediation. Firewall rules are only a stopgap and the flaw sits in the shared IIS and .NET pipeline."
+    },
+    {
+      "id": "q3",
+      "articleId": "a4",
+      "conceptId": "spend-versus-usage-elasticity",
+      "question": "Usage of AI tokens rose 89% while average price fell 47% and total spend stayed flat. What does that suggest for a customer's AI budget?",
+      "choices": [
+        "Spend may stay roughly flat even as workloads grow, so forecast on volume times falling unit price and track cost per task.",
+        "Spend will keep climbing in step with usage, so budgets should assume that cheaper tokens will be fully offset by the extra consumption they encourage.",
+        "Spend is flat because usage has plateaued, so the customer can assume demand for AI features has stopped growing.",
+        "Spend will drop sharply next quarter, so the customer should delay commitments until prices fall much further."
+      ],
+      "answer": 0,
+      "explanation": "Price cuts and volume growth roughly cancelled out. That means growth in workload does not automatically raise the bill, and budgeting by cost per task is more reliable than assuming either trend."
+    },
+    {
+      "id": "q4",
+      "articleId": "a3",
+      "conceptId": "vendor-backstop-circularity",
+      "question": "Nvidia has agreed to buy committed capacity that neocloud partners cannot resell. What is the most sensible reading for a customer relying on such a neocloud?",
+      "choices": [
+        "Capacity is guaranteed to be there, because the supplier's backstop removes the neocloud's financing and power risk.",
+        "The neocloud's own risk is now irrelevant, since the supplier will absorb any shortfall and keep customers' service whole.",
+        "The backstop shifts some risk to Nvidia but does not fix the neocloud's funding, land or power problems, so continuity still deserves a fallback plan.",
+        "The arrangement means the neocloud's prices will likely fall for customers, because unsold capacity gets absorbed by Nvidia and the supply of rentable GPUs becomes more abundant."
+      ],
+      "answer": 2,
+      "explanation": "A purchase guarantee helps the neocloud's finances and moves risk onto Nvidia, but it does not build data centers or secure power, so a customer should still plan for delays or disruption."
+    },
+    {
+      "id": "q5",
+      "articleId": "a6",
+      "conceptId": "legitimate-agent-misuse",
+      "question": "Attackers are directing the legitimate OpenCode agent with plain-language prompts. What is the main defensive consequence?",
+      "choices": [
+        "Antivirus signatures for the agent binary will reliably catch it, because the tool itself is the malicious component and defenders can simply block it by name or file hash everywhere.",
+        "Controls should focus on how scripts get run, what the agent executes and which hosts it contacts, since the tool itself is legitimate and the behaviour comes from prompts.",
+        "Blocking the browser extension is enough, since the agent has no persistence of its own and stops working once the add-on is removed from the browser.",
+        "Free-tier models make the agent unreliable in practice, so the campaign poses little risk to organizations that already run standard endpoint protection tools."
+      ],
+      "answer": 1,
+      "explanation": "The agent is a normal open-source tool and the malicious logic is in prompts, so defenders need execution controls and logging. Persistence is via a scheduled task, so removing only the extension fails."
+    }
+  ]
+}

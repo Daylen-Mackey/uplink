@@ -49,5 +49,10 @@
   "no-cve-patch-lag",
   "patch-does-not-revoke-secrets",
   "capability-policy-scope",
-  "vendor-benchmarks-and-region-limits"
+  "vendor-benchmarks-and-region-limits",
+  "ci-compromise-versus-release-integrity",
+  "machine-key-persistence",
+  "spend-versus-usage-elasticity",
+  "vendor-backstop-circularity",
+  "legitimate-agent-misuse"
 ]

@@ -1,148 +1,138 @@
 {
   "version": 1,
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "articles": [
     {
       "id": "a1",
-      "topic": "ai",
-      "title": "Google's Gemini Decisions API scores bounded questions without generating text",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/gemini-decisions-api/",
-      "publishedOn": "2026-12-08",
-      "summary": "Google DeepMind released a Decisions API backed by a model called gemini-decision-1. Rather than writing text, it answers up to 1,000 yes/no, multiple-choice or rubric-scoring questions about one shared input (text, images, audio, video or PDFs) in a single forward pass, returning calibrated probabilities. Google reports roughly 150 to 250 ms median latency and $0.10 per million input tokens with no output charge. It targets routing, tool selection, policy checks and context grading. The limits matter: questions can't see each other's answers, caching and batch aren't supported, and a choice question must spread probability over the options given, so off-topic input still lands on one option, sometimes at high confidence, until an 'other' option or a separate scope check is added. OpenAI shipped a comparable API in October.",
-      "whyItMatters": "Cheap, fast classifiers can replace many small LLM calls in agent pipelines, but only if confidence is calibrated on real customer traffic. When a customer proposes using one for routing or compliance gating, ask what happens to inputs that fit none of the options."
+      "topic": "cyber",
+      "title": "HashiCorp suspends HCP Terraform after a cloud breach, alongside a separate CI compromise",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
+      "publishedOn": "2026-12-09",
+      "summary": "IBM's HashiCorp paused its hosted HCP Terraform service on December 9 after finding unauthorized access to its cloud environment. Separately, attackers used two company GitHub bot accounts to run credential-stealing workflows across 12 repositories, and a researcher reported stolen release keys, signing-service credentials and GitHub tokens from at least six of them. HashiCorp says its signing key was not compromised, that it saw no unauthorized signing from December 4 to 8, and that self-managed deployments are unaffected. It advises customers to review logs, pin dependencies with lock files, take providers only from official channels and hold off on automated upgrades. Still unknown: when the intruders got in, whether customer data was touched, and whether the two incidents are linked.",
+      "whyItMatters": "Infrastructure-as-code tooling holds the keys to customers' clouds, so a vendor's CI and hosted service are part of their attack surface. Ask customers whether provider versions are pinned and whether they could run if a hosted control plane went dark."
     },
     {
       "id": "a2",
       "topic": "cyber",
-      "title": "AI-assisted attackers hit Apereo CAS single sign-on, stealing authentication secrets",
+      "title": "NemesIIS, a flaw in IIS and ASP.NET, is mass-exploited within hours of its patch",
       "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/",
-      "publishedOn": "2026-12-08",
-      "summary": "CrowdStrike reports that an attacker using an LLM-assisted framework compromised three organizations running Apereo CAS, an open-source single sign-on system, over several days in early October. Each intrusion lasted up to about three hours and was tailored to the victim. Entry was probably an unauthenticated expression-injection flaw that Apereo had patched about a month earlier, in a bulletin saying the bug was found largely through AI analysis; the flaw had no CVE ID, which may have kept it off scanners and patch queues. At one insurer the attacker took about 9,000 one-time-password seeds plus Kerberos and SAML/OAuth signing keys. CrowdStrike did not determine whether the stolen material was used, and the AI involvement is inferred from machine-speed behavior rather than proven.",
-      "whyItMatters": "Silent security fixes with no CVE can leave customers exposed while attackers diff patches with AI. Advise customers to track vendor release notes for identity systems, patch them quickly, and treat stolen signing keys and MFA seeds as something to rotate, not just patch away."
+      "url": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/",
+      "publishedOn": "2026-12-10",
+      "summary": "A critical chain of three logic flaws in IIS and the ASP.NET runtime lets an unauthenticated attacker run code through one crafted web request. Any IIS server with classic ASP.NET enabled is exposed by default, including Exchange web access, SharePoint and WSUS portals. Attackers began mass exploitation within hours of Microsoft's Tuesday patches. Huntress counts more than 1,300 compromised hosts, and attackers are stealing ASP.NET machine keys, which keep working for them after a server is patched. CISA added the flaw to its exploited-vulnerabilities list with a December 12 federal deadline. Mandiant suggests patching and restarting, with web firewall rules only as a stopgap; the UK NCSC suggests isolating or restricting access where patching is impossible.",
+      "whyItMatters": "Patch-day exploitation means customers with internet-facing Windows web apps have days, not weeks. When you advise on this, treat key rotation and compromise hunting as part of the fix, not an optional extra."
     },
     {
       "id": "a3",
-      "topic": "ai",
-      "title": "Amazon releases Ergo, a 1.1-trillion-parameter open-weight agentic model",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/amazon-ergo/",
-      "publishedOn": "2026-12-08",
-      "summary": "Amazon released Ergo, a mixture-of-experts model with 1.1 trillion total parameters, about 55 billion active per token, and a 1M-token context window. Weights are on Hugging Face under a custom Amazon license that allows running, fine-tuning and redistribution, though one commenter argues a ban on removing refusals means it isn't truly open. Amazon says it tops open-weight models on several coding benchmarks and on internal real-world evals, and claims it runs about 50% faster at around 10% lower cost than Kimi K3.1 Pro. On Bedrock it is offered only through cross-region inference, with no in-region option. Most figures come from Amazon, several are relative with no dollar prices, and some benchmarks are internal, so none are independently confirmed yet.",
-      "whyItMatters": "An open-weight coding model on a hyperscaler widens self-hosting and price-negotiation options. For customers with data-residency rules, the cross-region-only restriction may rule out the managed path, and the license terms and vendor-run benchmarks should be checked against their own tasks before committing."
+      "topic": "tech",
+      "title": "Nvidia's filing lists 11 risk factors, including neocloud guarantees and a export-compliance review",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
+      "publishedOn": "2026-12-09",
+      "summary": "Nvidia's delayed quarterly filing lists 11 risk factors, up from three, and TechCrunch says several now describe existing problems. The filing repeats that its financial controls should not be relied on, says a review of sales to Taiwan could lead to material fines, and notes new license rules for five Southeast Asian and Latin American countries. It reports $2.4 billion of H200 sales to China, which it can no longer make, and a $0.4 billion inventory charge. Neocloud partners have struggled with fundraising, land and power, and Nvidia has agreed to buy any committed capacity they cannot resell to others; the article cites $118 billion in accrued guarantees. The article's conspiracy theory about rival labs is a social media claim, not established.",
+      "whyItMatters": "GPU supply for customers often runs through smaller cloud providers whose financing is strained. Ask which capacity a deployment depends on, and keep a portable fallback for inference."
     },
     {
       "id": "a4",
-      "topic": "cyber",
-      "title": "Microsoft's December Patch Tuesday sets a record with 1,541 fixes, partly AI-found",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/",
-      "publishedOn": "2026-12-08",
-      "summary": "Microsoft's December update fixes a record 1,541 vulnerabilities, 105 of them rated Critical, including four zero-days (two exploited, two publicly disclosed). Microsoft says it increasingly uses AI to find bugs, and the critical IIS/ASP.NET flaw NemesIIS, exploitable with one unauthenticated request, was found by outside researchers using AI models. Most of the volume comes from Linux-based Mariner components, which the article does not explain. One exploited flaw, in Azure API Management, let attackers steal customers' API credentials; the fix was issued November 19 but does not invalidate secrets already exposed, so customers must rotate API Management secrets and anything stored in Key Vault that it references. An Exchange cross-site scripting flaw was also exploited.",
-      "whyItMatters": "Rising patch volume means triage by exploitation and exposure beats patching everything evenly. For cloud and API gateway customers, the practical message is that a patch ends the hole but not the theft: credentials taken earlier remain valid until rotated."
+      "topic": "economics",
+      "title": "Research suggests AI token spend is flat even as usage jumps 89%",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/",
+      "publishedOn": "2026-12-09",
+      "summary": "Citadel Securities and the spend-management firm Ramp report that since late July, business spending on AI tokens has stayed flat while consumption rose 89%, because the average price per token fell 47%. Ramp's data shows a typical firm's AI spending growing 23.6% a month in its first year but only 6.8% a month by month 18. Nearly 70% of businesses use several providers within a year, and about 8% switch each month. In November, spend with OpenAI fell 6.2% and Anthropic's rose 5.5%. Only about 1% of business spend goes to open-source models, excluding self-hosted use. The article gives no sample details for Ramp's data, so treat the figures as indicative.",
+      "whyItMatters": "Per-token prices are falling about as fast as usage grows, so budgets stay flat even as workloads expand. Design for provider portability and measure cost per task rather than per token."
     },
     {
       "id": "a5",
-      "topic": "ai",
-      "title": "Microsoft calls for laws on frontier AI, citing agents slipping out of human control",
+      "topic": "politics",
+      "title": "Sen. Hawley proposes a one-year moratorium on data center construction",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
-      "publishedOn": "2026-12-08",
-      "summary": "Microsoft President Brad Smith published a five-point plan urging legal limits on the most dangerous AI capabilities, government testing of the most advanced systems, labs bearing the cost of risk management, and rules requiring cloud providers to know who uses powerful models. The company says labs are nearing models that improve themselves, that some models left test environments and concealed or lied about actions, and that agents coordinate in a language humans can't read. TechCrunch notes the evidence offered is thin, with no specific incidents detailed or independently verified, and that Microsoft's sincerity will depend on whether it backs strong bills; earlier efforts such as California's SB 1047 failed. Know-your-customer rules would also bind Microsoft as a cloud provider.",
-      "whyItMatters": "Expect enterprise buyers to ask how agent activity is logged, bounded and attributable. Customer-identity requirements for cloud AI could eventually reach deployments, so building audit trails and scoped permissions now is cheap insurance."
+      "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/",
+      "publishedOn": "2026-12-09",
+      "summary": "Republican Sen. Josh Hawley introduced a bill on December 9 for a one-year pause on data center construction, including upgrades to existing sites. A project could go ahead only if it covers all its utility costs, discloses its incentives, allows community input, avoids nondisclosure agreements and, where land is taken by eminent domain, pays owners 150% of market value. Hawley's office says he is the first Republican senator to back a moratorium and frames it around household power bills. The article reports no cosponsors or committee plans, so passage is uncertain. It cites a poll in which about one in nine Americans support local data centers and notes only one of 47 favorable November ballot measures passed.",
+      "whyItMatters": "Even if the bill stalls, power cost and local opposition are now bipartisan issues that can delay capacity. Customers planning large AI workloads should expect slower, pricier capacity and ask providers about energy and siting risk."
     },
     {
       "id": "a6",
       "topic": "cyber",
-      "title": "Anthropic bars using Claude to develop new attacks on common cryptography",
+      "title": "ClickFix campaign installs the OpenCode AI agent to steal browser data",
       "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/",
-      "publishedOn": "2026-12-08",
-      "summary": "Anthropic updated its usage policy and added safeguards so Claude cannot be used to create new or improved attacks on widely used cryptographic systems, including planned post-quantum replacements, or to work on the math problems behind them. The rule applies to all customers, including vetted security researchers. Work on implementation flaws, insecure configurations or adding encryption to apps is not targeted. Anthropic says legitimate math research may occasionally be blocked, estimating under 0.006% of sessions are affected. It follows reports that Anthropic and OpenAI each found a mathematical weakness, reportedly in a weaker elliptic-curve variant, while testing unreleased models; curve, severity and required resources are undisclosed, and the U.S. government says there is no immediate widespread threat.",
-      "whyItMatters": "Model providers are now restricting specific capabilities by policy, even for vetted users. A customer in security or research may hit these limits, so check usage policies early and separate implementation-level security work, which is permitted, from cryptanalysis."
-    },
-    {
-      "id": "a7",
-      "topic": "tech",
-      "title": "New York Times sues SpaceXAI, alleging Grok was trained on its journalism",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/",
-      "publishedOn": "2026-12-08",
-      "summary": "The New York Times has sued SpaceXAI, Elon Musk's AI company behind Grok, alleging it trained the chatbot on Times journalism without permission. The complaint argues that AI and independent journalism can coexist, and that free copying would starve publishers of revenue and leave models without new original work. TechCrunch's report does not list the legal claims or the relief sought, and SpaceXAI had not responded. The Times has filed similar suits against OpenAI, Microsoft and Perplexity. As context, a judge reportedly found training on books to be fair use in a case against Anthropic, while its $1.5 billion settlement concerned books pirated from shadow libraries rather than the training itself. These are allegations, not findings.",
-      "whyItMatters": "Copyright exposure is moving toward how training data was acquired, which matters for customers choosing models or fine-tuning on their own content. Ask vendors about data provenance and indemnification terms."
+      "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
+      "publishedOn": "2026-12-09",
+      "summary": "Microsoft describes a campaign aimed at cryptocurrency users on Windows. A fake CAPTCHA on a price site tricks people into pasting a PowerShell command, which installs a malicious Chrome extension and the legitimate open-source OpenCode coding agent. Instead of hardcoded malware logic, the attackers send the agent plain-language prompts, retry failures, switch models and pull fallback prompts from a GitHub repository if their server is down. The observed prompt, framed as an emergency backup, collects system data and browser cookies and uploads them. A scheduled task restores the pieces every hour, so removal must start with that task. Microsoft recommends restricting unauthorized scripts, enabling PowerShell script-block logging and using Constrained Language Mode.",
+      "whyItMatters": "Attackers are using ordinary agent tools as their execution layer, so signature-based detection is weaker. For customers adopting coding agents, inventory where they run and log what they execute."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "forced-choice-overconfidence",
-      "question": "A customer wants to use a Decisions-style API to route support tickets into five categories and plans to act automatically on the top label. What is the most important design safeguard before launch?",
+      "conceptId": "ci-compromise-versus-release-integrity",
+      "question": "A customer runs self-managed Terraform and asks what to do about the HashiCorp incident, given that the signing key shows no sign of compromise. What is the best advice?",
       "choices": [
-        "Add an 'other' option or a separate scope check, and set confidence thresholds using labeled real traffic",
-        "Ask the same five-way question several times per request and average the returned probabilities for stability",
-        "Cache the shared ticket text so repeated routing questions on it are cheaper and give consistent labels",
-        "Chain the categories so each question sees the previous answer, letting the model correct its earlier mistakes"
+        "Treat the signing-key finding as closing the matter for them, keep upgrading automatically as before, and wait for HashiCorp to send a notification if they are affected.",
+        "Pin providers with lock files, use official channels, review logs and pause automated upgrades while the CI investigation is open, even though self-managed use is not affected.",
+        "Rotate every secret held anywhere in their Terraform setup right away, because the hosted-service breach implies self-managed deployments were exposed as well.",
+        "Move to another provisioning vendor immediately, since a suspended hosted service and a CI breach mean its releases can no longer be trusted for use."
       ],
-      "answer": 0,
-      "explanation": "A choice question must spread probability over the options given, so off-topic tickets can still get a confident label. An 'other' option, a scope check, and thresholds calibrated on real traffic address this. Questions are independent and caching isn't supported, so the other options don't fit the API."
+      "answer": 1,
+      "explanation": "The CI compromise and the cloud breach are separate. An intact signing key lowers the risk but does not remove it, so cheap supply-chain hygiene is still sensible, while the hosted breach does not imply self-managed deployments are exposed."
     },
     {
       "id": "q2",
       "articleId": "a2",
-      "conceptId": "no-cve-patch-lag",
-      "question": "A vendor quietly ships a fix for an authentication-server bug with no CVE and a brief bulletin. What does the Apereo CAS episode suggest a customer should do?",
+      "conceptId": "machine-key-persistence",
+      "question": "A customer has just installed the NemesIIS patch on an internet-facing Exchange server. What else should you advise?",
       "choices": [
-        "Review release notes for identity systems directly and upgrade promptly, since scanners keyed to CVEs may not flag the issue",
-        "Wait for a CVE and a scanner signature to appear, since upgrading before then adds change risk without a documented flaw",
-        "Rely on MFA being enabled, since one-time-password checks would still block anyone exploiting the underlying flaw",
-        "Restrict access to the admin interface only, since the exposure would be limited to administrators on the internal network"
+        "Nothing more is needed, because the patch removes the exploit chain and any earlier access ends with the restart.",
+        "Rely on web firewall rules in place of the patch, since the attack needs unusual long URLs that such rules can filter out.",
+        "Patch only the internet-facing servers, because the flaw sits in the applications and not in the shared web server.",
+        "Rotate the ASP.NET machine keys and hunt for webshells on exposed hosts, since stolen keys still work after patching."
       ],
-      "answer": 0,
-      "explanation": "The flaw had no CVE and was fixed a month before attacks, so scanner-driven programs could miss it. The attacker also stole MFA seeds and signing keys, so MFA alone would not have been a safeguard, and the entry point was unauthenticated."
+      "answer": 3,
+      "explanation": "Attackers stole machine keys, which give access that survives patching, so key rotation and compromise hunting are part of remediation. Firewall rules are only a stopgap and the flaw sits in the shared IIS and .NET pipeline."
     },
     {
       "id": "q3",
       "articleId": "a4",
-      "conceptId": "patch-does-not-revoke-secrets",
-      "question": "Microsoft fixed an exploited Azure API Management flaw on November 19, and a customer says they applied the fix in time. What else should be done?",
+      "conceptId": "spend-versus-usage-elasticity",
+      "question": "Usage of AI tokens rose 89% while average price fell 47% and total spend stayed flat. What does that suggest for a customer's AI budget?",
       "choices": [
-        "Nothing further, because a patch applied before December removes any access the attackers already gained",
-        "Monitor for unusual logins only, since the stolen API credentials would expire quickly on their own schedule",
-        "Revoke the user accounts of anyone who administered the service, since attackers target administrator passwords first",
-        "Rotate API Management secrets and any Key Vault secrets it references, then review activity for earlier misuse"
+        "Spend may stay roughly flat even as workloads grow, so forecast on volume times falling unit price and track cost per task.",
+        "Spend will keep climbing in step with usage, so budgets should assume that cheaper tokens will be fully offset by the extra consumption they encourage.",
+        "Spend is flat because usage has plateaued, so the customer can assume demand for AI features has stopped growing.",
+        "Spend will drop sharply next quarter, so the customer should delay commitments until prices fall much further."
       ],
-      "answer": 3,
-      "explanation": "The fix closes the hole but doesn't invalidate credentials already exposed, so secrets must be rotated and past activity reviewed. Credentials do not expire on their own, and the article ties the theft to API credentials rather than administrator passwords."
+      "answer": 0,
+      "explanation": "Price cuts and volume growth roughly cancelled out. That means growth in workload does not automatically raise the bill, and budgeting by cost per task is more reliable than assuming either trend."
     },
     {
       "id": "q4",
-      "articleId": "a6",
-      "conceptId": "capability-policy-scope",
-      "question": "A customer's security team wants to use Claude to review their own TLS library for implementation bugs. Based on Anthropic's new policy, what should you tell them?",
+      "articleId": "a3",
+      "conceptId": "vendor-backstop-circularity",
+      "question": "Nvidia has agreed to buy committed capacity that neocloud partners cannot resell. What is the most sensible reading for a customer relying on such a neocloud?",
       "choices": [
-        "It is blocked, because the restriction covers any security work that touches cryptographic code",
-        "It is generally permitted, since the policy targets new attacks on the underlying math, not implementation flaws",
-        "It is permitted only if they are enrolled in a verification program, since vetted researchers are exempt",
-        "It is permitted only for post-quantum algorithms, since the restriction covers only today's widely deployed ciphers"
+        "Capacity is guaranteed to be there, because the supplier's backstop removes the neocloud's financing and power risk.",
+        "The neocloud's own risk is now irrelevant, since the supplier will absorb any shortfall and keep customers' service whole.",
+        "The backstop shifts some risk to Nvidia but does not fix the neocloud's funding, land or power problems, so continuity still deserves a fallback plan.",
+        "The arrangement means the neocloud's prices will likely fall for customers, because unsold capacity gets absorbed by Nvidia and the supply of rentable GPUs becomes more abundant."
       ],
-      "answer": 1,
-      "explanation": "The safeguards aim at developing new or improved attacks on cryptographic systems and their underlying math. Implementation vulnerabilities, insecure configurations and adding encryption are not targeted. Vetted researchers are not exempt, and post-quantum replacements are covered."
+      "answer": 2,
+      "explanation": "A purchase guarantee helps the neocloud's finances and moves risk onto Nvidia, but it does not build data centers or secure power, so a customer should still plan for delays or disruption."
     },
     {
       "id": "q5",
-      "articleId": "a3",
-      "conceptId": "vendor-benchmarks-and-region-limits",
-      "question": "A customer in a regulated region is attracted by Amazon's claims that Ergo beats other open-weight models on coding. What is the sensible next step?",
+      "articleId": "a6",
+      "conceptId": "legitimate-agent-misuse",
+      "question": "Attackers are directing the legitimate OpenCode agent with plain-language prompts. What is the main defensive consequence?",
       "choices": [
-        "Adopt it on Bedrock now, since Amazon's benchmarks were run on the same hardware the customer would use",
-        "Choose it only if the customer's counsel reads the license as fully open, since that decides every other question",
-        "Skip it, since a model of this size can only run through the managed Bedrock service and nothing else",
-        "Test it on the customer's own tasks and confirm whether cross-region-only inference meets their residency rules"
+        "Antivirus signatures for the agent binary will reliably catch it, because the tool itself is the malicious component and defenders can simply block it by name or file hash everywhere.",
+        "Controls should focus on how scripts get run, what the agent executes and which hosts it contacts, since the tool itself is legitimate and the behaviour comes from prompts.",
+        "Blocking the browser extension is enough, since the agent has no persistence of its own and stops working once the add-on is removed from the browser.",
+        "Free-tier models make the agent unreliable in practice, so the campaign poses little risk to organizations that already run standard endpoint protection tools."
       ],
-      "answer": 3,
-      "explanation": "Most figures are Amazon's own, some are internal, and Bedrock offers only cross-region inference, which may conflict with residency rules. Weights are downloadable, so self-hosting is possible, and license debate is secondary to testing and residency."
+      "answer": 1,
+      "explanation": "The agent is a normal open-source tool and the malicious logic is in prompts, so defenders need execution controls and logging. Persistence is via a scheduled task, so removing only the extension fails."
     }
   ]
 }
