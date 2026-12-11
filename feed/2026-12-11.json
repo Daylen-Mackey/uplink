@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "date": "2026-12-11",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "ai",
+      "title": "Anthropic raises its misalignment risk rating and calls automated AI R&D risk 'uncertain'",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/risk-report-updates",
+      "publishedOn": "2026-12-10",
+      "summary": "Anthropic published two updates to its August risk report. It now rates catastrophic misalignment risk as low rather than very low, and it says this is not because of any incident: its newest internal model is much more capable, which makes confidence harder to earn. The company also moved the risk from automating AI research from low to uncertain, citing cases where models produced improvements fit for production use, and its view that no frontier developer can yet stop a determined, well-resourced actor from stealing model weights. In response it delayed pretraining of its next frontier model until January, is trialling a 14-day wait before using new models for capabilities research, and now requires restricted compute clusters for its most capable models. Anthropic admits the alignment rating rests partly on subjective judgment.",
+      "whyItMatters": "Risk ratings from a model vendor are now moving with capability, not just incidents, and release pacing may shift as a result. When a customer asks about vendor stability, point to roadmap slippage as a planning risk and suggest keeping model choice swappable rather than betting a deployment on one release date."
+    },
+    {
+      "id": "a2",
+      "topic": "cyber",
+      "title": "Trail of Bits reports unpatched critical flaws in orjson, a JSON library behind many AI tools",
+      "source": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+      "publishedOn": "2026-12-11",
+      "summary": "Simon Willison relays a Trail of Bits report of critical vulnerabilities in orjson, a fast JSON parsing library for Python written partly in C. According to the post, no fixed version exists because the maintainer has not released one. The risk is greatest where the library parses JSON from untrusted sources. Trail of Bits recommends removing orjson or switching to a fork it published called meteorjson. The post notes orjson is a very widely downloaded package, around 227 million monthly downloads, and that projects including vLLM, AutoGPT, Streamlit and DSPy depend on it. The post does not describe the individual flaws or list affected versions, and the original Trail of Bits write-up could not be opened for this summary, so details remain unconfirmed here.",
+      "whyItMatters": "Many AI stacks pull in orjson indirectly through serving and agent frameworks, so teams may be exposed without ever choosing it. Offer customers a dependency inventory for anything that parses external JSON, such as model outputs or tool responses, and a plan for swapping the package while no upstream fix exists."
+    },
+    {
+      "id": "a3",
+      "topic": "tech",
+      "title": "Meta pushes personal AI agents off WhatsApp as regulators step in",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
+      "publishedOn": "2026-12-10",
+      "summary": "WhatsApp is restricting third-party personal AI agents. Instinct's CEO says the cutoff starts December 14, and Twin's CEO says Meta gave it 30 days to shut down in most of the world. Instinct will stay on WhatsApp in Europe, Brazil and Turkey, where regulators have acted to stop Meta shutting out rival assistants, and the UK competition authority has opened an investigation. The article reports no official Meta rationale. The founders call the move anticompetitive and note Meta is building its own agent, Muse, which Sensor Tower data in the article puts at more than 35 million downloads. Instinct is moving to RCS on Google Messages, its own Android app, Telegram and Signal, and WhatsApp offers an experimental bring-your-own-API-key route.",
+      "whyItMatters": "Any agent product that lives inside someone else's messaging platform carries distribution risk that can change on 30 days' notice. When advising a customer on channels, recommend keeping the agent logic independent of the channel so it can move, and treat platform policy as a contract risk."
+    },
+    {
+      "id": "a4",
+      "topic": "tech",
+      "title": "Nscale pauses a West Virginia data center planned for Anthropic capacity",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/",
+      "publishedOn": "2026-12-10",
+      "summary": "UK developer Nscale says it is ramping down work at its Monarch campus in West Virginia, which it attributed to project financing and current market conditions, and it hopes to close new financing in the first quarter. TechCrunch says the pause is likely to run into 2027. The site was reportedly slated to supply Anthropic with about a third of its initial 1.38 gigawatts, as part of a plan the article says Anthropic has described as up to $45 billion of Nvidia-chip spending. The article links the halt to Nvidia's pullback from financing data centers and to Nvidia's own report that neocloud partners face capital-raising delays, but it shows no direct causal link. It includes no comment from Anthropic or Nvidia.",
+      "whyItMatters": "Compute supply that depends on third-party financing can slip even for well-funded labs. For customers planning around a model's capacity, rate limits or regional availability, it is reasonable to ask vendors about supply commitments and to design for degraded throughput or a second provider."
+    },
+    {
+      "id": "a5",
+      "topic": "economics",
+      "title": "Fed raises rates again as November inflation holds at 3.7%",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html",
+      "publishedOn": "2026-12-10",
+      "summary": "The Federal Reserve approved a quarter-point rate rise on December 9, unanimously, and officials signalled at least two more increases in 2027 even while expecting inflation to drift lower. The next day's report showed November consumer prices down 0.1% from October but still up 3.7% from a year earlier, matching forecasts. Core prices, which exclude food and energy, rose 0.2% for the month and 2.9% annually. A drop in energy prices, with gasoline down 8.6%, pulled the headline figure down, while food and shelter rose. CNBC reports markets priced roughly an 80% chance of another hike in January, and that the White House is calling for cuts, a tension the Fed has so far resisted. Analysts quoted point to AI infrastructure costs as one concern for underlying inflation.",
+      "whyItMatters": "Rising rates tighten customer budgets and raise the bar for projects to show payback within a year or two. When scoping an AI project, lead with measurable savings and phase the spend, because a finance team may be comparing it with a higher cost of capital."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "capability-driven-risk-rating",
+      "question": "Anthropic moved its misalignment risk rating from very low to low. How should a customer read that change?",
+      "choices": [
+        "It reflects reduced confidence as capability grows, with no specific incident behind it, so it is a signal to plan for uncertainty.",
+        "It reflects a documented case of a deployed model acting against its instructions, so customers should pause rollouts of that model.",
+        "It reflects a change in how Anthropic words its reports, so the underlying assessment of the models is unchanged from August.",
+        "It reflects an external auditor's finding on model weights, so the next step is for customers to verify their own access controls."
+      ],
+      "answer": 0,
+      "explanation": "Anthropic says the change is not based on an incident; the newest model is more capable, which makes confidence harder to achieve. It also says the rating partly rests on subjective judgment."
+    },
+    {
+      "id": "q2",
+      "articleId": "a2",
+      "conceptId": "transitive-dependency-exposure",
+      "question": "A customer's agent stack never lists orjson, yet a vendor tells them to check for it. What is the most sensible next step?",
+      "choices": [
+        "Pin the current version, since a pinned version cannot receive the flawed code and will stay safe until a patch appears.",
+        "Wait for the maintainer's fix, since flaws are only a concern once public exploit code for them has been released.",
+        "Inventory the dependency tree for orjson, prioritize services parsing untrusted JSON, and plan a swap to the published fork.",
+        "Block external JSON at the network edge, since the library's exposure is limited to traffic arriving from outside the company."
+      ],
+      "answer": 2,
+      "explanation": "Frameworks pull in orjson indirectly, and no upstream fix exists. Trail of Bits advises removing it or using its fork, with exposure greatest where untrusted JSON is parsed."
+    },
+    {
+      "id": "q3",
+      "articleId": "a3",
+      "conceptId": "platform-policy-distribution-risk",
+      "question": "Meta gave some agent startups about 30 days to leave WhatsApp. What does this suggest about building a customer-facing agent on a messaging platform?",
+      "choices": [
+        "Build natively on the largest platform, because its scale makes policy changes unlikely to touch products with many users.",
+        "Separate the agent logic from the channel layer, so moving to another channel is a configuration change rather than a rebuild.",
+        "Prefer the platform's experimental API-key route, because it is endorsed by the platform and so protects against future restrictions.",
+        "Rely on regulators to keep access open, since actions in a few regions mean the platform will not enforce elsewhere."
+      ],
+      "answer": 1,
+      "explanation": "The platform can change terms quickly, and exemptions apply only in some regions. Keeping the agent independent of any one channel limits the damage of a cutoff."
+    },
+    {
+      "id": "q4",
+      "articleId": "a4",
+      "conceptId": "financing-dependent-compute-supply",
+      "question": "Nscale paused a data center that was meant to supply Anthropic. What is a reasonable inference for a team relying on a model vendor's capacity?",
+      "choices": [
+        "Vendor capacity is settled once a contract is signed, so the pause affects only the developer's investors and not model availability.",
+        "Nvidia has shown that demand for GPUs has collapsed, so customers should expect lower prices and ample capacity soon.",
+        "Anthropic caused the halt by cancelling its plan, so the pause is evidence that the company has reduced its spending.",
+        "Planned capacity can slip when financing tightens, so it is prudent to design for lower throughput or add a second provider."
+      ],
+      "answer": 3,
+      "explanation": "Nscale cited financing and market conditions, and the article draws no confirmed causal link to Anthropic or Nvidia. The practical point is that supply plans can slip, so build in resilience."
+    },
+    {
+      "id": "q5",
+      "articleId": "a5",
+      "conceptId": "cost-of-capital-project-scoping",
+      "question": "The Fed raised rates and signalled more increases in 2027. How does this change how you scope an AI project for a cost-conscious customer?",
+      "choices": [
+        "Delay all projects until rates fall, since savings from automation are not realistic during a tightening cycle.",
+        "Shift to measurable early savings and phased spending, since finance teams may weigh payback against a higher cost of capital.",
+        "Promote the project mainly on strategic positioning, since budget approval depends less on payback when borrowing costs rise.",
+        "Move spend to fixed multi-year commitments, since locking in vendor prices now protects against the rise in interest rates."
+      ],
+      "answer": 1,
+      "explanation": "Higher rates raise the hurdle for payback, so phased delivery with measurable savings is easier to approve than a large upfront bet."
+    }
+  ]
+}

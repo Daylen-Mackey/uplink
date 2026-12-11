@@ -54,5 +54,10 @@
   "machine-key-persistence",
   "spend-versus-usage-elasticity",
   "vendor-backstop-circularity",
-  "legitimate-agent-misuse"
+  "legitimate-agent-misuse",
+  "capability-driven-risk-rating",
+  "transitive-dependency-exposure",
+  "platform-policy-distribution-risk",
+  "financing-dependent-compute-supply",
+  "cost-of-capital-project-scoping"
 ]
