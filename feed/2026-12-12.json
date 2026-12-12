@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "date": "2026-12-12",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "ai",
+      "title": "OpenAI releases GPT-6.3 Astra at unchanged prices with 3x ChatGPT usage",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "publishedOn": "2026-12-11",
+      "summary": "OpenAI released GPT-6.3 Astra, its new flagship model, in ChatGPT, Codex and the API as gpt-6.3-astra. API prices match GPT-6.2 Astra: $8 per million input tokens, $40 per million output tokens. Plus, Pro and Business plans get triple the usage, and serving is about 25% faster. New options include native audio and video input and a persistent mode that lets the model keep working on one request for up to 24 hours. OpenAI's own benchmark table shows small leads over rivals on agentic coding; an independent index still puts Claude Fable 5.2 about one point ahead. Simon Willison notes OpenAI's pitch is mostly about lower cost per task, since the extra score uses few additional output tokens.",
+      "whyItMatters": "Headline scores are now close enough that cost per finished task and latency decide model choice. With a customer, suggest re-running their own workload on the new model before switching, and treat vendor tables as a starting hypothesis."
+    },
+    {
+      "id": "a2",
+      "topic": "ai",
+      "title": "Anthropic tells developers to strip old scaffolding from agent harnesses",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/",
+      "publishedOn": "2026-12-10",
+      "summary": "Anthropic published a playbook arguing that agent harnesses built for older Claude models carry rules and checks that newer models no longer need. On its own toy support-desk benchmark, forcing a re-lookup after refunds raised cost about 23% with no gain, a reviewer on every tool call raised cost about 89% with no accuracy benefit, and mandatory routing to a specialist added about 55%. Claude Code dropped over 80% of its system prompt for the newest models without a measurable coding-eval loss. Too tight a token budget hurt: a 6,000-token budget resolved 41% of late tickets versus 100% at 40,000. Audit commands are included. InfoQ did not verify the numbers, and they come from a vendor benchmark.",
+      "whyItMatters": "Agent scaffolding behaves like technical debt that grows with every model upgrade. When advising a team, propose an upgrade routine: remove one safeguard at a time and compare eval score and cost, rather than assuming old guardrails still earn their price."
+    },
+    {
+      "id": "a3",
+      "topic": "cyber",
+      "title": "Mozilla reports 146 Firefox bugs from an agentic pipeline with strict verification gates",
+      "source": "OpenAI",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "publishedOn": "2026-12-11",
+      "summary": "In a customer story published by OpenAI, Mozilla describes an agent workflow built on GPT-6 Cyber and the Codex SDK that reported 146 Firefox bugs, 17 of them high-severity, in about three weeks. Each target runs in its own virtual machine with Firefox source and fuzzing tools. A finding counts only if it passes a deterministic check, such as a test case that crashes the browser. A second agent then checks that the first did not alter code to force the crash and rates severity. Engineers review the evidence and the patch before merge. The figures are Mozilla's as reported by a vendor, with no independent verification, no stated false-positive rate and no baseline for the claimed eightfold increase.",
+      "whyItMatters": "The pattern worth copying is not the model but the gates: reproducible evidence, a separate checker, and human sign-off. In customer talks about agentic security or code review, ask what proves a finding is real before anyone is asked to trust it."
+    },
+    {
+      "id": "a4",
+      "topic": "cs",
+      "title": "Cloudsmith launches a registry to version and govern agent skills",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/cloudsmith-ai-skill-registry/",
+      "publishedOn": "2026-12-12",
+      "summary": "Cloudsmith added a registry that stores, caches and governs agent skills and Claude plugins as versioned packages. Platform teams point it at trusted GitHub repositories, developers pull only from those upstreams, and each release gets a version or commit hash plus a checksum. Deny rules can block a skill or version, pulls land in the same audit log as other artifacts, and a repository can act as a Claude Code plugin marketplace. Cloudsmith argues that skills are shared through chat, email, drives and catalogs, so firms often cannot say which skills their agents run, and that unreviewed skills resemble unvetted open-source dependencies. That framing is the vendor's. JFrog, AWS and Google offer rival registries, and availability is described inconsistently.",
+      "whyItMatters": "Skills are executable instructions that inherit an agent's access, so they belong in the software supply chain. Ask customers who can publish skills, how versions are pinned and whether pulls are logged before agent use spreads beyond engineers."
+    },
+    {
+      "id": "a5",
+      "topic": "tech",
+      "title": "Nvidia proposes owning and inspecting AI systems to answer chip-diversion concerns",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
+      "publishedOn": "2026-12-10",
+      "summary": "After a third congressional appearance this month, Nvidia chief executive Jensen Huang outlined a plan to curb chip diversion. Nvidia would sell complete systems to cloud providers while keeping ownership, require providers to disclose end users and obtain Commerce Department licenses where needed, inspect systems in person, and require non-U.S. neoclouds to run an open-source monitoring program called Fleet Intelligence. Huang said the plan would have caught possible diversion through the Singapore firm Megaspeed, which the U.S. government suspects of sending chips to China. He denied suspecting it and called an affair with a woman linked to the case a serious personal mistake. Lawmakers criticized vague answers, and Sen. Mark Warner wants him back in January. Whether Huang knew of diversion remains disputed.",
+      "whyItMatters": "Export-compliance rules may change how GPU capacity is sold and who can rent it, especially from smaller neoclouds. Customers planning large compute commitments should ask providers about licensing exposure and substitution plans if supply is restricted."
+    },
+    {
+      "id": "a6",
+      "topic": "politics",
+      "title": "Senate passes stopgap funding bill, averting a shutdown and shifting control of the Copyright Office",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/12/us-senate-passes-bill-to-avert-government-shutdown-sending-it-to-trump",
+      "publishedOn": "2026-12-12",
+      "summary": "The Senate voted 82-14 on Friday to extend federal funding through March 19, hours before a midnight deadline, and sent the bill to President Trump after the House passed it earlier in the week. It largely holds spending flat and adds money for Navy shipbuilding and military cyber and AI programs. According to the report, it also gives Trump control over the U.S. Copyright Office, which the article says would benefit AI companies seeking looser intellectual-property rules; that characterization is the outlet's, and the bill's practical effect is not detailed. Sen. Rick Scott briefly delayed the vote with a failed daylight saving amendment. Congress has shut down the government three times since January 2025, and Democrats take both chambers on January 3.",
+      "whyItMatters": "The shutdown risk is pushed to March, which steadies federal buyers and contractors for now. Copyright policy for AI training could shift through administrative action rather than legislation, so customers with content or data exposure should keep contracts flexible."
+    },
+    {
+      "id": "a7",
+      "topic": "economics",
+      "title": "Estimate puts the cost of lost entry-level jobs from AI at $11 billion a year",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/10/ai-entry-level-jobs-us-economy.html",
+      "publishedOn": "2026-12-10",
+      "summary": "Economic consultancy Implan estimates that fewer entry-level hires in AI-exposed fields could cut U.S. GDP by about $11 billion a year and tax revenue by about $2.5 billion. The model starts from a Census Bureau working paper finding 159,000 fewer workers aged 22 to 24 hired in exposed industries since ChatGPT launched, then adds lost consumer spending, including about 79,500 further jobs. The New York Fed puts recent-graduate unemployment at 5.2%, up from 4% in late 2022. The figure is a model output, not a measurement, and some economists doubt AI is the main cause, pointing to factors like remote work. The long-term effects, such as slower family formation, are projections.",
+      "whyItMatters": "Entry-level hiring is becoming a visible political and reputational issue for firms that automate. When customers frame AI projects around headcount, suggest reporting redeployment and skill-building outcomes alongside savings, and be cautious with single-cause claims."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "cost-per-task-over-headline-score",
+      "question": "A customer asks whether to move to GPT-6.3 Astra because OpenAI's table shows it ahead on a coding benchmark. What is the most sensible advice?",
+      "choices": [
+        "Switch now, since the benchmark lead is the best available evidence of what their production coding quality will be.",
+        "Test it on their own tasks against the current model, comparing cost per completed task, since the margins are small and self-reported.",
+        "Hold off until an independent leaderboard confirms the lead, since vendor tables rarely reflect cost differences at all.",
+        "Stay on the current model, since an independent index ranking a rival one point higher means that rival is the better buy."
+      ],
+      "answer": 1,
+      "explanation": "Leads of one or two points on vendor-run tests are weak evidence, and an independent index ranks Fable 5.2 slightly higher. Cost per finished task and the customer's own workload decide the choice."
+    },
+    {
+      "id": "q2",
+      "articleId": "a2",
+      "conceptId": "scaffolding-debt",
+      "question": "A team upgrades to a newer model but keeps a harness that runs a reviewer after every tool call and forces re-verification after refunds. What is the best next step?",
+      "choices": [
+        "Keep every check, because added verification is cheap insurance and rarely changes cost in customer-facing workflows.",
+        "Remove them all at once, since the vendor's benchmark showed the checks added cost with no gain on its tasks.",
+        "Add emphasis words like CRITICAL to the instructions so the model follows the checks more reliably than before.",
+        "Relax the checks one at a time and compare eval score and cost against the current harness before keeping each change."
+      ],
+      "answer": 3,
+      "explanation": "Anthropic's own numbers come from a toy benchmark, so the lesson is to measure. Incremental removal with evals shows which safeguards still earn their cost. Emphasis words also raised cost in its tests."
+    },
+    {
+      "id": "q3",
+      "articleId": "a3",
+      "conceptId": "deterministic-verification-gate",
+      "question": "Why does Mozilla require a crash-reproducing test and a second agent check before an engineer reviews a finding?",
+      "choices": [
+        "Reproducible evidence plus a check that no code was altered to force the crash means engineers review fewer false leads.",
+        "A passing deterministic test shows the proposed patch fixes the root cause, so engineers can skip checking the fix itself.",
+        "Every theory the agent forms gets counted once the second agent rates its severity, which is how the 146-bug total is reached.",
+        "A crash is easier for a model to judge than a patch, so the first agent can grade its own work faster and more cheaply."
+      ],
+      "answer": 0,
+      "explanation": "The gates filter out unreal findings before human time is spent. Engineers still confirm the patch addresses the underlying problem, and only findings that pass the checks are counted."
+    },
+    {
+      "id": "q4",
+      "articleId": "a4",
+      "conceptId": "skill-supply-chain-governance",
+      "question": "Why would a company treat agent skills like package dependencies, with versioning, upstream allow-lists and audit logs?",
+      "choices": [
+        "Skills are mostly documentation, so the main concern is keeping wording consistent across teams for readability and onboarding.",
+        "Skills are small enough that a one-time review at creation covers the risk, so later versions can be pulled without further checks.",
+        "Agents run a skill's instructions and scripts with existing access, so unvetted or unversioned skills can change behavior untraceably.",
+        "Skills come from a single vendor marketplace, so the risk sits mainly in that vendor's review process rather than the company's controls."
+      ],
+      "answer": 2,
+      "explanation": "Skills execute with the agent's existing permissions and spread through many informal channels. Pinning versions, restricting upstreams and logging pulls give the same traceability as for code dependencies."
+    },
+    {
+      "id": "q5",
+      "articleId": "a7",
+      "conceptId": "model-estimate-versus-causation",
+      "question": "A customer executive cites the $11 billion figure as proof that AI is destroying entry-level hiring. What is the best response?",
+      "choices": [
+        "Agree, since the Census paper measured fewer hires in exposed fields after ChatGPT launched, which establishes AI as the cause of the decline.",
+        "Treat it as a model estimate built on correlation, since some economists doubt AI is the main driver; use it as a risk signal.",
+        "Dismiss it, because young workers are a small share of spending and the GDP effect is therefore negligible for planning purposes.",
+        "Note that it counts only direct job losses, so the true economic cost is probably well above the stated amount."
+      ],
+      "answer": 1,
+      "explanation": "The figure is a model output layered on a correlation, with causation contested. The estimate does include a secondary spending effect, and the aggregate spending effect is modest, so neither extreme fits."
+    }
+  ]
+}
