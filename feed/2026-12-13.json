@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "date": "2026-12-13",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "ai",
+      "title": "WSJ: OpenAI missed most November revenue targets, with enterprise sales 42% short",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+      "publishedOn": "2026-12-12",
+      "summary": "TechCrunch relays a Wall Street Journal report that OpenAI fell short of most revenue goals in November. According to the WSJ, enterprise product sales landed 42% below target, consumer subscriptions also missed, and large advertisers were slow to raise spending. Corporate sales reportedly grew about 1% month over month versus roughly 6% for consumers, and spending from some large customers, including GitHub, Jane Street and OpenRouter, reportedly fell sharply. Suggested causes are earlier price cuts and a poor reception for GPT-6.2, which are speculation. Sam Altman did acknowledge that people disliked parts of 6.2, and OpenAI is reportedly counting on the newly launched GPT-6.3 Astra to turn things around. None of the figures are confirmed by OpenAI, and the article carries no company response.",
+      "whyItMatters": "Even the largest vendor's enterprise demand can swing quickly, and big buyers evidently shift spend between models. Customers should avoid hard-wiring one provider; with a client you might ask how quickly they could re-run their evals on another model if pricing or quality changed."
+    },
+    {
+      "id": "a2",
+      "topic": "cs",
+      "title": "GitLab 19.6 adds per-tool permissions and audit trails for AI agents",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/gitlab-19-6-ai-governance/",
+      "publishedOn": "2026-12-11",
+      "summary": "GitLab's 19.6 release, shipped November 19 and covered by InfoQ on December 11, adds governance controls for AI agents. Administrators can set each tool exposed through GitLab's MCP server to Always Allow, Always Ask or Always Deny, applying the rule centrally whichever client connects. MCP actions generate audit events that separate agent activity from human activity, and scheduled automations run under scoped service accounts so actions trace to one identity. Workspace subagents can be limited to specific tools. AI code review can approve or request changes on merge requests, but it does not replace mandatory human approvals. The central MCP permissions and scheduled automations are still beta (Premium and Ultimate for MCP permissions), and the article offers no data on how well the new automated security features work.",
+      "whyItMatters": "Agent rollouts in regulated companies often stall on questions of who did what and what an agent may touch. Central tool-level allow, ask and deny rules plus agent-tagged audit logs are the pattern to propose; note that beta status means pilots rather than production mandates."
+    },
+    {
+      "id": "a3",
+      "topic": "cs",
+      "title": "Cloudflare lets sites expose a search endpoint that agents can query directly",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/",
+      "publishedOn": "2026-12-10",
+      "summary": "Cloudflare's beta Search for Agents lets a site owner switch on an endpoint at /.well-known/search. Cloudflare crawls and indexes the site, then answers queries with relevance-scored Markdown passages rather than a generated answer, so the calling agent brings its own model. Retrieval combines keyword and vector search, returns up to 10 chunks and refreshes every 24 hours. The endpoint obeys the zone's bot management and WAF rules, and page tags tell agents how to call it. It is billed under AI Search pricing, and the embedding model cannot change without rebuilding the index. Early testers report duplicate translated pages crowding results, dropped query strings that cause 404s, and a path that is a Cloudflare convention rather than a registered standard.",
+      "whyItMatters": "Companies publishing documentation or catalogs may soon be asked to serve agents as well as people. It is worth discussing who controls the retrieval layer, how fresh it must be, and what access rules apply before agents start hitting it."
+    },
+    {
+      "id": "a4",
+      "topic": "cyber",
+      "title": "GitHub confirms customer data was in repositories stolen via a poisoned VS Code extension",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/",
+      "publishedOn": "2026-12-11",
+      "summary": "GitHub has now confirmed that its May breach exposed limited customer information. Attackers copied about 4,300 private internal repositories, roughly 500 more than first reported. GitHub says the data was mostly records for managing and supporting accounts, including some names and professional contact details, and it has notified affected enterprise customers. The intrusion began on May 18 when an employee's Nx Console extension for Visual Studio Code received a malicious automatic update. Stolen credentials then pulled secrets through workflows in 11 repositories. GitHub says nothing hosted inside customer organizations was affected, that it replaced credentials and an Enterprise Server update signing key, and that it does not expect more impact. It plans tighter limits on employee extensions. These conclusions are GitHub's own, and the customer count is undisclosed.",
+      "whyItMatters": "Developer tooling that updates itself is part of the attack surface, and a vendor's internal repositories can hold customer details. Ask customers whether they restrict IDE extensions, and whether their vendor contracts require prompt disclosure when a supplier's internal data is taken."
+    },
+    {
+      "id": "a5",
+      "topic": "cyber",
+      "title": "Principal cyberattack leaves millions locked out of retirement accounts for over a week",
+      "source": "The Record",
+      "url": "https://therecord.media/principal-investments-cyberattack-disruption-for-customers",
+      "publishedOn": "2026-12-11",
+      "summary": "Principal, an Iowa-based firm administering retirement plans for many large employers, discovered an attack on December 2 and took customer-facing systems offline the next day as a precaution. As of December 11, some systems were back but account access remained limited. Retirement transactions could not be processed, some insurance claims were delayed, and payments that need printed checks were held up, though some automated annuity and pension payments continued. A class action has been filed by customers who could not reach funds. Principal says savings remain invested and safe. The company has not said whether data was stolen, who is responsible, how the attackers got in, or when service will fully return. The report adds that pension systems in New York City and Alabama also restricted access after separate attacks.",
+      "whyItMatters": "For customers that depend on a platform provider, the main exposure here is availability rather than theft. Asking what a client does when a critical provider is down for ten days is a useful continuity question, especially for any AI workflow tied to that provider."
+    },
+    {
+      "id": "a6",
+      "topic": "cyber",
+      "title": "GitHub's bug bounty payouts near $1 million as AI-assisted reports surge",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/",
+      "publishedOn": "2026-12-12",
+      "summary": "GitHub paid $967,280 in bounties from January through November 2026, already above the $756,278 it paid in all of 2025. Submissions passed 4,100, more than double last year, and GitHub says researchers' use of AI is part of the reason. A record $100,000 went to Wiz researchers for a critical remote code execution flaw in its internal Git infrastructure. In response, GitHub tightened evaluation: reports now need a working proof of concept and validated results. It also created a permanent invite-only VIP program with top rewards above $30,000, while the public program now pays fixed amounts up to $10,000. GitHub's message is that researchers can use any tools but must demonstrate real impact.",
+      "whyItMatters": "AI is lifting both the number of findings and the noise, so triage, not discovery, becomes the bottleneck. Teams adding AI security testing should require reproducible proof of exploitability before anything reaches an engineer's queue."
+    },
+    {
+      "id": "a7",
+      "topic": "politics",
+      "title": "Reported US talks on 'soft nationalization' of frontier AI face clearance hurdles",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
+      "publishedOn": "2026-12-11",
+      "summary": "TechCrunch, citing Axios, reports that US officials and leading AI companies are discussing options for tighter government control of frontier AI. Ideas reportedly include treating frontier research as a national security secret, placing security personnel inside labs, and requiring federal approval before the most capable models are deployed. The article's own argument is that many top researchers are foreign-born and most non-citizens cannot get standard clearances, and it suggests lifestyle factors could complicate vetting. Those points are opinion and inference rather than sourced facts, and no named official is quoted. It links the talks to worries about unreleased models, cryptography advances and espionage against labs. Nothing has been announced or decided, and the Axios report itself was not independently verified here.",
+      "whyItMatters": "If approval gates before model release ever materialize, deployment timelines and model availability could shift. With customers, treat it as a scenario to plan for, such as keeping model choices swappable, rather than as a settled rule."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "single-vendor-spend-volatility",
+      "question": "A customer built their whole assistant on one frontier provider and asks whether the reported OpenAI sales slowdown should change their plans. What is the best-supported advice?",
+      "choices": [
+        "Keep the provider if it fits, but keep evals portable so they can be re-run on another model; buyers reportedly shift spend fast",
+        "Move the workload to a different vendor now, because the reported missed targets show the provider's models are weaker than competitors'",
+        "Wait for the company to confirm the figures before changing anything, because the report cannot inform any architectural decision",
+        "Renegotiate for a bigger committed-spend discount, since a vendor missing targets will likely accept a deeper long-term commitment"
+      ],
+      "answer": 0,
+      "explanation": "The figures are single-source and unconfirmed, and they do not show model quality. They do suggest buyers move spend readily, so portability of evals and prompts is a cheap hedge. Migrating now overreacts; ignoring the report entirely or deepening commitment goes the wrong way."
+    },
+    {
+      "id": "q2",
+      "articleId": "a2",
+      "conceptId": "central-tool-permission-tiers",
+      "question": "A bank wants coding agents to use its source platform through MCP but fears agents changing things unnoticed. Which GitLab-style control best addresses that?",
+      "choices": [
+        "Letting each developer's agent client decide which tools it may call, with usage summarized in monthly reports",
+        "Requiring a human to approve every AI-generated merge request, with no separate record of which actions came from agents",
+        "Giving agents a shared administrator account so every action is traceable to one well-known identity",
+        "Central allow, ask or deny rules per MCP tool, plus audit events that distinguish agent actions from human ones"
+      ],
+      "answer": 3,
+      "explanation": "Central per-tool rules apply whichever client connects, and agent-tagged audit events show what agents did. Client-side choices are not enforced centrally, human approval alone leaves no agent record, and a shared admin account is over-privileged and blurs attribution."
+    },
+    {
+      "id": "q3",
+      "articleId": "a3",
+      "conceptId": "retrieval-endpoint-ownership",
+      "question": "A documentation team is weighing Cloudflare's Search for Agents for their site. What should they understand before enabling it?",
+      "choices": [
+        "It returns generated answers, so they must review the model's wording for accuracy before agents see it",
+        "It returns scored passages from an index refreshed on a schedule, so duplicates, freshness and access rules need tuning",
+        "It becomes a registered web standard once enabled, so any agent will find it without extra tags or discovery work",
+        "It bypasses their bot and firewall rules for agents, so access has to be restricted separately in the application itself"
+      ],
+      "answer": 1,
+      "explanation": "The endpoint returns retrieved Markdown passages, not generated text, from an index synced every 24 hours, and early testers hit duplicate-content and query-string problems. It respects the zone's bot and WAF rules, and the path is a Cloudflare convention, not a registered standard."
+    },
+    {
+      "id": "q4",
+      "articleId": "a4",
+      "conceptId": "developer-tool-auto-update-risk",
+      "question": "After reading GitHub's account of its May breach, what is the most useful control to suggest to an engineering-heavy customer?",
+      "choices": [
+        "Rotate all repository secrets on a regular schedule, since the attack succeeded mainly because the secrets had grown old",
+        "Move all private repositories to a different hosting provider, since the stolen code all came from one platform's systems",
+        "Restrict which IDE extensions staff can install and how they update, since a trusted extension update was the entry point",
+        "Block outside contributors from internal workflows, since the intrusion began with a pull request from an outsider"
+      ],
+      "answer": 2,
+      "explanation": "The reported entry point was a malicious automatic update to a VS Code extension on an employee machine, and GitHub's own planned fix is tighter extension limits. Rotation helps afterward, switching hosts does not address the vector, and no external pull request was involved."
+    },
+    {
+      "id": "q5",
+      "articleId": "a5",
+      "conceptId": "provider-outage-dependency-continuity",
+      "question": "Principal's customers lost account access for over a week while the company said savings remained invested. What lesson fits a business that relies on a critical provider?",
+      "choices": [
+        "Unauthorized access to savings was the main harm, so priority should go to strengthening customer passwords and fraud alerts",
+        "The outage shows the provider is poorly run, so the business should simply replace it with a competitor right away",
+        "Availability is its own risk: plan alternate processes for a multi-day provider outage, apart from theft planning",
+        "Because data theft has not been confirmed, the incident has little relevance beyond the provider's own customers"
+      ],
+      "answer": 2,
+      "explanation": "The reported harm was inability to transact, with delayed payments and a class action, even though funds were said to be safe. Continuity for a long provider outage is a distinct planning item. Theft is unconfirmed, and one incident does not prove poor management or justify an instant swap."
+    }
+  ]
+}

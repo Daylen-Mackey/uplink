@@ -1,148 +1,148 @@
 {
   "version": 1,
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "articles": [
     {
       "id": "a1",
       "topic": "ai",
-      "title": "OpenAI releases GPT-6.3 Astra at unchanged prices with 3x ChatGPT usage",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
-      "publishedOn": "2026-12-11",
-      "summary": "OpenAI released GPT-6.3 Astra, its new flagship model, in ChatGPT, Codex and the API as gpt-6.3-astra. API prices match GPT-6.2 Astra: $8 per million input tokens, $40 per million output tokens. Plus, Pro and Business plans get triple the usage, and serving is about 25% faster. New options include native audio and video input and a persistent mode that lets the model keep working on one request for up to 24 hours. OpenAI's own benchmark table shows small leads over rivals on agentic coding; an independent index still puts Claude Fable 5.2 about one point ahead. Simon Willison notes OpenAI's pitch is mostly about lower cost per task, since the extra score uses few additional output tokens.",
-      "whyItMatters": "Headline scores are now close enough that cost per finished task and latency decide model choice. With a customer, suggest re-running their own workload on the new model before switching, and treat vendor tables as a starting hypothesis."
+      "title": "WSJ: OpenAI missed most November revenue targets, with enterprise sales 42% short",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+      "publishedOn": "2026-12-12",
+      "summary": "TechCrunch relays a Wall Street Journal report that OpenAI fell short of most revenue goals in November. According to the WSJ, enterprise product sales landed 42% below target, consumer subscriptions also missed, and large advertisers were slow to raise spending. Corporate sales reportedly grew about 1% month over month versus roughly 6% for consumers, and spending from some large customers, including GitHub, Jane Street and OpenRouter, reportedly fell sharply. Suggested causes are earlier price cuts and a poor reception for GPT-6.2, which are speculation. Sam Altman did acknowledge that people disliked parts of 6.2, and OpenAI is reportedly counting on the newly launched GPT-6.3 Astra to turn things around. None of the figures are confirmed by OpenAI, and the article carries no company response.",
+      "whyItMatters": "Even the largest vendor's enterprise demand can swing quickly, and big buyers evidently shift spend between models. Customers should avoid hard-wiring one provider; with a client you might ask how quickly they could re-run their evals on another model if pricing or quality changed."
     },
     {
       "id": "a2",
-      "topic": "ai",
-      "title": "Anthropic tells developers to strip old scaffolding from agent harnesses",
+      "topic": "cs",
+      "title": "GitLab 19.6 adds per-tool permissions and audit trails for AI agents",
       "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/",
-      "publishedOn": "2026-12-10",
-      "summary": "Anthropic published a playbook arguing that agent harnesses built for older Claude models carry rules and checks that newer models no longer need. On its own toy support-desk benchmark, forcing a re-lookup after refunds raised cost about 23% with no gain, a reviewer on every tool call raised cost about 89% with no accuracy benefit, and mandatory routing to a specialist added about 55%. Claude Code dropped over 80% of its system prompt for the newest models without a measurable coding-eval loss. Too tight a token budget hurt: a 6,000-token budget resolved 41% of late tickets versus 100% at 40,000. Audit commands are included. InfoQ did not verify the numbers, and they come from a vendor benchmark.",
-      "whyItMatters": "Agent scaffolding behaves like technical debt that grows with every model upgrade. When advising a team, propose an upgrade routine: remove one safeguard at a time and compare eval score and cost, rather than assuming old guardrails still earn their price."
+      "url": "https://www.infoq.com/news/2026/12/gitlab-19-6-ai-governance/",
+      "publishedOn": "2026-12-11",
+      "summary": "GitLab's 19.6 release, shipped November 19 and covered by InfoQ on December 11, adds governance controls for AI agents. Administrators can set each tool exposed through GitLab's MCP server to Always Allow, Always Ask or Always Deny, applying the rule centrally whichever client connects. MCP actions generate audit events that separate agent activity from human activity, and scheduled automations run under scoped service accounts so actions trace to one identity. Workspace subagents can be limited to specific tools. AI code review can approve or request changes on merge requests, but it does not replace mandatory human approvals. The central MCP permissions and scheduled automations are still beta (Premium and Ultimate for MCP permissions), and the article offers no data on how well the new automated security features work.",
+      "whyItMatters": "Agent rollouts in regulated companies often stall on questions of who did what and what an agent may touch. Central tool-level allow, ask and deny rules plus agent-tagged audit logs are the pattern to propose; note that beta status means pilots rather than production mandates."
     },
     {
       "id": "a3",
-      "topic": "cyber",
-      "title": "Mozilla reports 146 Firefox bugs from an agentic pipeline with strict verification gates",
-      "source": "OpenAI",
-      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
-      "publishedOn": "2026-12-11",
-      "summary": "In a customer story published by OpenAI, Mozilla describes an agent workflow built on GPT-6 Cyber and the Codex SDK that reported 146 Firefox bugs, 17 of them high-severity, in about three weeks. Each target runs in its own virtual machine with Firefox source and fuzzing tools. A finding counts only if it passes a deterministic check, such as a test case that crashes the browser. A second agent then checks that the first did not alter code to force the crash and rates severity. Engineers review the evidence and the patch before merge. The figures are Mozilla's as reported by a vendor, with no independent verification, no stated false-positive rate and no baseline for the claimed eightfold increase.",
-      "whyItMatters": "The pattern worth copying is not the model but the gates: reproducible evidence, a separate checker, and human sign-off. In customer talks about agentic security or code review, ask what proves a finding is real before anyone is asked to trust it."
+      "topic": "cs",
+      "title": "Cloudflare lets sites expose a search endpoint that agents can query directly",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/",
+      "publishedOn": "2026-12-10",
+      "summary": "Cloudflare's beta Search for Agents lets a site owner switch on an endpoint at /.well-known/search. Cloudflare crawls and indexes the site, then answers queries with relevance-scored Markdown passages rather than a generated answer, so the calling agent brings its own model. Retrieval combines keyword and vector search, returns up to 10 chunks and refreshes every 24 hours. The endpoint obeys the zone's bot management and WAF rules, and page tags tell agents how to call it. It is billed under AI Search pricing, and the embedding model cannot change without rebuilding the index. Early testers report duplicate translated pages crowding results, dropped query strings that cause 404s, and a path that is a Cloudflare convention rather than a registered standard.",
+      "whyItMatters": "Companies publishing documentation or catalogs may soon be asked to serve agents as well as people. It is worth discussing who controls the retrieval layer, how fresh it must be, and what access rules apply before agents start hitting it."
     },
     {
       "id": "a4",
-      "topic": "cs",
-      "title": "Cloudsmith launches a registry to version and govern agent skills",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/cloudsmith-ai-skill-registry/",
-      "publishedOn": "2026-12-12",
-      "summary": "Cloudsmith added a registry that stores, caches and governs agent skills and Claude plugins as versioned packages. Platform teams point it at trusted GitHub repositories, developers pull only from those upstreams, and each release gets a version or commit hash plus a checksum. Deny rules can block a skill or version, pulls land in the same audit log as other artifacts, and a repository can act as a Claude Code plugin marketplace. Cloudsmith argues that skills are shared through chat, email, drives and catalogs, so firms often cannot say which skills their agents run, and that unreviewed skills resemble unvetted open-source dependencies. That framing is the vendor's. JFrog, AWS and Google offer rival registries, and availability is described inconsistently.",
-      "whyItMatters": "Skills are executable instructions that inherit an agent's access, so they belong in the software supply chain. Ask customers who can publish skills, how versions are pinned and whether pulls are logged before agent use spreads beyond engineers."
+      "topic": "cyber",
+      "title": "GitHub confirms customer data was in repositories stolen via a poisoned VS Code extension",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/",
+      "publishedOn": "2026-12-11",
+      "summary": "GitHub has now confirmed that its May breach exposed limited customer information. Attackers copied about 4,300 private internal repositories, roughly 500 more than first reported. GitHub says the data was mostly records for managing and supporting accounts, including some names and professional contact details, and it has notified affected enterprise customers. The intrusion began on May 18 when an employee's Nx Console extension for Visual Studio Code received a malicious automatic update. Stolen credentials then pulled secrets through workflows in 11 repositories. GitHub says nothing hosted inside customer organizations was affected, that it replaced credentials and an Enterprise Server update signing key, and that it does not expect more impact. It plans tighter limits on employee extensions. These conclusions are GitHub's own, and the customer count is undisclosed.",
+      "whyItMatters": "Developer tooling that updates itself is part of the attack surface, and a vendor's internal repositories can hold customer details. Ask customers whether they restrict IDE extensions, and whether their vendor contracts require prompt disclosure when a supplier's internal data is taken."
     },
     {
       "id": "a5",
-      "topic": "tech",
-      "title": "Nvidia proposes owning and inspecting AI systems to answer chip-diversion concerns",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
-      "publishedOn": "2026-12-10",
-      "summary": "After a third congressional appearance this month, Nvidia chief executive Jensen Huang outlined a plan to curb chip diversion. Nvidia would sell complete systems to cloud providers while keeping ownership, require providers to disclose end users and obtain Commerce Department licenses where needed, inspect systems in person, and require non-U.S. neoclouds to run an open-source monitoring program called Fleet Intelligence. Huang said the plan would have caught possible diversion through the Singapore firm Megaspeed, which the U.S. government suspects of sending chips to China. He denied suspecting it and called an affair with a woman linked to the case a serious personal mistake. Lawmakers criticized vague answers, and Sen. Mark Warner wants him back in January. Whether Huang knew of diversion remains disputed.",
-      "whyItMatters": "Export-compliance rules may change how GPU capacity is sold and who can rent it, especially from smaller neoclouds. Customers planning large compute commitments should ask providers about licensing exposure and substitution plans if supply is restricted."
+      "topic": "cyber",
+      "title": "Principal cyberattack leaves millions locked out of retirement accounts for over a week",
+      "source": "The Record",
+      "url": "https://therecord.media/principal-investments-cyberattack-disruption-for-customers",
+      "publishedOn": "2026-12-11",
+      "summary": "Principal, an Iowa-based firm administering retirement plans for many large employers, discovered an attack on December 2 and took customer-facing systems offline the next day as a precaution. As of December 11, some systems were back but account access remained limited. Retirement transactions could not be processed, some insurance claims were delayed, and payments that need printed checks were held up, though some automated annuity and pension payments continued. A class action has been filed by customers who could not reach funds. Principal says savings remain invested and safe. The company has not said whether data was stolen, who is responsible, how the attackers got in, or when service will fully return. The report adds that pension systems in New York City and Alabama also restricted access after separate attacks.",
+      "whyItMatters": "For customers that depend on a platform provider, the main exposure here is availability rather than theft. Asking what a client does when a critical provider is down for ten days is a useful continuity question, especially for any AI workflow tied to that provider."
     },
     {
       "id": "a6",
-      "topic": "politics",
-      "title": "Senate passes stopgap funding bill, averting a shutdown and shifting control of the Copyright Office",
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/12/us-senate-passes-bill-to-avert-government-shutdown-sending-it-to-trump",
+      "topic": "cyber",
+      "title": "GitHub's bug bounty payouts near $1 million as AI-assisted reports surge",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/",
       "publishedOn": "2026-12-12",
-      "summary": "The Senate voted 82-14 on Friday to extend federal funding through March 19, hours before a midnight deadline, and sent the bill to President Trump after the House passed it earlier in the week. It largely holds spending flat and adds money for Navy shipbuilding and military cyber and AI programs. According to the report, it also gives Trump control over the U.S. Copyright Office, which the article says would benefit AI companies seeking looser intellectual-property rules; that characterization is the outlet's, and the bill's practical effect is not detailed. Sen. Rick Scott briefly delayed the vote with a failed daylight saving amendment. Congress has shut down the government three times since January 2025, and Democrats take both chambers on January 3.",
-      "whyItMatters": "The shutdown risk is pushed to March, which steadies federal buyers and contractors for now. Copyright policy for AI training could shift through administrative action rather than legislation, so customers with content or data exposure should keep contracts flexible."
+      "summary": "GitHub paid $967,280 in bounties from January through November 2026, already above the $756,278 it paid in all of 2025. Submissions passed 4,100, more than double last year, and GitHub says researchers' use of AI is part of the reason. A record $100,000 went to Wiz researchers for a critical remote code execution flaw in its internal Git infrastructure. In response, GitHub tightened evaluation: reports now need a working proof of concept and validated results. It also created a permanent invite-only VIP program with top rewards above $30,000, while the public program now pays fixed amounts up to $10,000. GitHub's message is that researchers can use any tools but must demonstrate real impact.",
+      "whyItMatters": "AI is lifting both the number of findings and the noise, so triage, not discovery, becomes the bottleneck. Teams adding AI security testing should require reproducible proof of exploitability before anything reaches an engineer's queue."
     },
     {
       "id": "a7",
-      "topic": "economics",
-      "title": "Estimate puts the cost of lost entry-level jobs from AI at $11 billion a year",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/10/ai-entry-level-jobs-us-economy.html",
-      "publishedOn": "2026-12-10",
-      "summary": "Economic consultancy Implan estimates that fewer entry-level hires in AI-exposed fields could cut U.S. GDP by about $11 billion a year and tax revenue by about $2.5 billion. The model starts from a Census Bureau working paper finding 159,000 fewer workers aged 22 to 24 hired in exposed industries since ChatGPT launched, then adds lost consumer spending, including about 79,500 further jobs. The New York Fed puts recent-graduate unemployment at 5.2%, up from 4% in late 2022. The figure is a model output, not a measurement, and some economists doubt AI is the main cause, pointing to factors like remote work. The long-term effects, such as slower family formation, are projections.",
-      "whyItMatters": "Entry-level hiring is becoming a visible political and reputational issue for firms that automate. When customers frame AI projects around headcount, suggest reporting redeployment and skill-building outcomes alongside savings, and be cautious with single-cause claims."
+      "topic": "politics",
+      "title": "Reported US talks on 'soft nationalization' of frontier AI face clearance hurdles",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
+      "publishedOn": "2026-12-11",
+      "summary": "TechCrunch, citing Axios, reports that US officials and leading AI companies are discussing options for tighter government control of frontier AI. Ideas reportedly include treating frontier research as a national security secret, placing security personnel inside labs, and requiring federal approval before the most capable models are deployed. The article's own argument is that many top researchers are foreign-born and most non-citizens cannot get standard clearances, and it suggests lifestyle factors could complicate vetting. Those points are opinion and inference rather than sourced facts, and no named official is quoted. It links the talks to worries about unreleased models, cryptography advances and espionage against labs. Nothing has been announced or decided, and the Axios report itself was not independently verified here.",
+      "whyItMatters": "If approval gates before model release ever materialize, deployment timelines and model availability could shift. With customers, treat it as a scenario to plan for, such as keeping model choices swappable, rather than as a settled rule."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "cost-per-task-over-headline-score",
-      "question": "A customer asks whether to move to GPT-6.3 Astra because OpenAI's table shows it ahead on a coding benchmark. What is the most sensible advice?",
+      "conceptId": "single-vendor-spend-volatility",
+      "question": "A customer built their whole assistant on one frontier provider and asks whether the reported OpenAI sales slowdown should change their plans. What is the best-supported advice?",
       "choices": [
-        "Switch now, since the benchmark lead is the best available evidence of what their production coding quality will be.",
-        "Test it on their own tasks against the current model, comparing cost per completed task, since the margins are small and self-reported.",
-        "Hold off until an independent leaderboard confirms the lead, since vendor tables rarely reflect cost differences at all.",
-        "Stay on the current model, since an independent index ranking a rival one point higher means that rival is the better buy."
+        "Keep the provider if it fits, but keep evals portable so they can be re-run on another model; buyers reportedly shift spend fast",
+        "Move the workload to a different vendor now, because the reported missed targets show the provider's models are weaker than competitors'",
+        "Wait for the company to confirm the figures before changing anything, because the report cannot inform any architectural decision",
+        "Renegotiate for a bigger committed-spend discount, since a vendor missing targets will likely accept a deeper long-term commitment"
       ],
-      "answer": 1,
-      "explanation": "Leads of one or two points on vendor-run tests are weak evidence, and an independent index ranks Fable 5.2 slightly higher. Cost per finished task and the customer's own workload decide the choice."
+      "answer": 0,
+      "explanation": "The figures are single-source and unconfirmed, and they do not show model quality. They do suggest buyers move spend readily, so portability of evals and prompts is a cheap hedge. Migrating now overreacts; ignoring the report entirely or deepening commitment goes the wrong way."
     },
     {
       "id": "q2",
       "articleId": "a2",
-      "conceptId": "scaffolding-debt",
-      "question": "A team upgrades to a newer model but keeps a harness that runs a reviewer after every tool call and forces re-verification after refunds. What is the best next step?",
+      "conceptId": "central-tool-permission-tiers",
+      "question": "A bank wants coding agents to use its source platform through MCP but fears agents changing things unnoticed. Which GitLab-style control best addresses that?",
       "choices": [
-        "Keep every check, because added verification is cheap insurance and rarely changes cost in customer-facing workflows.",
-        "Remove them all at once, since the vendor's benchmark showed the checks added cost with no gain on its tasks.",
-        "Add emphasis words like CRITICAL to the instructions so the model follows the checks more reliably than before.",
-        "Relax the checks one at a time and compare eval score and cost against the current harness before keeping each change."
+        "Letting each developer's agent client decide which tools it may call, with usage summarized in monthly reports",
+        "Requiring a human to approve every AI-generated merge request, with no separate record of which actions came from agents",
+        "Giving agents a shared administrator account so every action is traceable to one well-known identity",
+        "Central allow, ask or deny rules per MCP tool, plus audit events that distinguish agent actions from human ones"
       ],
       "answer": 3,
-      "explanation": "Anthropic's own numbers come from a toy benchmark, so the lesson is to measure. Incremental removal with evals shows which safeguards still earn their cost. Emphasis words also raised cost in its tests."
+      "explanation": "Central per-tool rules apply whichever client connects, and agent-tagged audit events show what agents did. Client-side choices are not enforced centrally, human approval alone leaves no agent record, and a shared admin account is over-privileged and blurs attribution."
     },
     {
       "id": "q3",
       "articleId": "a3",
-      "conceptId": "deterministic-verification-gate",
-      "question": "Why does Mozilla require a crash-reproducing test and a second agent check before an engineer reviews a finding?",
+      "conceptId": "retrieval-endpoint-ownership",
+      "question": "A documentation team is weighing Cloudflare's Search for Agents for their site. What should they understand before enabling it?",
       "choices": [
-        "Reproducible evidence plus a check that no code was altered to force the crash means engineers review fewer false leads.",
-        "A passing deterministic test shows the proposed patch fixes the root cause, so engineers can skip checking the fix itself.",
-        "Every theory the agent forms gets counted once the second agent rates its severity, which is how the 146-bug total is reached.",
-        "A crash is easier for a model to judge than a patch, so the first agent can grade its own work faster and more cheaply."
+        "It returns generated answers, so they must review the model's wording for accuracy before agents see it",
+        "It returns scored passages from an index refreshed on a schedule, so duplicates, freshness and access rules need tuning",
+        "It becomes a registered web standard once enabled, so any agent will find it without extra tags or discovery work",
+        "It bypasses their bot and firewall rules for agents, so access has to be restricted separately in the application itself"
       ],
-      "answer": 0,
-      "explanation": "The gates filter out unreal findings before human time is spent. Engineers still confirm the patch addresses the underlying problem, and only findings that pass the checks are counted."
+      "answer": 1,
+      "explanation": "The endpoint returns retrieved Markdown passages, not generated text, from an index synced every 24 hours, and early testers hit duplicate-content and query-string problems. It respects the zone's bot and WAF rules, and the path is a Cloudflare convention, not a registered standard."
     },
     {
       "id": "q4",
       "articleId": "a4",
-      "conceptId": "skill-supply-chain-governance",
-      "question": "Why would a company treat agent skills like package dependencies, with versioning, upstream allow-lists and audit logs?",
+      "conceptId": "developer-tool-auto-update-risk",
+      "question": "After reading GitHub's account of its May breach, what is the most useful control to suggest to an engineering-heavy customer?",
       "choices": [
-        "Skills are mostly documentation, so the main concern is keeping wording consistent across teams for readability and onboarding.",
-        "Skills are small enough that a one-time review at creation covers the risk, so later versions can be pulled without further checks.",
-        "Agents run a skill's instructions and scripts with existing access, so unvetted or unversioned skills can change behavior untraceably.",
-        "Skills come from a single vendor marketplace, so the risk sits mainly in that vendor's review process rather than the company's controls."
+        "Rotate all repository secrets on a regular schedule, since the attack succeeded mainly because the secrets had grown old",
+        "Move all private repositories to a different hosting provider, since the stolen code all came from one platform's systems",
+        "Restrict which IDE extensions staff can install and how they update, since a trusted extension update was the entry point",
+        "Block outside contributors from internal workflows, since the intrusion began with a pull request from an outsider"
       ],
       "answer": 2,
-      "explanation": "Skills execute with the agent's existing permissions and spread through many informal channels. Pinning versions, restricting upstreams and logging pulls give the same traceability as for code dependencies."
+      "explanation": "The reported entry point was a malicious automatic update to a VS Code extension on an employee machine, and GitHub's own planned fix is tighter extension limits. Rotation helps afterward, switching hosts does not address the vector, and no external pull request was involved."
     },
     {
       "id": "q5",
-      "articleId": "a7",
-      "conceptId": "model-estimate-versus-causation",
-      "question": "A customer executive cites the $11 billion figure as proof that AI is destroying entry-level hiring. What is the best response?",
+      "articleId": "a5",
+      "conceptId": "provider-outage-dependency-continuity",
+      "question": "Principal's customers lost account access for over a week while the company said savings remained invested. What lesson fits a business that relies on a critical provider?",
       "choices": [
-        "Agree, since the Census paper measured fewer hires in exposed fields after ChatGPT launched, which establishes AI as the cause of the decline.",
-        "Treat it as a model estimate built on correlation, since some economists doubt AI is the main driver; use it as a risk signal.",
-        "Dismiss it, because young workers are a small share of spending and the GDP effect is therefore negligible for planning purposes.",
-        "Note that it counts only direct job losses, so the true economic cost is probably well above the stated amount."
+        "Unauthorized access to savings was the main harm, so priority should go to strengthening customer passwords and fraud alerts",
+        "The outage shows the provider is poorly run, so the business should simply replace it with a competitor right away",
+        "Availability is its own risk: plan alternate processes for a multi-day provider outage, apart from theft planning",
+        "Because data theft has not been confirmed, the incident has little relevance beyond the provider's own customers"
       ],
-      "answer": 1,
-      "explanation": "The figure is a model output layered on a correlation, with causation contested. The estimate does include a secondary spending effect, and the aggregate spending effect is modest, so neither extreme fits."
+      "answer": 2,
+      "explanation": "The reported harm was inability to transact, with delayed payments and a class action, even though funds were said to be safe. Continuity for a long provider outage is a distinct planning item. Theft is unconfirmed, and one incident does not prove poor management or justify an instant swap."
     }
   ]
 }
