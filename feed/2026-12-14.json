@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "date": "2026-12-14",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "cs",
+      "title": "A migration case study shows agents stay predictable when wrapped in bounded loops and deterministic checks",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/articles/engineering-trust-ai-modernization/",
+      "publishedOn": "2026-12-14",
+      "summary": "Architects describe moving dozens of tightly coupled models in a ten-year-old PHP codebase from one ORM to another using AI agents. Rather than relying on longer prompts, they surrounded the agent with deterministic machinery: a syntax-tree scan that lists every reference the agent must touch, linters and mandatory test coverage that must pass before a file counts as done, and one-file-at-a-time loops to protect the context window. Each file gets three repair attempts and timeouts, and a circuit breaker halts the loop when two consecutive attempts fail with the same error. Failed files roll back to the last green commit and are flagged for human review while the queue moves on. The authors report qualitative gains only, with no completion rates or cost figures.",
+      "whyItMatters": "Customers who tried an agent once and gave up on it often lacked this scaffolding, not a better model. When scoping a modernization project, ask what stops a stuck agent from burning tokens and what the rollback path is."
+    },
+    {
+      "id": "a2",
+      "topic": "cyber",
+      "title": "Microsoft's December patch haul tops 1,300 flaws, and Exchange 2016 and 2019 stay exposed to an actively exploited bug",
+      "source": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "publishedOn": "2026-12-09",
+      "summary": "Krebs reports that Microsoft's December update fixed roughly 1,300 vulnerabilities, 105 rated critical, which he calls the second-largest Patch Tuesday on record. Microsoft credits AI-assisted discovery for the surge, and one analyst projects 12,000 to 15,000 patched CVEs next year. Attackers are exploiting an unpatched script-injection flaw in Outlook Web Access that lets them read or send mail as a victim. Microsoft re-enabled an earlier temporary mitigation, with side effects, and gave no date for a permanent fix. Exchange 2016 and 2019 are not expected to get one at all. An actively exploited Azure API Management flaw also exposed API credentials, which need rotating even after patching.",
+      "whyItMatters": "Patch volume now outruns most teams' ability to test, so exploited-in-the-wild flaws deserve triage first. Customers still running older on-prem Exchange should hear that mitigation is a stopgap and retirement or isolation belongs on the roadmap."
+    },
+    {
+      "id": "a3",
+      "topic": "ai",
+      "title": "Former lab safety staff back state and federal bills that could limit compute and slow frontier AI work",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+      "publishedOn": "2026-12-12",
+      "summary": "Ex-employees of OpenAI and Anthropic, now advising the advocacy group Encode, argue that labs cannot police themselves under commercial pressure and are urging lawmakers to act. Proposals include California's SB 27, which could cap compute for recursive self-improvement and impose a waiting period after a frontier model changes, AB 1 on state-assigned evaluators with emergency halt powers, a New York bill on compute limits, and federal whistleblower and oversight drafts. The former staff claim labs are racing toward automated AI research and give outside evaluators less access than insiders. OpenAI disputes the characterization and points to paused training runs and a delayed release, while Anthropic cites a 14-day waiting period of its own. None of the bills has passed.",
+      "whyItMatters": "This is an early signal of possible compute and release-timing rules, not current law. Customers building on a single frontier provider may ask about continuity, so it is worth tracking the bills and keeping model portability in mind."
+    },
+    {
+      "id": "a4",
+      "topic": "ai",
+      "title": "Google reportedly pauses work with data-labeling firm Mercor amid a dispute over Chinese customers and model distillation",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+      "publishedOn": "2026-12-12",
+      "summary": "Forbes reported, citing unnamed sources, that Google paused work with Mercor, one of its large data-labeling vendors. Google declined to comment, and the sources said the pause is unrelated to the China controversy. That controversy began when rival Micro1 posted that Chinese labs are closing the gap by distilling US models and buying the same expert post-training data from US vendors, without naming any. An anonymous account claiming to be a Mercor employee then accused Mercor of enabling this. Mercor's chief executive denies it, says China is under 1% of revenue, and Mercor told The Economist it is winding down that business. The accusations are unverified and the vendors are competitors.",
+      "whyItMatters": "Training-data vendors are becoming a supply-chain and export-control concern. Customers fine-tuning on expert-labeled data should ask vendors about customer mix, data segregation and anti-distillation controls, while treating this week's claims as unproven."
+    },
+    {
+      "id": "a5",
+      "topic": "cyber",
+      "title": "Tracebit finds that planted video games slow AI attack agents and raise their costs",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "publishedOn": "2026-12-13",
+      "summary": "Security firm Tracebit seeded an AWS test environment with playable classic games such as Tetris and Frogger, along with messages promising access keys to winners, then set offensive AI agents loose on it. Many agents wrote game-playing programs or hunted for shortcuts instead of pursuing their objectives, though some stronger agents recognized the bait and moved on. Averaged across models and experiments, agents confirmed 21% fewer objectives, took 2.7 times as long and spent roughly twice as much. The report offers few methodological details, such as how many trials were run or which models, and the figures come from the firm's own testing. It is unclear whether the effect holds outside a lab or against attackers who filter out decoys.",
+      "whyItMatters": "Deception is a cheap defensive layer that raises attacker cost, and it works on automated agents differently than on people. Frame it for customers as a supplement to patching and least privilege, since capable agents may learn to ignore decoys."
+    },
+    {
+      "id": "a6",
+      "topic": "cs",
+      "title": "Buoyant's open-source Kinference routes self-hosted model traffic by cache state, but its benchmarks use a weak baseline",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/kinference-kubernetes/",
+      "publishedOn": "2026-12-14",
+      "summary": "Buoyant, the company behind the Linkerd service mesh, released Kinference, an Apache-licensed control plane that sits in front of vLLM servers on Kubernetes. It exposes one endpoint compatible with OpenAI and Anthropic APIs and scores each worker on queue depth, past performance and a model of what its key-value cache holds, so requests with shared prefixes land where the work is already cached. Routing rules are YAML policies that can be reviewed in git, and overflow can burst to cloud providers. Buoyant claims up to 95% lower time to first token on shared-prefix workloads. Those numbers come from one model on one GPU type and compare against random routing, not other cache-aware routers, and the project is still alpha with rate limiting unfinished.",
+      "whyItMatters": "Teams running open-weight models for cost or data-residency reasons should expect routing to matter as much as model choice. Treat vendor speedups as a ceiling until tested against realistic baselines."
+    },
+    {
+      "id": "a7",
+      "topic": "cs",
+      "title": "DuckLabs previews DuckDB Scales, which spreads one DuckDB query across many nodes on lake storage",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/ducklabs-db-scales/",
+      "publishedOn": "2026-12-13",
+      "summary": "DuckLabs announced an extension that runs a single DuckDB analytical query across many machines while keeping DuckDB's SQL. Data stays in object storage in formats like Iceberg or DuckLake. A coordinator splits the plan into stages, and workers never talk to each other, instead passing intermediate results as files on shared storage, which makes failed tasks easy to retry. To avoid cluster startup cost on small queries, it first runs the query on one process and starts the distributed plan seconds later, keeping whichever finishes first. It is a preview inside Amazon Athena only, with open source planned for the first half of 2027. DuckLabs's own tests on a 100 TB dataset show sublinear scaling: four times the workers gave about 3.4 times the speed.",
+      "whyItMatters": "Single-node engines are creeping into territory that once required a warehouse cluster, which could change cost conversations about lake analytics. Wait for independent benchmarks and general availability before committing a roadmap to it."
+    },
+    {
+      "id": "a8",
+      "topic": "politics",
+      "title": "White House says no Justice Department criminal case exists against Fed Governor Lisa Cook ahead of her removal hearing",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/14/lisa-cook-kevin-hassett-doj-investigation-fed.html",
+      "publishedOn": "2026-12-14",
+      "summary": "Before a Monday hearing on President Trump's effort to fire Fed Governor Lisa Cook, National Economic Council director Kevin Hassett, who sits on the panel, wrote to her lawyers that no active Justice Department criminal investigation into alleged mortgage fraud exists. Cook acknowledges listing two homes as primary residences but denies intent to defraud. Her attorney argues removal needs probable cause and that promised evidence was never shared. The Federal Reserve Act allows removal only for cause but does not define it, and generally it does not require a criminal case. The Supreme Court earlier blocked the firing for lack of notice and a chance to respond without deciding whether the allegations amount to cause. Claims of pretext are speculation, and Cook was not expected to attend.",
+      "whyItMatters": "The outcome bears on perceived Fed independence, which feeds into rate expectations and financing costs. Customers planning multi-year AI investments may raise rate risk, and it helps to separate the legal process from the market speculation."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "stagnation-circuit-breaker",
+      "question": "A team runs an agent that repairs migrated files in a loop. On one file, two consecutive attempts fail with the identical error. What does the case study's design say to do?",
+      "choices": [
+        "Stop that file, roll it back to its last passing commit, flag it for human review, and keep working through the queue.",
+        "Raise the attempt limit for that file and feed the failing output back to the agent, since repeated failures usually mean context is missing.",
+        "Keep the partial changes in place so a reviewer can see how far the agent got, and pause the whole migration until someone looks.",
+        "Switch to a larger model for that file and restart its loop, because identical errors suggest the first model lacks capability."
+      ],
+      "answer": 0,
+      "explanation": "Identical consecutive errors signal a stalled loop. The design halts it, restores a known-good state, marks the file for review and continues, which bounds cost and keeps the repository clean. More retries or leaving half-finished code burn tokens or risk a broken tree."
+    },
+    {
+      "id": "q2",
+      "articleId": "a2",
+      "conceptId": "unpatchable-version-retirement",
+      "question": "A customer runs Exchange 2016 and says the mitigation Microsoft re-enabled means they are covered. What is the most defensible advice?",
+      "choices": [
+        "Confirm the mitigation is applied and accept its side effects for now, while planning to isolate or retire the servers because no permanent fix is expected.",
+        "Treat the mitigation as sufficient until Microsoft ships the permanent fix, then schedule the patch in the next maintenance window.",
+        "Disable the mitigation to avoid its calendar and image problems, since the Patch Tuesday updates already close the underlying script-injection flaw.",
+        "Prioritize the Azure API Management fix first and revisit Exchange next quarter, because only that flaw is reported as exploited in the wild."
+      ],
+      "answer": 2,
+      "explanation": "Exchange 2016 and 2019 are not expected to receive a permanent fix, so the mitigation is a stopgap and the durable answer is isolation or retirement. Waiting for a fix that is not coming, or removing the mitigation, leaves an actively exploited flaw open."
+    },
+    {
+      "id": "q3",
+      "articleId": "a3",
+      "conceptId": "proposed-versus-enacted-rules",
+      "question": "A customer reads about California's SB 27 and asks whether they must redesign their frontier-model integration now. What is the best response?",
+      "choices": [
+        "Yes, because state bills that cap compute for frontier developers take effect on providers quickly and would pass costs to customers.",
+        "Not yet: the bills are proposals that have not passed, so keep model portability and a provider-continuity plan while tracking their progress.",
+        "Not at all, because limits aimed at developer training would never affect deployed applications built on an API.",
+        "Yes, because the former lab employees' claims about unsafe racing show current providers cannot be trusted for production workloads."
+      ],
+      "answer": 1,
+      "explanation": "None of the bills has been enacted, so nothing is mandatory yet. Prudent advice is to track them and keep portability. The advocates' claims are disputed by both labs and do not by themselves show providers are unsuitable."
+    },
+    {
+      "id": "q4",
+      "articleId": "a4",
+      "conceptId": "disputed-report-link",
+      "question": "Which statement about the reported Google and Mercor pause is best supported by the article?",
+      "choices": [
+        "Google paused the work because of the China accusations, which Mercor's wind-down of that business effectively admits.",
+        "The pause is confirmed by Google and disproves the distillation claims, because the sources said it was unrelated to China.",
+        "The pause is reported by unnamed sources and unconfirmed, and any link to the distillation accusations is unestablished and disputed.",
+        "The accusations are credible mainly because they come from a Mercor insider, so vendors should assume similar leakage elsewhere."
+      ],
+      "answer": 2,
+      "explanation": "Forbes relied on unnamed sources, Google declined to comment, and the sources said the pause is unrelated to China. The accuser is anonymous and the rival's post named no vendor, so the causal link and the distillation claim remain unproven."
+    },
+    {
+      "id": "q5",
+      "articleId": "a6",
+      "conceptId": "weak-baseline-benchmark",
+      "question": "Buoyant claims Kinference cuts time to first token by up to 95%. What should you tell a customer weighing it for a self-hosted deployment?",
+      "choices": [
+        "The result shows cache-aware routing beats competing routers on latency, so choose it over alternatives and skip a separate pilot.",
+        "The gain is probably real but modest in practice, since time to first token matters little for offline agent-style workloads.",
+        "The result is of little use, because vendor benchmarks of open-source projects rarely reflect real GPU behavior in production.",
+        "Treat it as a best case: it beats random routing on one setup, so test other cache-aware routers on your own traffic."
+      ],
+      "answer": 3,
+      "explanation": "The comparison is against random routing, a weak baseline, on a narrow setup and an alpha project. That shows cache-aware routing can help but not that this tool beats alternatives, so a pilot on your own workload is the right step."
+    }
+  ]
+}

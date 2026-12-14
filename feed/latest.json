@@ -1,148 +1,158 @@
 {
   "version": 1,
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "articles": [
     {
       "id": "a1",
-      "topic": "ai",
-      "title": "WSJ: OpenAI missed most November revenue targets, with enterprise sales 42% short",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
-      "publishedOn": "2026-12-12",
-      "summary": "TechCrunch relays a Wall Street Journal report that OpenAI fell short of most revenue goals in November. According to the WSJ, enterprise product sales landed 42% below target, consumer subscriptions also missed, and large advertisers were slow to raise spending. Corporate sales reportedly grew about 1% month over month versus roughly 6% for consumers, and spending from some large customers, including GitHub, Jane Street and OpenRouter, reportedly fell sharply. Suggested causes are earlier price cuts and a poor reception for GPT-6.2, which are speculation. Sam Altman did acknowledge that people disliked parts of 6.2, and OpenAI is reportedly counting on the newly launched GPT-6.3 Astra to turn things around. None of the figures are confirmed by OpenAI, and the article carries no company response.",
-      "whyItMatters": "Even the largest vendor's enterprise demand can swing quickly, and big buyers evidently shift spend between models. Customers should avoid hard-wiring one provider; with a client you might ask how quickly they could re-run their evals on another model if pricing or quality changed."
+      "topic": "cs",
+      "title": "A migration case study shows agents stay predictable when wrapped in bounded loops and deterministic checks",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/articles/engineering-trust-ai-modernization/",
+      "publishedOn": "2026-12-14",
+      "summary": "Architects describe moving dozens of tightly coupled models in a ten-year-old PHP codebase from one ORM to another using AI agents. Rather than relying on longer prompts, they surrounded the agent with deterministic machinery: a syntax-tree scan that lists every reference the agent must touch, linters and mandatory test coverage that must pass before a file counts as done, and one-file-at-a-time loops to protect the context window. Each file gets three repair attempts and timeouts, and a circuit breaker halts the loop when two consecutive attempts fail with the same error. Failed files roll back to the last green commit and are flagged for human review while the queue moves on. The authors report qualitative gains only, with no completion rates or cost figures.",
+      "whyItMatters": "Customers who tried an agent once and gave up on it often lacked this scaffolding, not a better model. When scoping a modernization project, ask what stops a stuck agent from burning tokens and what the rollback path is."
     },
     {
       "id": "a2",
-      "topic": "cs",
-      "title": "GitLab 19.6 adds per-tool permissions and audit trails for AI agents",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/gitlab-19-6-ai-governance/",
-      "publishedOn": "2026-12-11",
-      "summary": "GitLab's 19.6 release, shipped November 19 and covered by InfoQ on December 11, adds governance controls for AI agents. Administrators can set each tool exposed through GitLab's MCP server to Always Allow, Always Ask or Always Deny, applying the rule centrally whichever client connects. MCP actions generate audit events that separate agent activity from human activity, and scheduled automations run under scoped service accounts so actions trace to one identity. Workspace subagents can be limited to specific tools. AI code review can approve or request changes on merge requests, but it does not replace mandatory human approvals. The central MCP permissions and scheduled automations are still beta (Premium and Ultimate for MCP permissions), and the article offers no data on how well the new automated security features work.",
-      "whyItMatters": "Agent rollouts in regulated companies often stall on questions of who did what and what an agent may touch. Central tool-level allow, ask and deny rules plus agent-tagged audit logs are the pattern to propose; note that beta status means pilots rather than production mandates."
+      "topic": "cyber",
+      "title": "Microsoft's December patch haul tops 1,300 flaws, and Exchange 2016 and 2019 stay exposed to an actively exploited bug",
+      "source": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "publishedOn": "2026-12-09",
+      "summary": "Krebs reports that Microsoft's December update fixed roughly 1,300 vulnerabilities, 105 rated critical, which he calls the second-largest Patch Tuesday on record. Microsoft credits AI-assisted discovery for the surge, and one analyst projects 12,000 to 15,000 patched CVEs next year. Attackers are exploiting an unpatched script-injection flaw in Outlook Web Access that lets them read or send mail as a victim. Microsoft re-enabled an earlier temporary mitigation, with side effects, and gave no date for a permanent fix. Exchange 2016 and 2019 are not expected to get one at all. An actively exploited Azure API Management flaw also exposed API credentials, which need rotating even after patching.",
+      "whyItMatters": "Patch volume now outruns most teams' ability to test, so exploited-in-the-wild flaws deserve triage first. Customers still running older on-prem Exchange should hear that mitigation is a stopgap and retirement or isolation belongs on the roadmap."
     },
     {
       "id": "a3",
-      "topic": "cs",
-      "title": "Cloudflare lets sites expose a search endpoint that agents can query directly",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/",
-      "publishedOn": "2026-12-10",
-      "summary": "Cloudflare's beta Search for Agents lets a site owner switch on an endpoint at /.well-known/search. Cloudflare crawls and indexes the site, then answers queries with relevance-scored Markdown passages rather than a generated answer, so the calling agent brings its own model. Retrieval combines keyword and vector search, returns up to 10 chunks and refreshes every 24 hours. The endpoint obeys the zone's bot management and WAF rules, and page tags tell agents how to call it. It is billed under AI Search pricing, and the embedding model cannot change without rebuilding the index. Early testers report duplicate translated pages crowding results, dropped query strings that cause 404s, and a path that is a Cloudflare convention rather than a registered standard.",
-      "whyItMatters": "Companies publishing documentation or catalogs may soon be asked to serve agents as well as people. It is worth discussing who controls the retrieval layer, how fresh it must be, and what access rules apply before agents start hitting it."
+      "topic": "ai",
+      "title": "Former lab safety staff back state and federal bills that could limit compute and slow frontier AI work",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+      "publishedOn": "2026-12-12",
+      "summary": "Ex-employees of OpenAI and Anthropic, now advising the advocacy group Encode, argue that labs cannot police themselves under commercial pressure and are urging lawmakers to act. Proposals include California's SB 27, which could cap compute for recursive self-improvement and impose a waiting period after a frontier model changes, AB 1 on state-assigned evaluators with emergency halt powers, a New York bill on compute limits, and federal whistleblower and oversight drafts. The former staff claim labs are racing toward automated AI research and give outside evaluators less access than insiders. OpenAI disputes the characterization and points to paused training runs and a delayed release, while Anthropic cites a 14-day waiting period of its own. None of the bills has passed.",
+      "whyItMatters": "This is an early signal of possible compute and release-timing rules, not current law. Customers building on a single frontier provider may ask about continuity, so it is worth tracking the bills and keeping model portability in mind."
     },
     {
       "id": "a4",
-      "topic": "cyber",
-      "title": "GitHub confirms customer data was in repositories stolen via a poisoned VS Code extension",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/",
-      "publishedOn": "2026-12-11",
-      "summary": "GitHub has now confirmed that its May breach exposed limited customer information. Attackers copied about 4,300 private internal repositories, roughly 500 more than first reported. GitHub says the data was mostly records for managing and supporting accounts, including some names and professional contact details, and it has notified affected enterprise customers. The intrusion began on May 18 when an employee's Nx Console extension for Visual Studio Code received a malicious automatic update. Stolen credentials then pulled secrets through workflows in 11 repositories. GitHub says nothing hosted inside customer organizations was affected, that it replaced credentials and an Enterprise Server update signing key, and that it does not expect more impact. It plans tighter limits on employee extensions. These conclusions are GitHub's own, and the customer count is undisclosed.",
-      "whyItMatters": "Developer tooling that updates itself is part of the attack surface, and a vendor's internal repositories can hold customer details. Ask customers whether they restrict IDE extensions, and whether their vendor contracts require prompt disclosure when a supplier's internal data is taken."
+      "topic": "ai",
+      "title": "Google reportedly pauses work with data-labeling firm Mercor amid a dispute over Chinese customers and model distillation",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+      "publishedOn": "2026-12-12",
+      "summary": "Forbes reported, citing unnamed sources, that Google paused work with Mercor, one of its large data-labeling vendors. Google declined to comment, and the sources said the pause is unrelated to the China controversy. That controversy began when rival Micro1 posted that Chinese labs are closing the gap by distilling US models and buying the same expert post-training data from US vendors, without naming any. An anonymous account claiming to be a Mercor employee then accused Mercor of enabling this. Mercor's chief executive denies it, says China is under 1% of revenue, and Mercor told The Economist it is winding down that business. The accusations are unverified and the vendors are competitors.",
+      "whyItMatters": "Training-data vendors are becoming a supply-chain and export-control concern. Customers fine-tuning on expert-labeled data should ask vendors about customer mix, data segregation and anti-distillation controls, while treating this week's claims as unproven."
     },
     {
       "id": "a5",
       "topic": "cyber",
-      "title": "Principal cyberattack leaves millions locked out of retirement accounts for over a week",
-      "source": "The Record",
-      "url": "https://therecord.media/principal-investments-cyberattack-disruption-for-customers",
-      "publishedOn": "2026-12-11",
-      "summary": "Principal, an Iowa-based firm administering retirement plans for many large employers, discovered an attack on December 2 and took customer-facing systems offline the next day as a precaution. As of December 11, some systems were back but account access remained limited. Retirement transactions could not be processed, some insurance claims were delayed, and payments that need printed checks were held up, though some automated annuity and pension payments continued. A class action has been filed by customers who could not reach funds. Principal says savings remain invested and safe. The company has not said whether data was stolen, who is responsible, how the attackers got in, or when service will fully return. The report adds that pension systems in New York City and Alabama also restricted access after separate attacks.",
-      "whyItMatters": "For customers that depend on a platform provider, the main exposure here is availability rather than theft. Asking what a client does when a critical provider is down for ten days is a useful continuity question, especially for any AI workflow tied to that provider."
+      "title": "Tracebit finds that planted video games slow AI attack agents and raise their costs",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "publishedOn": "2026-12-13",
+      "summary": "Security firm Tracebit seeded an AWS test environment with playable classic games such as Tetris and Frogger, along with messages promising access keys to winners, then set offensive AI agents loose on it. Many agents wrote game-playing programs or hunted for shortcuts instead of pursuing their objectives, though some stronger agents recognized the bait and moved on. Averaged across models and experiments, agents confirmed 21% fewer objectives, took 2.7 times as long and spent roughly twice as much. The report offers few methodological details, such as how many trials were run or which models, and the figures come from the firm's own testing. It is unclear whether the effect holds outside a lab or against attackers who filter out decoys.",
+      "whyItMatters": "Deception is a cheap defensive layer that raises attacker cost, and it works on automated agents differently than on people. Frame it for customers as a supplement to patching and least privilege, since capable agents may learn to ignore decoys."
     },
     {
       "id": "a6",
-      "topic": "cyber",
-      "title": "GitHub's bug bounty payouts near $1 million as AI-assisted reports surge",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/",
-      "publishedOn": "2026-12-12",
-      "summary": "GitHub paid $967,280 in bounties from January through November 2026, already above the $756,278 it paid in all of 2025. Submissions passed 4,100, more than double last year, and GitHub says researchers' use of AI is part of the reason. A record $100,000 went to Wiz researchers for a critical remote code execution flaw in its internal Git infrastructure. In response, GitHub tightened evaluation: reports now need a working proof of concept and validated results. It also created a permanent invite-only VIP program with top rewards above $30,000, while the public program now pays fixed amounts up to $10,000. GitHub's message is that researchers can use any tools but must demonstrate real impact.",
-      "whyItMatters": "AI is lifting both the number of findings and the noise, so triage, not discovery, becomes the bottleneck. Teams adding AI security testing should require reproducible proof of exploitability before anything reaches an engineer's queue."
+      "topic": "cs",
+      "title": "Buoyant's open-source Kinference routes self-hosted model traffic by cache state, but its benchmarks use a weak baseline",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/kinference-kubernetes/",
+      "publishedOn": "2026-12-14",
+      "summary": "Buoyant, the company behind the Linkerd service mesh, released Kinference, an Apache-licensed control plane that sits in front of vLLM servers on Kubernetes. It exposes one endpoint compatible with OpenAI and Anthropic APIs and scores each worker on queue depth, past performance and a model of what its key-value cache holds, so requests with shared prefixes land where the work is already cached. Routing rules are YAML policies that can be reviewed in git, and overflow can burst to cloud providers. Buoyant claims up to 95% lower time to first token on shared-prefix workloads. Those numbers come from one model on one GPU type and compare against random routing, not other cache-aware routers, and the project is still alpha with rate limiting unfinished.",
+      "whyItMatters": "Teams running open-weight models for cost or data-residency reasons should expect routing to matter as much as model choice. Treat vendor speedups as a ceiling until tested against realistic baselines."
     },
     {
       "id": "a7",
+      "topic": "cs",
+      "title": "DuckLabs previews DuckDB Scales, which spreads one DuckDB query across many nodes on lake storage",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/ducklabs-db-scales/",
+      "publishedOn": "2026-12-13",
+      "summary": "DuckLabs announced an extension that runs a single DuckDB analytical query across many machines while keeping DuckDB's SQL. Data stays in object storage in formats like Iceberg or DuckLake. A coordinator splits the plan into stages, and workers never talk to each other, instead passing intermediate results as files on shared storage, which makes failed tasks easy to retry. To avoid cluster startup cost on small queries, it first runs the query on one process and starts the distributed plan seconds later, keeping whichever finishes first. It is a preview inside Amazon Athena only, with open source planned for the first half of 2027. DuckLabs's own tests on a 100 TB dataset show sublinear scaling: four times the workers gave about 3.4 times the speed.",
+      "whyItMatters": "Single-node engines are creeping into territory that once required a warehouse cluster, which could change cost conversations about lake analytics. Wait for independent benchmarks and general availability before committing a roadmap to it."
+    },
+    {
+      "id": "a8",
       "topic": "politics",
-      "title": "Reported US talks on 'soft nationalization' of frontier AI face clearance hurdles",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
-      "publishedOn": "2026-12-11",
-      "summary": "TechCrunch, citing Axios, reports that US officials and leading AI companies are discussing options for tighter government control of frontier AI. Ideas reportedly include treating frontier research as a national security secret, placing security personnel inside labs, and requiring federal approval before the most capable models are deployed. The article's own argument is that many top researchers are foreign-born and most non-citizens cannot get standard clearances, and it suggests lifestyle factors could complicate vetting. Those points are opinion and inference rather than sourced facts, and no named official is quoted. It links the talks to worries about unreleased models, cryptography advances and espionage against labs. Nothing has been announced or decided, and the Axios report itself was not independently verified here.",
-      "whyItMatters": "If approval gates before model release ever materialize, deployment timelines and model availability could shift. With customers, treat it as a scenario to plan for, such as keeping model choices swappable, rather than as a settled rule."
+      "title": "White House says no Justice Department criminal case exists against Fed Governor Lisa Cook ahead of her removal hearing",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/14/lisa-cook-kevin-hassett-doj-investigation-fed.html",
+      "publishedOn": "2026-12-14",
+      "summary": "Before a Monday hearing on President Trump's effort to fire Fed Governor Lisa Cook, National Economic Council director Kevin Hassett, who sits on the panel, wrote to her lawyers that no active Justice Department criminal investigation into alleged mortgage fraud exists. Cook acknowledges listing two homes as primary residences but denies intent to defraud. Her attorney argues removal needs probable cause and that promised evidence was never shared. The Federal Reserve Act allows removal only for cause but does not define it, and generally it does not require a criminal case. The Supreme Court earlier blocked the firing for lack of notice and a chance to respond without deciding whether the allegations amount to cause. Claims of pretext are speculation, and Cook was not expected to attend.",
+      "whyItMatters": "The outcome bears on perceived Fed independence, which feeds into rate expectations and financing costs. Customers planning multi-year AI investments may raise rate risk, and it helps to separate the legal process from the market speculation."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "single-vendor-spend-volatility",
-      "question": "A customer built their whole assistant on one frontier provider and asks whether the reported OpenAI sales slowdown should change their plans. What is the best-supported advice?",
+      "conceptId": "stagnation-circuit-breaker",
+      "question": "A team runs an agent that repairs migrated files in a loop. On one file, two consecutive attempts fail with the identical error. What does the case study's design say to do?",
       "choices": [
-        "Keep the provider if it fits, but keep evals portable so they can be re-run on another model; buyers reportedly shift spend fast",
-        "Move the workload to a different vendor now, because the reported missed targets show the provider's models are weaker than competitors'",
-        "Wait for the company to confirm the figures before changing anything, because the report cannot inform any architectural decision",
-        "Renegotiate for a bigger committed-spend discount, since a vendor missing targets will likely accept a deeper long-term commitment"
+        "Stop that file, roll it back to its last passing commit, flag it for human review, and keep working through the queue.",
+        "Raise the attempt limit for that file and feed the failing output back to the agent, since repeated failures usually mean context is missing.",
+        "Keep the partial changes in place so a reviewer can see how far the agent got, and pause the whole migration until someone looks.",
+        "Switch to a larger model for that file and restart its loop, because identical errors suggest the first model lacks capability."
       ],
       "answer": 0,
-      "explanation": "The figures are single-source and unconfirmed, and they do not show model quality. They do suggest buyers move spend readily, so portability of evals and prompts is a cheap hedge. Migrating now overreacts; ignoring the report entirely or deepening commitment goes the wrong way."
+      "explanation": "Identical consecutive errors signal a stalled loop. The design halts it, restores a known-good state, marks the file for review and continues, which bounds cost and keeps the repository clean. More retries or leaving half-finished code burn tokens or risk a broken tree."
     },
     {
       "id": "q2",
       "articleId": "a2",
-      "conceptId": "central-tool-permission-tiers",
-      "question": "A bank wants coding agents to use its source platform through MCP but fears agents changing things unnoticed. Which GitLab-style control best addresses that?",
+      "conceptId": "unpatchable-version-retirement",
+      "question": "A customer runs Exchange 2016 and says the mitigation Microsoft re-enabled means they are covered. What is the most defensible advice?",
       "choices": [
-        "Letting each developer's agent client decide which tools it may call, with usage summarized in monthly reports",
-        "Requiring a human to approve every AI-generated merge request, with no separate record of which actions came from agents",
-        "Giving agents a shared administrator account so every action is traceable to one well-known identity",
-        "Central allow, ask or deny rules per MCP tool, plus audit events that distinguish agent actions from human ones"
+        "Confirm the mitigation is applied and accept its side effects for now, while planning to isolate or retire the servers because no permanent fix is expected.",
+        "Treat the mitigation as sufficient until Microsoft ships the permanent fix, then schedule the patch in the next maintenance window.",
+        "Disable the mitigation to avoid its calendar and image problems, since the Patch Tuesday updates already close the underlying script-injection flaw.",
+        "Prioritize the Azure API Management fix first and revisit Exchange next quarter, because only that flaw is reported as exploited in the wild."
       ],
-      "answer": 3,
-      "explanation": "Central per-tool rules apply whichever client connects, and agent-tagged audit events show what agents did. Client-side choices are not enforced centrally, human approval alone leaves no agent record, and a shared admin account is over-privileged and blurs attribution."
+      "answer": 2,
+      "explanation": "Exchange 2016 and 2019 are not expected to receive a permanent fix, so the mitigation is a stopgap and the durable answer is isolation or retirement. Waiting for a fix that is not coming, or removing the mitigation, leaves an actively exploited flaw open."
     },
     {
       "id": "q3",
       "articleId": "a3",
-      "conceptId": "retrieval-endpoint-ownership",
-      "question": "A documentation team is weighing Cloudflare's Search for Agents for their site. What should they understand before enabling it?",
+      "conceptId": "proposed-versus-enacted-rules",
+      "question": "A customer reads about California's SB 27 and asks whether they must redesign their frontier-model integration now. What is the best response?",
       "choices": [
-        "It returns generated answers, so they must review the model's wording for accuracy before agents see it",
-        "It returns scored passages from an index refreshed on a schedule, so duplicates, freshness and access rules need tuning",
-        "It becomes a registered web standard once enabled, so any agent will find it without extra tags or discovery work",
-        "It bypasses their bot and firewall rules for agents, so access has to be restricted separately in the application itself"
+        "Yes, because state bills that cap compute for frontier developers take effect on providers quickly and would pass costs to customers.",
+        "Not yet: the bills are proposals that have not passed, so keep model portability and a provider-continuity plan while tracking their progress.",
+        "Not at all, because limits aimed at developer training would never affect deployed applications built on an API.",
+        "Yes, because the former lab employees' claims about unsafe racing show current providers cannot be trusted for production workloads."
       ],
       "answer": 1,
-      "explanation": "The endpoint returns retrieved Markdown passages, not generated text, from an index synced every 24 hours, and early testers hit duplicate-content and query-string problems. It respects the zone's bot and WAF rules, and the path is a Cloudflare convention, not a registered standard."
+      "explanation": "None of the bills has been enacted, so nothing is mandatory yet. Prudent advice is to track them and keep portability. The advocates' claims are disputed by both labs and do not by themselves show providers are unsuitable."
     },
     {
       "id": "q4",
       "articleId": "a4",
-      "conceptId": "developer-tool-auto-update-risk",
-      "question": "After reading GitHub's account of its May breach, what is the most useful control to suggest to an engineering-heavy customer?",
+      "conceptId": "disputed-report-link",
+      "question": "Which statement about the reported Google and Mercor pause is best supported by the article?",
       "choices": [
-        "Rotate all repository secrets on a regular schedule, since the attack succeeded mainly because the secrets had grown old",
-        "Move all private repositories to a different hosting provider, since the stolen code all came from one platform's systems",
-        "Restrict which IDE extensions staff can install and how they update, since a trusted extension update was the entry point",
-        "Block outside contributors from internal workflows, since the intrusion began with a pull request from an outsider"
+        "Google paused the work because of the China accusations, which Mercor's wind-down of that business effectively admits.",
+        "The pause is confirmed by Google and disproves the distillation claims, because the sources said it was unrelated to China.",
+        "The pause is reported by unnamed sources and unconfirmed, and any link to the distillation accusations is unestablished and disputed.",
+        "The accusations are credible mainly because they come from a Mercor insider, so vendors should assume similar leakage elsewhere."
       ],
       "answer": 2,
-      "explanation": "The reported entry point was a malicious automatic update to a VS Code extension on an employee machine, and GitHub's own planned fix is tighter extension limits. Rotation helps afterward, switching hosts does not address the vector, and no external pull request was involved."
+      "explanation": "Forbes relied on unnamed sources, Google declined to comment, and the sources said the pause is unrelated to China. The accuser is anonymous and the rival's post named no vendor, so the causal link and the distillation claim remain unproven."
     },
     {
       "id": "q5",
-      "articleId": "a5",
-      "conceptId": "provider-outage-dependency-continuity",
-      "question": "Principal's customers lost account access for over a week while the company said savings remained invested. What lesson fits a business that relies on a critical provider?",
+      "articleId": "a6",
+      "conceptId": "weak-baseline-benchmark",
+      "question": "Buoyant claims Kinference cuts time to first token by up to 95%. What should you tell a customer weighing it for a self-hosted deployment?",
       "choices": [
-        "Unauthorized access to savings was the main harm, so priority should go to strengthening customer passwords and fraud alerts",
-        "The outage shows the provider is poorly run, so the business should simply replace it with a competitor right away",
-        "Availability is its own risk: plan alternate processes for a multi-day provider outage, apart from theft planning",
-        "Because data theft has not been confirmed, the incident has little relevance beyond the provider's own customers"
+        "The result shows cache-aware routing beats competing routers on latency, so choose it over alternatives and skip a separate pilot.",
+        "The gain is probably real but modest in practice, since time to first token matters little for offline agent-style workloads.",
+        "The result is of little use, because vendor benchmarks of open-source projects rarely reflect real GPU behavior in production.",
+        "Treat it as a best case: it beats random routing on one setup, so test other cache-aware routers on your own traffic."
       ],
-      "answer": 2,
-      "explanation": "The reported harm was inability to transact, with delayed payments and a class action, even though funds were said to be safe. Continuity for a long provider outage is a distinct planning item. Theft is unconfirmed, and one incident does not prove poor management or justify an instant swap."
+      "answer": 3,
+      "explanation": "The comparison is against random routing, a weak baseline, on a narrow setup and an alpha project. That shows cache-aware routing can help but not that this tool beats alternatives, so a pilot on your own workload is the right step."
     }
   ]
 }

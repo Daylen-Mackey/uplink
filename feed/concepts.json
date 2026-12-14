@@ -69,5 +69,10 @@
   "central-tool-permission-tiers",
   "retrieval-endpoint-ownership",
   "developer-tool-auto-update-risk",
-  "provider-outage-dependency-continuity"
+  "provider-outage-dependency-continuity",
+  "stagnation-circuit-breaker",
+  "unpatchable-version-retirement",
+  "proposed-versus-enacted-rules",
+  "disputed-report-link",
+  "weak-baseline-benchmark"
 ]
