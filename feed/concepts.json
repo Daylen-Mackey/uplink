@@ -74,5 +74,10 @@
   "unpatchable-version-retirement",
   "proposed-versus-enacted-rules",
   "disputed-report-link",
-  "weak-baseline-benchmark"
+  "weak-baseline-benchmark",
+  "pause-before-sensitive-actions",
+  "single-anecdote-market-signal",
+  "provider-outage-agent-fallback",
+  "insurance-as-risk-signal",
+  "export-cushion-and-stimulus"
 ]

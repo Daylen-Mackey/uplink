@@ -1,158 +1,158 @@
 {
   "version": 1,
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "articles": [
     {
       "id": "a1",
-      "topic": "cs",
-      "title": "A migration case study shows agents stay predictable when wrapped in bounded loops and deterministic checks",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/articles/engineering-trust-ai-modernization/",
+      "topic": "ai",
+      "title": "OpenAI's Skydive lets ChatGPT watch and operate a Mac in real time",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/meet-skydive",
       "publishedOn": "2026-12-14",
-      "summary": "Architects describe moving dozens of tightly coupled models in a ten-year-old PHP codebase from one ORM to another using AI agents. Rather than relying on longer prompts, they surrounded the agent with deterministic machinery: a syntax-tree scan that lists every reference the agent must touch, linters and mandatory test coverage that must pass before a file counts as done, and one-file-at-a-time loops to protect the context window. Each file gets three repair attempts and timeouts, and a circuit breaker halts the loop when two consecutive attempts fail with the same error. Failed files roll back to the last green commit and are flagged for human review while the queue moves on. The authors report qualitative gains only, with no completion rates or cost figures.",
-      "whyItMatters": "Customers who tried an agent once and gave up on it often lacked this scaffolding, not a better model. When scoping a modernization project, ask what stops a stuck agent from burning tokens and what the rollback path is."
+      "summary": "OpenAI released Skydive, a mode in the ChatGPT desktop app for Mac that sees the screen through a live video and audio stream rather than repeated screenshots, then clicks, types and navigates apps while the user talks or types guidance. OpenAI says it is more than ten times faster than its earlier computer use, finishing an OSWorld task in about two minutes instead of eleven at similar accuracy; that figure is the company's own. It rolls out to Pro users outside the EEA, UK and Switzerland and to Business Premium users worldwide, and it draws on existing usage limits, capped at roughly 5 to 25 hours a week depending on plan. Safeguards include pauses before sensitive actions like sending messages or deleting files, and taking over by moving the mouse.",
+      "whyItMatters": "Computer-use agents are becoming fast enough for real desktop workflows, so customers will ask about them. The practical conversation is about permissions: which actions need a human pause, what gets retained, and which regions and plans are covered."
     },
     {
       "id": "a2",
-      "topic": "cyber",
-      "title": "Microsoft's December patch haul tops 1,300 flaws, and Exchange 2016 and 2019 stay exposed to an actively exploited bug",
-      "source": "Krebs on Security",
-      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
-      "publishedOn": "2026-12-09",
-      "summary": "Krebs reports that Microsoft's December update fixed roughly 1,300 vulnerabilities, 105 rated critical, which he calls the second-largest Patch Tuesday on record. Microsoft credits AI-assisted discovery for the surge, and one analyst projects 12,000 to 15,000 patched CVEs next year. Attackers are exploiting an unpatched script-injection flaw in Outlook Web Access that lets them read or send mail as a victim. Microsoft re-enabled an earlier temporary mitigation, with side effects, and gave no date for a permanent fix. Exchange 2016 and 2019 are not expected to get one at all. An actively exploited Azure API Management flaw also exposed API credentials, which need rotating even after patching.",
-      "whyItMatters": "Patch volume now outruns most teams' ability to test, so exploited-in-the-wild flaws deserve triage first. Customers still running older on-prem Exchange should hear that mitigation is a stopgap and retirement or isolation belongs on the roadmap."
+      "topic": "tech",
+      "title": "Oracle says it resold Microsoft's abandoned GPU cluster within hours",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/",
+      "publishedOn": "2026-12-14",
+      "summary": "On its earnings call, Oracle confirmed that Microsoft had wound down a large contract for a GPU cluster signed about three years ago, reportedly to support Bing. Bloomberg had reported the wind-down in November. Oracle's co-CEO said Microsoft had given months of notice, and that Oracle resold the cluster at a 12 percent premium and had it running for a new, unnamed customer within 6.5 hours. Oracle also said it signed another $42 billion of contracts in the quarter, including with Google and Meta. All of these figures are Oracle's own and were not independently verified, and the article includes no response from Microsoft. The message was aimed at investors worried about how Oracle's huge capacity commitments, including to OpenAI, will be paid for.",
+      "whyItMatters": "GPU capacity is still scarce enough that a returned cluster can be resold quickly, but a single anecdote does not show the whole market is healthy. When advising on long compute commitments, ask how contracts can be exited and who else is exposed to the same counterparty."
     },
     {
       "id": "a3",
-      "topic": "ai",
-      "title": "Former lab safety staff back state and federal bills that could limit compute and slow frontier AI work",
+      "topic": "tech",
+      "title": "Perplexity raises at a $35 billion valuation with Nvidia's backing",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
-      "publishedOn": "2026-12-12",
-      "summary": "Ex-employees of OpenAI and Anthropic, now advising the advocacy group Encode, argue that labs cannot police themselves under commercial pressure and are urging lawmakers to act. Proposals include California's SB 27, which could cap compute for recursive self-improvement and impose a waiting period after a frontier model changes, AB 1 on state-assigned evaluators with emergency halt powers, a New York bill on compute limits, and federal whistleblower and oversight drafts. The former staff claim labs are racing toward automated AI research and give outside evaluators less access than insiders. OpenAI disputes the characterization and points to paused training runs and a delayed release, while Anthropic cites a 14-day waiting period of its own. None of the bills has passed.",
-      "whyItMatters": "This is an early signal of possible compute and release-timing rules, not current law. Customers building on a single frontier provider may ask about continuity, so it is worth tracking the bills and keeping model portability in mind."
+      "url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
+      "publishedOn": "2026-12-14",
+      "summary": "Perplexity announced a funding round at a $35 billion valuation, up from $20 billion in September 2025, with what its CEO called substantial backing from Nvidia. The amount raised was not disclosed. The CEO said enterprise now makes up 48 percent of revenue, cited 52 of the Fortune 100 as customers, and said 74 percent of the more than one quadrillion tokens processed this year came from agent tasks in its Computer or Teammates products. These are company claims from a social post. The report notes Perplexity had faced doubts as interest in AI browsers faded, and that investor money is still flowing toward enterprise agents.",
+      "whyItMatters": "The reported mix suggests agent workloads, not chat, now drive token volume at at least one vendor, which affects capacity planning and pricing. Treat customer counts and token shares as marketing until a buyer can confirm them."
     },
     {
       "id": "a4",
-      "topic": "ai",
-      "title": "Google reportedly pauses work with data-labeling firm Mercor amid a dispute over Chinese customers and model distillation",
+      "topic": "cs",
+      "title": "ClickHouse raises $500 million at a $25 billion valuation as it pitches a database for agents",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
-      "publishedOn": "2026-12-12",
-      "summary": "Forbes reported, citing unnamed sources, that Google paused work with Mercor, one of its large data-labeling vendors. Google declined to comment, and the sources said the pause is unrelated to the China controversy. That controversy began when rival Micro1 posted that Chinese labs are closing the gap by distilling US models and buying the same expert post-training data from US vendors, without naming any. An anonymous account claiming to be a Mercor employee then accused Mercor of enabling this. Mercor's chief executive denies it, says China is under 1% of revenue, and Mercor told The Economist it is winding down that business. The accusations are unverified and the vendors are competitors.",
-      "whyItMatters": "Training-data vendors are becoming a supply-chain and export-control concern. Customers fine-tuning on expert-labeled data should ask vendors about customer mix, data segregation and anti-distillation controls, while treating this week's claims as unproven."
+      "url": "https://techcrunch.com/2026/12/14/clickhouse-raises-500m-at-25b-valuation-from-goldman-sachs/",
+      "publishedOn": "2026-12-14",
+      "summary": "ClickHouse raised a $500 million Series E at a $25 billion valuation, led by Goldman Sachs Alternatives, up from $15 billion in a January round. It said it now has over 5,000 customers, including Cisco, Meta, Tesla and Visa, up from 4,000 in May, and in May it reported a $250 million annualized revenue run rate. It is positioning itself as a database for AI agents that must handle many concurrent queries, and it bought the open-source LLM observability project Langfuse after the earlier round. Claims about petabyte scale and millisecond queries at a fraction of legacy costs are the company's own.",
+      "whyItMatters": "Agent traffic turns analytics and trace data into a workload of many small concurrent queries, and observability is becoming part of the data stack. When customers plan agent logging and evaluation, ask where traces will be stored and queried, and at what concurrency."
     },
     {
       "id": "a5",
-      "topic": "cyber",
-      "title": "Tracebit finds that planted video games slow AI attack agents and raise their costs",
+      "topic": "cs",
+      "title": "Microsoft 365 outage hits Teams and SharePoint, with an Azure Front Door fault in West Europe",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
-      "publishedOn": "2026-12-13",
-      "summary": "Security firm Tracebit seeded an AWS test environment with playable classic games such as Tetris and Frogger, along with messages promising access keys to winners, then set offensive AI agents loose on it. Many agents wrote game-playing programs or hunted for shortcuts instead of pursuing their objectives, though some stronger agents recognized the bait and moved on. Averaged across models and experiments, agents confirmed 21% fewer objectives, took 2.7 times as long and spent roughly twice as much. The report offers few methodological details, such as how many trials were run or which models, and the figures come from the firm's own testing. It is unclear whether the effect holds outside a lab or against attackers who filter out decoys.",
-      "whyItMatters": "Deception is a cheap defensive layer that raises attacker cost, and it works on automated agents differently than on people. Frame it for customers as a supplement to patching and least privilege, since capable agents may learn to ignore decoys."
+      "url": "https://techcrunch.com/2026/12/14/microsoft-is-investigating-a-new-outage-affecting-microsoft-365-services-including-teams/",
+      "publishedOn": "2026-12-14",
+      "summary": "Microsoft is investigating an outage affecting Teams, SharePoint Online, OneDrive for Business, Office for the web, the admin center, Defender for Office 365 and Microsoft Graph. Users saw errors and delays opening files, chats and meetings, with most reports from Europe. Microsoft said the problem involved the Azure Front Door routing layer in West Europe and that it was rerouting traffic to other infrastructure, which allowed partial recovery. It had not found a root cause, had not given an end time, and had not said whether the incident was linked to an earlier Azure outage that it attributed to a software fault, not an attack.",
+      "whyItMatters": "Many AI features sit on top of Microsoft Graph and shared networking layers, so one routing failure can take down assistants and agents that depend on them. Ask customers what their workflows do when a provider is degraded, and whether they have a manual fallback."
     },
     {
       "id": "a6",
-      "topic": "cs",
-      "title": "Buoyant's open-source Kinference routes self-hosted model traffic by cache state, but its benchmarks use a weak baseline",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/kinference-kubernetes/",
+      "topic": "ai",
+      "title": "OpenAI says it will keep AI research human-directed and not pursue full recursive self-improvement",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/preserving-human-understanding",
       "publishedOn": "2026-12-14",
-      "summary": "Buoyant, the company behind the Linkerd service mesh, released Kinference, an Apache-licensed control plane that sits in front of vLLM servers on Kubernetes. It exposes one endpoint compatible with OpenAI and Anthropic APIs and scores each worker on queue depth, past performance and a model of what its key-value cache holds, so requests with shared prefixes land where the work is already cached. Routing rules are YAML policies that can be reviewed in git, and overflow can burst to cloud providers. Buoyant claims up to 95% lower time to first token on shared-prefix workloads. Those numbers come from one model on one GPU type and compare against random routing, not other cache-aware routers, and the project is still alpha with rate limiting unfinished.",
-      "whyItMatters": "Teams running open-weight models for cost or data-residency reasons should expect routing to matter as much as model choice. Treat vendor speedups as a ceiling until tested against realistic baselines."
+      "summary": "OpenAI published a plan to treat human understanding as a goal alongside AI's benefits, saying it would accept slower or less efficient systems if needed. It commits to fund work on making model output checkable, such as training models whose work weaker evaluators can verify, plus interpretability, monitoring and benchmarks that measure the gap between what AI produces and what people can verify. Consequential outputs would go through human-written safety cases, and a human research owner must present evidence before large-scale training. OpenAI says it is not pursuing full recursive self-improvement and renamed its RSI team Research Intelligence. These are stated intentions, not audited practice, and the post admits open questions about turning benchmarks into real limits.",
+      "whyItMatters": "It shows labs are being pushed to explain how humans stay in control of automated research. For customers, the transferable idea is requiring evidence and an accountable owner before an agent's output is trusted, which they can ask of vendors too."
     },
     {
       "id": "a7",
-      "topic": "cs",
-      "title": "DuckLabs previews DuckDB Scales, which spreads one DuckDB query across many nodes on lake storage",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/ducklabs-db-scales/",
-      "publishedOn": "2026-12-13",
-      "summary": "DuckLabs announced an extension that runs a single DuckDB analytical query across many machines while keeping DuckDB's SQL. Data stays in object storage in formats like Iceberg or DuckLake. A coordinator splits the plan into stages, and workers never talk to each other, instead passing intermediate results as files on shared storage, which makes failed tasks easy to retry. To avoid cluster startup cost on small queries, it first runs the query on one process and starts the distributed plan seconds later, keeping whichever finishes first. It is a preview inside Amazon Athena only, with open source planned for the first half of 2027. DuckLabs's own tests on a 100 TB dataset show sublinear scaling: four times the workers gave about 3.4 times the speed.",
-      "whyItMatters": "Single-node engines are creeping into territory that once required a warehouse cluster, which could change cost conversations about lake analytics. Wait for independent benchmarks and general availability before committing a roadmap to it."
+      "topic": "ai",
+      "title": "A former White House adviser argues insurers could price and pace frontier AI risk",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/is-insurance-the-answer",
+      "publishedOn": "2026-12-14",
+      "summary": "Dean Ball, writing in his own name on OpenAI's site, argues that insurance could sit between leaving oversight to industry and building a government licensing regime. Insurers lose money when harm occurs, so they have reason to price risk accurately. He suggests starting with policies covering loss of control of a frontier agent during internal testing, underwritten with help from independent assessors chosen by the insurer. If law required coverage to deploy, insurers that refused or priced it out of reach would effectively slow development. He concedes that no such market exists, that it does not address misuse or labor effects, and that it needs rules on assessor independence.",
+      "whyItMatters": "Liability and insurance questions are already reaching enterprise buyers of agents. Customers may soon be asked to show how they test and monitor agents in order to get coverage, so documenting those controls now is useful."
     },
     {
       "id": "a8",
-      "topic": "politics",
-      "title": "White House says no Justice Department criminal case exists against Fed Governor Lisa Cook ahead of her removal hearing",
+      "topic": "economics",
+      "title": "China's November data miss forecasts as investment falls at its sharpest pace since 2020",
       "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/14/lisa-cook-kevin-hassett-doj-investigation-fed.html",
-      "publishedOn": "2026-12-14",
-      "summary": "Before a Monday hearing on President Trump's effort to fire Fed Governor Lisa Cook, National Economic Council director Kevin Hassett, who sits on the panel, wrote to her lawyers that no active Justice Department criminal investigation into alleged mortgage fraud exists. Cook acknowledges listing two homes as primary residences but denies intent to defraud. Her attorney argues removal needs probable cause and that promised evidence was never shared. The Federal Reserve Act allows removal only for cause but does not define it, and generally it does not require a criminal case. The Supreme Court earlier blocked the firing for lack of notice and a chance to respond without deciding whether the allegations amount to cause. Claims of pretext are speculation, and Cook was not expected to attend.",
-      "whyItMatters": "The outcome bears on perceived Fed independence, which feeds into rate expectations and financing costs. Customers planning multi-year AI investments may raise rate risk, and it helps to separate the legal process from the market speculation."
+      "url": "https://www.cnbc.com/2026/12/15/china-economy-retail-sales-november.html",
+      "publishedOn": "2026-12-15",
+      "summary": "China's November indicators all came in below forecasts. Retail sales rose 0.5 percent against an expected 0.7, industrial output rose 4.6 percent against 5.0, and fixed-asset investment fell 8.9 percent for January to November, its worst contraction since April 2020. Real estate investment fell 22.1 percent. Exports are strong, up 18.1 percent, and unemployment held at 5.1 percent. The statistics bureau called for proactive macro policy and a party official said new growth drivers contribute over 40 percent of growth. Analysts quoted expect little near-term policy change because the export cushion gives Beijing room to wait; more stimulus would likely come only if outside demand weakens.",
+      "whyItMatters": "Weak Chinese domestic demand with strong exports can ease or complicate pricing and supply chains for customers with exposure there. If a customer's budget depends on Chinese demand or suppliers, ask how they would respond if exports soften and stimulus follows."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "stagnation-circuit-breaker",
-      "question": "A team runs an agent that repairs migrated files in a loop. On one file, two consecutive attempts fail with the identical error. What does the case study's design say to do?",
+      "conceptId": "pause-before-sensitive-actions",
+      "question": "A customer wants to let an employee use a desktop computer-use agent such as Skydive for routine tasks. What is the most sensible point to raise first?",
       "choices": [
-        "Stop that file, roll it back to its last passing commit, flag it for human review, and keep working through the queue.",
-        "Raise the attempt limit for that file and feed the failing output back to the agent, since repeated failures usually mean context is missing.",
-        "Keep the partial changes in place so a reviewer can see how far the agent got, and pause the whole migration until someone looks.",
-        "Switch to a larger model for that file and restart its loop, because identical errors suggest the first model lacks capability."
+        "Whether the vendor's reported speed gain on a benchmark will carry over to the customer's own workflows without any pilot",
+        "Whether the stream-based design means the agent can run unattended overnight on the user's machine without supervision",
+        "Which actions need a human pause, since the agent can act anywhere the user can and built-in review covers only some",
+        "Whether available usage hours matter, given that the weekly cap is the main limit on safe use of the agent"
       ],
-      "answer": 0,
-      "explanation": "Identical consecutive errors signal a stalled loop. The design halts it, restores a known-good state, marks the file for review and continues, which bounds cost and keeps the repository clean. More retries or leaving half-finished code burn tokens or risk a broken tree."
+      "answer": 2,
+      "explanation": "Skydive can act wherever the user can, and pauses only before certain sensitive actions, so deciding which actions need approval is the key design choice. Speed claims are the vendor's and the usage cap is about cost, not safety."
     },
     {
       "id": "q2",
       "articleId": "a2",
-      "conceptId": "unpatchable-version-retirement",
-      "question": "A customer runs Exchange 2016 and says the mitigation Microsoft re-enabled means they are covered. What is the most defensible advice?",
+      "conceptId": "single-anecdote-market-signal",
+      "question": "Oracle says it resold Microsoft's returned GPU cluster at a premium in 6.5 hours. What is the best reading for a customer weighing a long compute commitment?",
       "choices": [
-        "Confirm the mitigation is applied and accept its side effects for now, while planning to isolate or retire the servers because no permanent fix is expected.",
-        "Treat the mitigation as sufficient until Microsoft ships the permanent fix, then schedule the patch in the next maintenance window.",
-        "Disable the mitigation to avoid its calendar and image problems, since the Patch Tuesday updates already close the underlying script-injection flaw.",
-        "Prioritize the Azure API Management fix first and revisit Exchange next quarter, because only that flaw is reported as exploited in the wild."
+        "Scarce capacity can be rebooked quickly, but the claim comes from Oracle alone and does not show buyers can exit commitments easily",
+        "The quick resale shows demand for GPUs is strong enough that any buyer can safely sign long contracts and expect to resell them",
+        "The quick resale shows Microsoft made a poor decision, since the premium proves the cluster was worth more than it paid",
+        "The quick resale suggests Oracle's capacity commitments to other customers carry little risk, so exposure to one counterparty can be ignored"
       ],
-      "answer": 2,
-      "explanation": "Exchange 2016 and 2019 are not expected to receive a permanent fix, so the mitigation is a stopgap and the durable answer is isolation or retirement. Waiting for a fix that is not coming, or removing the mitigation, leaves an actively exploited flaw open."
+      "answer": 0,
+      "explanation": "The figures are Oracle's, unverified, and from one deal. Exit terms and counterparty exposure still matter for the customer."
     },
     {
       "id": "q3",
-      "articleId": "a3",
-      "conceptId": "proposed-versus-enacted-rules",
-      "question": "A customer reads about California's SB 27 and asks whether they must redesign their frontier-model integration now. What is the best response?",
+      "articleId": "a5",
+      "conceptId": "provider-outage-agent-fallback",
+      "question": "A Microsoft 365 outage traced to a regional routing layer affects Graph and Teams. What does this imply for agents built on those services?",
       "choices": [
-        "Yes, because state bills that cap compute for frontier developers take effect on providers quickly and would pass costs to customers.",
-        "Not yet: the bills are proposals that have not passed, so keep model portability and a provider-continuity plan while tracking their progress.",
-        "Not at all, because limits aimed at developer training would never affect deployed applications built on an API.",
-        "Yes, because the former lab employees' claims about unsafe racing show current providers cannot be trusted for production workloads."
+        "Their reliability is set mainly by the model, so a routing fault matters little unless the model provider also reports an incident",
+        "Their reliability improves if they poll Graph more often, since retries will outlast a regional routing fault in most cases",
+        "Their reliability is unaffected if the agent runs in the customer's own region, because routing faults stay inside their origin region",
+        "Their reliability depends on shared infrastructure beyond the model, so workflows need a defined degraded mode or manual fallback"
       ],
-      "answer": 1,
-      "explanation": "None of the bills has been enacted, so nothing is mandatory yet. Prudent advice is to track them and keep portability. The advocates' claims are disputed by both labs and do not by themselves show providers are unsuitable."
+      "answer": 3,
+      "explanation": "Agents depend on the services they call, and a shared routing fault can break them regardless of the model. A defined fallback is the sensible mitigation; Microsoft said most reports came from Europe but the scope was still under investigation."
     },
     {
       "id": "q4",
-      "articleId": "a4",
-      "conceptId": "disputed-report-link",
-      "question": "Which statement about the reported Google and Mercor pause is best supported by the article?",
+      "articleId": "a7",
+      "conceptId": "insurance-as-risk-signal",
+      "question": "What is the main reason the proposal suggests insurers could help govern frontier AI risk?",
       "choices": [
-        "Google paused the work because of the China accusations, which Mercor's wind-down of that business effectively admits.",
-        "The pause is confirmed by Google and disproves the distillation claims, because the sources said it was unrelated to China.",
-        "The pause is reported by unnamed sources and unconfirmed, and any link to the distillation accusations is unestablished and disputed.",
-        "The accusations are credible mainly because they come from a Mercor insider, so vendors should assume similar leakage elsewhere."
+        "They have deep experience with frontier AI risks, so they can replace independent technical assessors in evaluating labs",
+        "They bear the loss when harm occurs, so they have reason to price risk, and refusing cover would signal danger",
+        "They would cover misuse by malicious actors and labor-market harm, which other regulation struggles to address",
+        "They would be free of regulation, which avoids the blame problem that licensing agencies face when approving systems"
       ],
-      "answer": 2,
-      "explanation": "Forbes relied on unnamed sources, Google declined to comment, and the sources said the pause is unrelated to China. The accuser is anonymous and the rival's post named no vendor, so the causal link and the distillation claim remain unproven."
+      "answer": 1,
+      "explanation": "The argument rests on incentives: insurers pay for losses, and priced-out coverage would slow or flag risk. The piece admits insurers lack expertise and rely on assessors, and says insurance does not address misuse or labor effects. It still needs rules."
     },
     {
       "id": "q5",
-      "articleId": "a6",
-      "conceptId": "weak-baseline-benchmark",
-      "question": "Buoyant claims Kinference cuts time to first token by up to 95%. What should you tell a customer weighing it for a self-hosted deployment?",
+      "articleId": "a8",
+      "conceptId": "export-cushion-and-stimulus",
+      "question": "China's November data missed forecasts, yet analysts quoted expect little near-term policy change. What explains that?",
       "choices": [
-        "The result shows cache-aware routing beats competing routers on latency, so choose it over alternatives and skip a separate pilot.",
-        "The gain is probably real but modest in practice, since time to first token matters little for offline agent-style workloads.",
-        "The result is of little use, because vendor benchmarks of open-source projects rarely reflect real GPU behavior in production.",
-        "Treat it as a best case: it beats random routing on one setup, so test other cache-aware routers on your own traffic."
+        "Weak retail sales and investment are viewed as temporary, so analysts expect the property slump to reverse without support",
+        "Rising unemployment has already forced officials to hold policy steady until the data stop worsening",
+        "Strong exports give Beijing room to wait, and weaker outside demand is the more likely trigger for added stimulus",
+        "The statistics bureau signaled that no further macro measures were needed given the pace of new growth drivers"
       ],
-      "answer": 3,
-      "explanation": "The comparison is against random routing, a weak baseline, on a narrow setup and an alpha project. That shows cache-aware routing can help but not that this tool beats alternatives, so a pilot on your own workload is the right step."
+      "answer": 2,
+      "explanation": "The quoted analysis points to the export cushion; policy could change if external demand weakens. Unemployment was unchanged and the bureau actually called for proactive policy."
     }
   ]
 }
