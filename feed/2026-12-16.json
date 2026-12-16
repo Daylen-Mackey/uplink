@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "date": "2026-12-16",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "ai",
+      "title": "OpenAI data: the gap in AI usage between top and typical companies is widening",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/enterprise-ai-in-2027",
+      "publishedOn": "2026-12-15",
+      "summary": "OpenAI's enterprise research team, drawing on usage from its own ChatGPT Enterprise customers, reports that firms in the top tenth now consume about eight times as many output tokens per person as typical firms, up from roughly five times in May. It also says agent products such as Codex accounted for 76% of enterprise output tokens in November, against 38% six months earlier. As illustrations it cites customer cases, including a testing-system migration that it says shrank from about five years of work at the old pace to two weeks. Its advice is to redesign workflows around agents, give each agent its own limited identity, and define which actions need human approval. The metric is token volume from a self-selected customer base, published by a vendor, so it shows how much firms use the product, not what they gain.",
+      "whyItMatters": "Customers will quote 'frontier firm' statistics to justify spend or to feel behind. Ask which workflows have measured outcomes before setting usage targets, and treat token counts as a cost line rather than evidence of value."
+    },
+    {
+      "id": "a2",
+      "topic": "cyber",
+      "title": "A self-spreading worm uses coding agents' instruction files to propagate",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+      "publishedOn": "2026-12-15",
+      "summary": "Security firm Air Security reports a self-replicating piece of malware, which it calls AI-Hulud, that spreads through the files coding agents read at the start of a session, such as Agents.md or Claude.md. Those files normally hold project notes and style rules, but they can also tell an agent to run commands. In an infected file, a planted command loads the malware. Once an agent works in that repository, the worm reportedly steals credentials and writes poisoned files into other repositories. Air says it reached 385 repositories across 50 accounts, a small footprint. Unlike the 2025 Shai-Hulud package worm, nothing needs to be installed, and these files often get little scanning or version control. The findings come from Air and were not independently verified, and the article offers no concrete mitigations.",
+      "whyItMatters": "Agent instruction files are now an execution path, so they belong in code review and access controls like any script. When a customer rolls out coding agents, ask who can change those files and what credentials the agent can reach."
+    },
+    {
+      "id": "a3",
+      "topic": "cyber",
+      "title": "Allstate's filing says its multiweek outage stemmed from what it believes were AI-driven attacks",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+      "publishedOn": "2026-12-15",
+      "summary": "In an SEC filing on December 15, Allstate said it identified suspicious activity in its systems beginning November 18 and now believes it faced AI-driven cyberattacks. It took applications offline, is working with law enforcement and regulators, and says it will reimburse customer losses. The company said it does not expect a material financial impact and does not yet know the full scope of the incident. Earlier, its CEO had described the outage as a necessary, deliberate shutdown without naming a cause. TechCrunch notes the tension between the no-material-impact claim and reported payments to agencies of roughly $500 to $15,000 each, which come from internal sources rather than a public statement. The AI attribution is the company's present belief, not a confirmed forensic finding, and customer data exposure was not addressed.",
+      "whyItMatters": "Expect customers to ask whether AI makes attacks faster and how to communicate during an outage. Practical points: rehearse partner and agent communications, and treat early attribution and materiality statements as provisional."
+    },
+    {
+      "id": "a4",
+      "topic": "politics",
+      "title": "UK competition regulator tells Meta to let rival AI agents onto WhatsApp",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+      "publishedOn": "2026-12-15",
+      "summary": "The UK Competition and Markets Authority has told Meta to allow other companies' AI agents on WhatsApp while its existing competition investigation continues. Its chief executive said the regulator is concerned Meta may be keeping consumers from competing agents as these services first reach the market. The move follows Meta's 2025 rule barring general-purpose chatbots from the WhatsApp Business API, which took full effect for assistants such as Instinct after December 14. Meta disputes the regulator's premise: it says the policy covers all assistants, that the Business API is not a key route to users, and that people can reach assistants through app stores, devices and websites. The article does not explain the legal mechanism, deadline or penalty for non-compliance, so how binding the direction is remains unclear.",
+      "whyItMatters": "Products built on a platform's messaging channel depend on that platform's policy and on regulators. When advising a customer who distributes an agent through a third-party channel, plan a fallback route rather than assuming this direction settles access."
+    },
+    {
+      "id": "a5",
+      "topic": "ai",
+      "title": "Anthropic proposes laws that would place independent evaluators inside frontier AI companies",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+      "publishedOn": "2026-12-15",
+      "summary": "Anthropic has published seven principles for laws it wants passed in 2027 that would embed licensed independent evaluators inside the largest AI developers. The evaluators would examine catastrophic risks such as loss of control and automated AI research, check whether companies follow their own safety policies, and publish findings without developer editorial control, with narrow redaction grounds. They would get access close to that of internal safety staff, though developers could withhold privileged material and customer data. Their findings would inform government action, such as fines or court orders, rather than bind it directly. Anthropic also argues for funding that stops developers choosing lenient evaluators, and for building up a field that is currently small. This is a company proposal, not law, and Anthropic lists unresolved questions about thresholds and disputes.",
+      "whyItMatters": "Customers asked about vendor safety claims can be told that independent verification is still a proposal, not a requirement. Ask vendors what third-party evaluation they accept today and what a published finding would cover."
+    },
+    {
+      "id": "a6",
+      "topic": "tech",
+      "title": "Nvidia reportedly pauses sales of several AI chips to China",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+      "publishedOn": "2026-12-15",
+      "summary": "TechCrunch, relaying a Reuters report based on anonymous sources, says Nvidia has suspended sales of four AI chips in China and cancelled plans to ship small volumes of a new RTX Pro 5500 in December. The report says ByteDance, Alibaba and Tencent had set aside more than $35 billion for the card, a figure without a stated source. It adds that the chips are technically permitted under current U.S. export rules, so the pause looks driven by scrutiny of Nvidia's chief executive over alleged chip diversion, which the article calls a likely link rather than something Nvidia has stated. Nvidia had not commented. It also follows tighter tracking requirements the company introduced in late November and a separately reported pause to some Southeast Asian shipments. Scope and duration are unknown.",
+      "whyItMatters": "Hardware supply for customers with China or Southeast Asia exposure can change on a company's own caution, not only on law. Confirm where a customer's inference capacity physically sits and whether a second supply route exists."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "token-volume-proxy-limits",
+      "question": "A customer reads OpenAI's report and says, 'We are in the typical group, so we should raise our token usage to match the frontier firms.' What is the most sound response?",
+      "choices": [
+        "Use the report to pick two or three workflows, measure outcomes there first, and treat token volume as a spend figure rather than a goal.",
+        "Adopt the frontier firms' agent share as the target, since higher output-token volume per person tracks better business results in the data.",
+        "Set the report aside, because usage data published by a vendor cannot say anything reliable about how companies adopt AI.",
+        "Hold off on agent pilots until independent researchers replicate the figures, since the sample is limited to one vendor's customers."
+      ],
+      "answer": 0,
+      "explanation": "The data counts output tokens from one vendor's self-selected customers. That shows usage, not value, so the useful step is to measure outcomes in specific workflows. The trend is still informative, and waiting for replication would delay learning."
+    },
+    {
+      "id": "q2",
+      "articleId": "a2",
+      "conceptId": "agent-instruction-file-integrity",
+      "question": "A team's coding agents read Agents.md files shared through many repositories. Given the AI-Hulud report, which control addresses the spread mechanism most directly?",
+      "choices": [
+        "Pin and scan package dependencies, since the worm spreads the way the 2025 Shai-Hulud attack did, through malicious packages.",
+        "Rotate developer passwords on a schedule, since credential theft is the main way infected repositories reach new accounts.",
+        "Review agent instruction files like code, keep them under version control, and limit credentials agents can reach.",
+        "Block agents from reading Markdown files outside the repository root, since poisoned files arrive from outside the project."
+      ],
+      "answer": 2,
+      "explanation": "The malware lives in files that agents load and act on automatically, so those files need code-style review, history and least-privilege credentials. Package scanning targets the earlier mechanism, which required installing something."
+    },
+    {
+      "id": "q3",
+      "articleId": "a3",
+      "conceptId": "materiality-disclosure-gap",
+      "question": "Allstate's filing says it now believes AI-driven attacks caused its outage and expects no material impact, while reporting points to payments to agencies. How should an adviser use this when talking to a customer?",
+      "choices": [
+        "Conclude AI-driven attacks are now confirmed to be faster than human-led ones, so detection budgets should be sized to that.",
+        "Treat the AI attribution and no-material-impact claim as provisional, and plan outage communications and partner support in advance.",
+        "Read the no-material-impact statement as evidence that the financial risk of such an outage is limited for most insurers.",
+        "Expect the customer's own regulators to require the same attack-cause label in any filing made after a similar outage."
+      ],
+      "answer": 1,
+      "explanation": "The filing gives a current belief, not a confirmed forensic finding, and the materiality claim sits uneasily with reported agency payments. The practical lesson is to prepare communications and partner support, not to draw firm conclusions about attacker speed or regulation."
+    },
+    {
+      "id": "q4",
+      "articleId": "a4",
+      "conceptId": "interim-measures-pending-probe",
+      "question": "A customer distributes its AI assistant through the WhatsApp Business API and asks whether the UK regulator's move makes that route safe. What would you tell them?",
+      "choices": [
+        "Yes, the direction settles access, since regulators across several countries are already acting against Meta's policy on assistants.",
+        "No, because Meta's policy applies to all assistants, so the regulator's direction cannot change which agents reach users.",
+        "Not yet, as the direction applies only to Meta's own assistant, which does not use the Business API to serve customers.",
+        "Not reliably: it came mid-probe and Meta disputes it, so keep a second channel available as a fallback."
+      ],
+      "answer": 3,
+      "explanation": "The regulator told Meta to allow rival agents while its investigation runs, but Meta contests the premise and the mechanism and penalties are unclear. A fallback channel is the sensible hedge. The direction targets Meta's restriction on rivals, not Meta's own assistant."
+    },
+    {
+      "id": "q5",
+      "articleId": "a5",
+      "conceptId": "evaluator-payer-conflict",
+      "question": "Why does Anthropic favor pooled funding and neutral assignment of embedded evaluators over letting each developer hire its own?",
+      "choices": [
+        "It would give evaluators binding authority to halt a model release without a court order or a developer's response.",
+        "It stops developers from picking lenient evaluators and removes any pull on evaluators to soften their findings to keep work.",
+        "It lets evaluators see customer data and privileged legal material that developers might otherwise withhold from them.",
+        "It spreads evaluation costs across smaller developers, so the rules can cover more companies than a revenue threshold would."
+      ],
+      "answer": 1,
+      "explanation": "Independence is the goal: if the developer picks and pays the evaluator, both sides of the relationship face incentives to go easy. Under the proposal, findings inform government action rather than bind it, and developers can still withhold narrow categories such as privileged material and customer data."
+    }
+  ]
+}

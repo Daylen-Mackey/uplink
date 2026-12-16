@@ -79,5 +79,10 @@
   "single-anecdote-market-signal",
   "provider-outage-agent-fallback",
   "insurance-as-risk-signal",
-  "export-cushion-and-stimulus"
+  "export-cushion-and-stimulus",
+  "token-volume-proxy-limits",
+  "agent-instruction-file-integrity",
+  "materiality-disclosure-gap",
+  "interim-measures-pending-probe",
+  "evaluator-payer-conflict"
 ]

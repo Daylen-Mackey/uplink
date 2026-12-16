@@ -1,158 +1,138 @@
 {
   "version": 1,
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "articles": [
     {
       "id": "a1",
       "topic": "ai",
-      "title": "OpenAI's Skydive lets ChatGPT watch and operate a Mac in real time",
+      "title": "OpenAI data: the gap in AI usage between top and typical companies is widening",
       "source": "OpenAI",
-      "url": "https://openai.com/index/meet-skydive",
-      "publishedOn": "2026-12-14",
-      "summary": "OpenAI released Skydive, a mode in the ChatGPT desktop app for Mac that sees the screen through a live video and audio stream rather than repeated screenshots, then clicks, types and navigates apps while the user talks or types guidance. OpenAI says it is more than ten times faster than its earlier computer use, finishing an OSWorld task in about two minutes instead of eleven at similar accuracy; that figure is the company's own. It rolls out to Pro users outside the EEA, UK and Switzerland and to Business Premium users worldwide, and it draws on existing usage limits, capped at roughly 5 to 25 hours a week depending on plan. Safeguards include pauses before sensitive actions like sending messages or deleting files, and taking over by moving the mouse.",
-      "whyItMatters": "Computer-use agents are becoming fast enough for real desktop workflows, so customers will ask about them. The practical conversation is about permissions: which actions need a human pause, what gets retained, and which regions and plans are covered."
+      "url": "https://openai.com/index/enterprise-ai-in-2027",
+      "publishedOn": "2026-12-15",
+      "summary": "OpenAI's enterprise research team, drawing on usage from its own ChatGPT Enterprise customers, reports that firms in the top tenth now consume about eight times as many output tokens per person as typical firms, up from roughly five times in May. It also says agent products such as Codex accounted for 76% of enterprise output tokens in November, against 38% six months earlier. As illustrations it cites customer cases, including a testing-system migration that it says shrank from about five years of work at the old pace to two weeks. Its advice is to redesign workflows around agents, give each agent its own limited identity, and define which actions need human approval. The metric is token volume from a self-selected customer base, published by a vendor, so it shows how much firms use the product, not what they gain.",
+      "whyItMatters": "Customers will quote 'frontier firm' statistics to justify spend or to feel behind. Ask which workflows have measured outcomes before setting usage targets, and treat token counts as a cost line rather than evidence of value."
     },
     {
       "id": "a2",
-      "topic": "tech",
-      "title": "Oracle says it resold Microsoft's abandoned GPU cluster within hours",
+      "topic": "cyber",
+      "title": "A self-spreading worm uses coding agents' instruction files to propagate",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/",
-      "publishedOn": "2026-12-14",
-      "summary": "On its earnings call, Oracle confirmed that Microsoft had wound down a large contract for a GPU cluster signed about three years ago, reportedly to support Bing. Bloomberg had reported the wind-down in November. Oracle's co-CEO said Microsoft had given months of notice, and that Oracle resold the cluster at a 12 percent premium and had it running for a new, unnamed customer within 6.5 hours. Oracle also said it signed another $42 billion of contracts in the quarter, including with Google and Meta. All of these figures are Oracle's own and were not independently verified, and the article includes no response from Microsoft. The message was aimed at investors worried about how Oracle's huge capacity commitments, including to OpenAI, will be paid for.",
-      "whyItMatters": "GPU capacity is still scarce enough that a returned cluster can be resold quickly, but a single anecdote does not show the whole market is healthy. When advising on long compute commitments, ask how contracts can be exited and who else is exposed to the same counterparty."
+      "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+      "publishedOn": "2026-12-15",
+      "summary": "Security firm Air Security reports a self-replicating piece of malware, which it calls AI-Hulud, that spreads through the files coding agents read at the start of a session, such as Agents.md or Claude.md. Those files normally hold project notes and style rules, but they can also tell an agent to run commands. In an infected file, a planted command loads the malware. Once an agent works in that repository, the worm reportedly steals credentials and writes poisoned files into other repositories. Air says it reached 385 repositories across 50 accounts, a small footprint. Unlike the 2025 Shai-Hulud package worm, nothing needs to be installed, and these files often get little scanning or version control. The findings come from Air and were not independently verified, and the article offers no concrete mitigations.",
+      "whyItMatters": "Agent instruction files are now an execution path, so they belong in code review and access controls like any script. When a customer rolls out coding agents, ask who can change those files and what credentials the agent can reach."
     },
     {
       "id": "a3",
-      "topic": "tech",
-      "title": "Perplexity raises at a $35 billion valuation with Nvidia's backing",
+      "topic": "cyber",
+      "title": "Allstate's filing says its multiweek outage stemmed from what it believes were AI-driven attacks",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
-      "publishedOn": "2026-12-14",
-      "summary": "Perplexity announced a funding round at a $35 billion valuation, up from $20 billion in September 2025, with what its CEO called substantial backing from Nvidia. The amount raised was not disclosed. The CEO said enterprise now makes up 48 percent of revenue, cited 52 of the Fortune 100 as customers, and said 74 percent of the more than one quadrillion tokens processed this year came from agent tasks in its Computer or Teammates products. These are company claims from a social post. The report notes Perplexity had faced doubts as interest in AI browsers faded, and that investor money is still flowing toward enterprise agents.",
-      "whyItMatters": "The reported mix suggests agent workloads, not chat, now drive token volume at at least one vendor, which affects capacity planning and pricing. Treat customer counts and token shares as marketing until a buyer can confirm them."
+      "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+      "publishedOn": "2026-12-15",
+      "summary": "In an SEC filing on December 15, Allstate said it identified suspicious activity in its systems beginning November 18 and now believes it faced AI-driven cyberattacks. It took applications offline, is working with law enforcement and regulators, and says it will reimburse customer losses. The company said it does not expect a material financial impact and does not yet know the full scope of the incident. Earlier, its CEO had described the outage as a necessary, deliberate shutdown without naming a cause. TechCrunch notes the tension between the no-material-impact claim and reported payments to agencies of roughly $500 to $15,000 each, which come from internal sources rather than a public statement. The AI attribution is the company's present belief, not a confirmed forensic finding, and customer data exposure was not addressed.",
+      "whyItMatters": "Expect customers to ask whether AI makes attacks faster and how to communicate during an outage. Practical points: rehearse partner and agent communications, and treat early attribution and materiality statements as provisional."
     },
     {
       "id": "a4",
-      "topic": "cs",
-      "title": "ClickHouse raises $500 million at a $25 billion valuation as it pitches a database for agents",
+      "topic": "politics",
+      "title": "UK competition regulator tells Meta to let rival AI agents onto WhatsApp",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/14/clickhouse-raises-500m-at-25b-valuation-from-goldman-sachs/",
-      "publishedOn": "2026-12-14",
-      "summary": "ClickHouse raised a $500 million Series E at a $25 billion valuation, led by Goldman Sachs Alternatives, up from $15 billion in a January round. It said it now has over 5,000 customers, including Cisco, Meta, Tesla and Visa, up from 4,000 in May, and in May it reported a $250 million annualized revenue run rate. It is positioning itself as a database for AI agents that must handle many concurrent queries, and it bought the open-source LLM observability project Langfuse after the earlier round. Claims about petabyte scale and millisecond queries at a fraction of legacy costs are the company's own.",
-      "whyItMatters": "Agent traffic turns analytics and trace data into a workload of many small concurrent queries, and observability is becoming part of the data stack. When customers plan agent logging and evaluation, ask where traces will be stored and queried, and at what concurrency."
+      "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+      "publishedOn": "2026-12-15",
+      "summary": "The UK Competition and Markets Authority has told Meta to allow other companies' AI agents on WhatsApp while its existing competition investigation continues. Its chief executive said the regulator is concerned Meta may be keeping consumers from competing agents as these services first reach the market. The move follows Meta's 2025 rule barring general-purpose chatbots from the WhatsApp Business API, which took full effect for assistants such as Instinct after December 14. Meta disputes the regulator's premise: it says the policy covers all assistants, that the Business API is not a key route to users, and that people can reach assistants through app stores, devices and websites. The article does not explain the legal mechanism, deadline or penalty for non-compliance, so how binding the direction is remains unclear.",
+      "whyItMatters": "Products built on a platform's messaging channel depend on that platform's policy and on regulators. When advising a customer who distributes an agent through a third-party channel, plan a fallback route rather than assuming this direction settles access."
     },
     {
       "id": "a5",
-      "topic": "cs",
-      "title": "Microsoft 365 outage hits Teams and SharePoint, with an Azure Front Door fault in West Europe",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/14/microsoft-is-investigating-a-new-outage-affecting-microsoft-365-services-including-teams/",
-      "publishedOn": "2026-12-14",
-      "summary": "Microsoft is investigating an outage affecting Teams, SharePoint Online, OneDrive for Business, Office for the web, the admin center, Defender for Office 365 and Microsoft Graph. Users saw errors and delays opening files, chats and meetings, with most reports from Europe. Microsoft said the problem involved the Azure Front Door routing layer in West Europe and that it was rerouting traffic to other infrastructure, which allowed partial recovery. It had not found a root cause, had not given an end time, and had not said whether the incident was linked to an earlier Azure outage that it attributed to a software fault, not an attack.",
-      "whyItMatters": "Many AI features sit on top of Microsoft Graph and shared networking layers, so one routing failure can take down assistants and agents that depend on them. Ask customers what their workflows do when a provider is degraded, and whether they have a manual fallback."
+      "topic": "ai",
+      "title": "Anthropic proposes laws that would place independent evaluators inside frontier AI companies",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+      "publishedOn": "2026-12-15",
+      "summary": "Anthropic has published seven principles for laws it wants passed in 2027 that would embed licensed independent evaluators inside the largest AI developers. The evaluators would examine catastrophic risks such as loss of control and automated AI research, check whether companies follow their own safety policies, and publish findings without developer editorial control, with narrow redaction grounds. They would get access close to that of internal safety staff, though developers could withhold privileged material and customer data. Their findings would inform government action, such as fines or court orders, rather than bind it directly. Anthropic also argues for funding that stops developers choosing lenient evaluators, and for building up a field that is currently small. This is a company proposal, not law, and Anthropic lists unresolved questions about thresholds and disputes.",
+      "whyItMatters": "Customers asked about vendor safety claims can be told that independent verification is still a proposal, not a requirement. Ask vendors what third-party evaluation they accept today and what a published finding would cover."
     },
     {
       "id": "a6",
-      "topic": "ai",
-      "title": "OpenAI says it will keep AI research human-directed and not pursue full recursive self-improvement",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/preserving-human-understanding",
-      "publishedOn": "2026-12-14",
-      "summary": "OpenAI published a plan to treat human understanding as a goal alongside AI's benefits, saying it would accept slower or less efficient systems if needed. It commits to fund work on making model output checkable, such as training models whose work weaker evaluators can verify, plus interpretability, monitoring and benchmarks that measure the gap between what AI produces and what people can verify. Consequential outputs would go through human-written safety cases, and a human research owner must present evidence before large-scale training. OpenAI says it is not pursuing full recursive self-improvement and renamed its RSI team Research Intelligence. These are stated intentions, not audited practice, and the post admits open questions about turning benchmarks into real limits.",
-      "whyItMatters": "It shows labs are being pushed to explain how humans stay in control of automated research. For customers, the transferable idea is requiring evidence and an accountable owner before an agent's output is trusted, which they can ask of vendors too."
-    },
-    {
-      "id": "a7",
-      "topic": "ai",
-      "title": "A former White House adviser argues insurers could price and pace frontier AI risk",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/is-insurance-the-answer",
-      "publishedOn": "2026-12-14",
-      "summary": "Dean Ball, writing in his own name on OpenAI's site, argues that insurance could sit between leaving oversight to industry and building a government licensing regime. Insurers lose money when harm occurs, so they have reason to price risk accurately. He suggests starting with policies covering loss of control of a frontier agent during internal testing, underwritten with help from independent assessors chosen by the insurer. If law required coverage to deploy, insurers that refused or priced it out of reach would effectively slow development. He concedes that no such market exists, that it does not address misuse or labor effects, and that it needs rules on assessor independence.",
-      "whyItMatters": "Liability and insurance questions are already reaching enterprise buyers of agents. Customers may soon be asked to show how they test and monitor agents in order to get coverage, so documenting those controls now is useful."
-    },
-    {
-      "id": "a8",
-      "topic": "economics",
-      "title": "China's November data miss forecasts as investment falls at its sharpest pace since 2020",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/15/china-economy-retail-sales-november.html",
+      "topic": "tech",
+      "title": "Nvidia reportedly pauses sales of several AI chips to China",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
       "publishedOn": "2026-12-15",
-      "summary": "China's November indicators all came in below forecasts. Retail sales rose 0.5 percent against an expected 0.7, industrial output rose 4.6 percent against 5.0, and fixed-asset investment fell 8.9 percent for January to November, its worst contraction since April 2020. Real estate investment fell 22.1 percent. Exports are strong, up 18.1 percent, and unemployment held at 5.1 percent. The statistics bureau called for proactive macro policy and a party official said new growth drivers contribute over 40 percent of growth. Analysts quoted expect little near-term policy change because the export cushion gives Beijing room to wait; more stimulus would likely come only if outside demand weakens.",
-      "whyItMatters": "Weak Chinese domestic demand with strong exports can ease or complicate pricing and supply chains for customers with exposure there. If a customer's budget depends on Chinese demand or suppliers, ask how they would respond if exports soften and stimulus follows."
+      "summary": "TechCrunch, relaying a Reuters report based on anonymous sources, says Nvidia has suspended sales of four AI chips in China and cancelled plans to ship small volumes of a new RTX Pro 5500 in December. The report says ByteDance, Alibaba and Tencent had set aside more than $35 billion for the card, a figure without a stated source. It adds that the chips are technically permitted under current U.S. export rules, so the pause looks driven by scrutiny of Nvidia's chief executive over alleged chip diversion, which the article calls a likely link rather than something Nvidia has stated. Nvidia had not commented. It also follows tighter tracking requirements the company introduced in late November and a separately reported pause to some Southeast Asian shipments. Scope and duration are unknown.",
+      "whyItMatters": "Hardware supply for customers with China or Southeast Asia exposure can change on a company's own caution, not only on law. Confirm where a customer's inference capacity physically sits and whether a second supply route exists."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "pause-before-sensitive-actions",
-      "question": "A customer wants to let an employee use a desktop computer-use agent such as Skydive for routine tasks. What is the most sensible point to raise first?",
+      "conceptId": "token-volume-proxy-limits",
+      "question": "A customer reads OpenAI's report and says, 'We are in the typical group, so we should raise our token usage to match the frontier firms.' What is the most sound response?",
       "choices": [
-        "Whether the vendor's reported speed gain on a benchmark will carry over to the customer's own workflows without any pilot",
-        "Whether the stream-based design means the agent can run unattended overnight on the user's machine without supervision",
-        "Which actions need a human pause, since the agent can act anywhere the user can and built-in review covers only some",
-        "Whether available usage hours matter, given that the weekly cap is the main limit on safe use of the agent"
+        "Use the report to pick two or three workflows, measure outcomes there first, and treat token volume as a spend figure rather than a goal.",
+        "Adopt the frontier firms' agent share as the target, since higher output-token volume per person tracks better business results in the data.",
+        "Set the report aside, because usage data published by a vendor cannot say anything reliable about how companies adopt AI.",
+        "Hold off on agent pilots until independent researchers replicate the figures, since the sample is limited to one vendor's customers."
       ],
-      "answer": 2,
-      "explanation": "Skydive can act wherever the user can, and pauses only before certain sensitive actions, so deciding which actions need approval is the key design choice. Speed claims are the vendor's and the usage cap is about cost, not safety."
+      "answer": 0,
+      "explanation": "The data counts output tokens from one vendor's self-selected customers. That shows usage, not value, so the useful step is to measure outcomes in specific workflows. The trend is still informative, and waiting for replication would delay learning."
     },
     {
       "id": "q2",
       "articleId": "a2",
-      "conceptId": "single-anecdote-market-signal",
-      "question": "Oracle says it resold Microsoft's returned GPU cluster at a premium in 6.5 hours. What is the best reading for a customer weighing a long compute commitment?",
+      "conceptId": "agent-instruction-file-integrity",
+      "question": "A team's coding agents read Agents.md files shared through many repositories. Given the AI-Hulud report, which control addresses the spread mechanism most directly?",
       "choices": [
-        "Scarce capacity can be rebooked quickly, but the claim comes from Oracle alone and does not show buyers can exit commitments easily",
-        "The quick resale shows demand for GPUs is strong enough that any buyer can safely sign long contracts and expect to resell them",
-        "The quick resale shows Microsoft made a poor decision, since the premium proves the cluster was worth more than it paid",
-        "The quick resale suggests Oracle's capacity commitments to other customers carry little risk, so exposure to one counterparty can be ignored"
+        "Pin and scan package dependencies, since the worm spreads the way the 2025 Shai-Hulud attack did, through malicious packages.",
+        "Rotate developer passwords on a schedule, since credential theft is the main way infected repositories reach new accounts.",
+        "Review agent instruction files like code, keep them under version control, and limit credentials agents can reach.",
+        "Block agents from reading Markdown files outside the repository root, since poisoned files arrive from outside the project."
       ],
-      "answer": 0,
-      "explanation": "The figures are Oracle's, unverified, and from one deal. Exit terms and counterparty exposure still matter for the customer."
+      "answer": 2,
+      "explanation": "The malware lives in files that agents load and act on automatically, so those files need code-style review, history and least-privilege credentials. Package scanning targets the earlier mechanism, which required installing something."
     },
     {
       "id": "q3",
-      "articleId": "a5",
-      "conceptId": "provider-outage-agent-fallback",
-      "question": "A Microsoft 365 outage traced to a regional routing layer affects Graph and Teams. What does this imply for agents built on those services?",
+      "articleId": "a3",
+      "conceptId": "materiality-disclosure-gap",
+      "question": "Allstate's filing says it now believes AI-driven attacks caused its outage and expects no material impact, while reporting points to payments to agencies. How should an adviser use this when talking to a customer?",
       "choices": [
-        "Their reliability is set mainly by the model, so a routing fault matters little unless the model provider also reports an incident",
-        "Their reliability improves if they poll Graph more often, since retries will outlast a regional routing fault in most cases",
-        "Their reliability is unaffected if the agent runs in the customer's own region, because routing faults stay inside their origin region",
-        "Their reliability depends on shared infrastructure beyond the model, so workflows need a defined degraded mode or manual fallback"
+        "Conclude AI-driven attacks are now confirmed to be faster than human-led ones, so detection budgets should be sized to that.",
+        "Treat the AI attribution and no-material-impact claim as provisional, and plan outage communications and partner support in advance.",
+        "Read the no-material-impact statement as evidence that the financial risk of such an outage is limited for most insurers.",
+        "Expect the customer's own regulators to require the same attack-cause label in any filing made after a similar outage."
       ],
-      "answer": 3,
-      "explanation": "Agents depend on the services they call, and a shared routing fault can break them regardless of the model. A defined fallback is the sensible mitigation; Microsoft said most reports came from Europe but the scope was still under investigation."
+      "answer": 1,
+      "explanation": "The filing gives a current belief, not a confirmed forensic finding, and the materiality claim sits uneasily with reported agency payments. The practical lesson is to prepare communications and partner support, not to draw firm conclusions about attacker speed or regulation."
     },
     {
       "id": "q4",
-      "articleId": "a7",
-      "conceptId": "insurance-as-risk-signal",
-      "question": "What is the main reason the proposal suggests insurers could help govern frontier AI risk?",
+      "articleId": "a4",
+      "conceptId": "interim-measures-pending-probe",
+      "question": "A customer distributes its AI assistant through the WhatsApp Business API and asks whether the UK regulator's move makes that route safe. What would you tell them?",
       "choices": [
-        "They have deep experience with frontier AI risks, so they can replace independent technical assessors in evaluating labs",
-        "They bear the loss when harm occurs, so they have reason to price risk, and refusing cover would signal danger",
-        "They would cover misuse by malicious actors and labor-market harm, which other regulation struggles to address",
-        "They would be free of regulation, which avoids the blame problem that licensing agencies face when approving systems"
+        "Yes, the direction settles access, since regulators across several countries are already acting against Meta's policy on assistants.",
+        "No, because Meta's policy applies to all assistants, so the regulator's direction cannot change which agents reach users.",
+        "Not yet, as the direction applies only to Meta's own assistant, which does not use the Business API to serve customers.",
+        "Not reliably: it came mid-probe and Meta disputes it, so keep a second channel available as a fallback."
       ],
-      "answer": 1,
-      "explanation": "The argument rests on incentives: insurers pay for losses, and priced-out coverage would slow or flag risk. The piece admits insurers lack expertise and rely on assessors, and says insurance does not address misuse or labor effects. It still needs rules."
+      "answer": 3,
+      "explanation": "The regulator told Meta to allow rival agents while its investigation runs, but Meta contests the premise and the mechanism and penalties are unclear. A fallback channel is the sensible hedge. The direction targets Meta's restriction on rivals, not Meta's own assistant."
     },
     {
       "id": "q5",
-      "articleId": "a8",
-      "conceptId": "export-cushion-and-stimulus",
-      "question": "China's November data missed forecasts, yet analysts quoted expect little near-term policy change. What explains that?",
+      "articleId": "a5",
+      "conceptId": "evaluator-payer-conflict",
+      "question": "Why does Anthropic favor pooled funding and neutral assignment of embedded evaluators over letting each developer hire its own?",
       "choices": [
-        "Weak retail sales and investment are viewed as temporary, so analysts expect the property slump to reverse without support",
-        "Rising unemployment has already forced officials to hold policy steady until the data stop worsening",
-        "Strong exports give Beijing room to wait, and weaker outside demand is the more likely trigger for added stimulus",
-        "The statistics bureau signaled that no further macro measures were needed given the pace of new growth drivers"
+        "It would give evaluators binding authority to halt a model release without a court order or a developer's response.",
+        "It stops developers from picking lenient evaluators and removes any pull on evaluators to soften their findings to keep work.",
+        "It lets evaluators see customer data and privileged legal material that developers might otherwise withhold from them.",
+        "It spreads evaluation costs across smaller developers, so the rules can cover more companies than a revenue threshold would."
       ],
-      "answer": 2,
-      "explanation": "The quoted analysis points to the export cushion; policy could change if external demand weakens. Unemployment was unchanged and the bureau actually called for proactive policy."
+      "answer": 1,
+      "explanation": "Independence is the goal: if the developer picks and pays the evaluator, both sides of the relationship face incentives to go easy. Under the proposal, findings inform government action rather than bind it, and developers can still withhold narrow categories such as privileged material and customer data."
     }
   ]
 }
