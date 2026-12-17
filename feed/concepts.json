@@ -84,5 +84,10 @@
   "agent-instruction-file-integrity",
   "materiality-disclosure-gap",
   "interim-measures-pending-probe",
-  "evaluator-payer-conflict"
+  "evaluator-payer-conflict",
+  "existing-law-versus-new-legislation",
+  "verifier-gated-auto-approval",
+  "restricted-access-unverifiable-claims",
+  "split-activity-aggregate-detection",
+  "policy-position-reversal"
 ]
