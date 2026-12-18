@@ -89,5 +89,10 @@
   "verifier-gated-auto-approval",
   "restricted-access-unverifiable-claims",
   "split-activity-aggregate-detection",
-  "policy-position-reversal"
+  "policy-position-reversal",
+  "neglected-edge-exposure",
+  "behavioral-detection-over-indicators",
+  "prompt-change-as-release",
+  "shared-supplier-concentration",
+  "open-weight-claims-and-license"
 ]

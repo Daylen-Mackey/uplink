@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "date": "2026-12-18",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "cyber",
+      "title": "AI attack platforms like ARTEX are chaining old weaknesses into hours-long intrusions",
+      "source": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "publishedOn": "2026-12-16",
+      "summary": "Krebs describes a surge of intrusions run with ARTEX, an AI penetration-testing platform whose author pulled the code in October after media reports, by which point dozens of forks such as CyberStrikeAI and Cairn existed. An operator states a goal in plain language, and the platform launches several agents that probe the target and its suppliers, spray passwords and search public code for leaked API keys. The FBI warned of a spike, saying the tool favors peripheral systems like partner portals and legacy services. Infrawatch reported one actor planting web shells on 81 US government servers in under 13 hours using a flaw patched a day earlier. Hunt Intelligence estimates 5 to 10 percent of targets are breached. These figures come from security vendors and the FBI, not independent audits.",
+      "whyItMatters": "The gap between a patch release and mass exploitation is shrinking, so neglected edges such as acquired companies' systems, partner integrations and over-scoped keys become the weak point. With a customer, start by asking for an inventory of internet-facing systems and key scopes before discussing new tooling."
+    },
+    {
+      "id": "a2",
+      "topic": "cs",
+      "title": "Grafana makes its AI agent observability service generally available",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/grafana-ai-agent-observability/",
+      "publishedOn": "2026-12-18",
+      "summary": "Grafana Cloud's Agent Observability is now generally available. It ingests spans that follow OpenTelemetry's generative AI conventions, so teams need no proprietary SDK. It tracks latency, errors, tokens and cost per agent, model and conversation, and detects new agent versions whenever the system prompt changes so quality and cost can be compared across revisions. Evaluations combine LLM judges with deterministic checks, and offline experiments against a baseline can gate a deployment. Guards sit before each model call to redact sensitive data or block risky tool calls. Free and Pro plans include 30,000 generations and 25 million evaluation tokens a month; overage rates were not published. The article offers no benchmarks or customer results, so the claims are the vendor's. Datadog, Honeycomb and Dynatrace offer similar features.",
+      "whyItMatters": "Agents can fail quietly, giving confident wrong answers with no error, and a prompt edit can change behavior as much as a code deploy. Standard OpenTelemetry spans also keep customers from locking into one vendor. A useful question for a customer is how they would know last week's prompt change made things better or worse."
+    },
+    {
+      "id": "a3",
+      "topic": "ai",
+      "title": "Mistral releases two open-weight models aimed at on-premises use",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+      "publishedOn": "2026-12-17",
+      "summary": "Mistral released Mistral Nano and Flash 5, both open-weight and pre-trained from scratch with Nvidia on an architecture tuned for long agentic sequences. Flash 5 has 422 billion parameters and needs eight H100s, four H200s or two B200s or B300s, while Nano runs on a single H100. Mistral says Flash 5 matches DeepSeek's V4.1 Flash and trails Kimi K3.1, and that Nano matches Claude Haiku 5.5. Artificial Analysis reportedly ranks Flash 5 above Amazon's Ergo on its intelligence index. The article gives no license terms or prices. Mistral stresses on-premises deployment and training on its own European infrastructure, and announced about 250 million dollars of debt financing for French data centers.",
+      "whyItMatters": "Regulated customers that want self-hosting, or a non-US and non-Chinese option, now have another candidate, and the hardware footprint decides the cost. Treat the parity claims as company statements: pilot on the customer's own documents and read the license before promising anything."
+    },
+    {
+      "id": "a4",
+      "topic": "cs",
+      "title": "GitHub's Agent Host Protocol lets one agent session follow you across devices",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/github-agent-host-protocol/",
+      "publishedOn": "2026-12-16",
+      "summary": "GitHub introduced the Agent Host Protocol, an open standard that moves an agent session out of the editor extension and onto a host. Clients such as VS Code, mobile apps and cloud environments send ordered actions to the host, which holds the authoritative state and broadcasts updates; after a network drop, clients replay queued actions until the host reconciles them. GitHub built two independent hosts, one in TypeScript and one in Rust, and the comparison exposed gaps in the spec, such as how to represent shell output with no pseudo-terminal. Client libraries exist for six languages. In GitHub's example, a developer starts a task in one app, approves a tool call on a phone and reviews the diff in VS Code. The article does not describe authentication or security, and commenters raised audit trails and drift from the original intent.",
+      "whyItMatters": "Once sessions outlive a window and approvals happen on another device, the questions become where permission checks and audit records live. When customers adopt long-running agents, ask who can approve actions, from where, and how that history is kept."
+    },
+    {
+      "id": "a5",
+      "topic": "cyber",
+      "title": "More than 20 UK brands report breaches in ten days, many through shared suppliers",
+      "source": "The Record",
+      "url": "https://therecord.media/british-brands-report-wave-of-christmas-breaches",
+      "publishedOn": "2026-12-18",
+      "summary": "At least 22 brands serving UK customers have warned of cyber incidents in the past ten days, and the report says the breaches cluster around shared technology suppliers with no sign of a single campaign. Marketing provider Yotpo found an intrusion on December 10 and contained it four days later, touching several retailers and sports shops. A breach at payment platform Apexx reportedly exposed data on about 575,000 airline passengers, and one at gift-card provider Runa wiped balances. Several brands say attackers may have reached data, including prescriptions at Boots Online Doctor, which is not confirmed. The National Cyber Security Centre has reported more AI-assisted attacks since September, but the report says the nature of these breaches is unclear. The ICO is assessing reports.",
+      "whyItMatters": "A customer's exposure often sits in a vendor they barely track. Mapping which suppliers can reach customer data, and how fast each would notify them, is a practical step before the next incident rather than after it."
+    },
+    {
+      "id": "a6",
+      "topic": "tech",
+      "title": "Mercor confirms customers paused projects after a security incident",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/",
+      "publishedOn": "2026-12-17",
+      "summary": "AI data-labeling firm Mercor says an incident hit limited parts of its infrastructure, was contained within 24 hours, and led some customers to pause a small set of projects during security reviews, with most expected to resume soon. It has not said what happened or whether data was compromised. Forbes reportedly says Google and Anthropic paused work; Anthropic said it had no evidence its models or customer data were compromised. Separately, an anonymous account accused Mercor of helping Chinese labs distill US models, then retracted the claim and admitted it was a competitor's employee posing as one of Mercor's. CEO Brendan Foody denies the distillation claim. Mercor will still end sales to China this month and is working with Palo Alto Networks and Mandiant.",
+      "whyItMatters": "Even a fast containment can freeze work when a vendor stays vague about scope, because customers pause until they can judge their own exposure. If you depend on a data or labeling vendor, ask what incident notice and detail you would get."
+    },
+    {
+      "id": "a7",
+      "topic": "politics",
+      "title": "Lutnick says Commerce will require export-restricted chips to disable themselves if moved to China",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/",
+      "publishedOn": "2026-12-17",
+      "summary": "At a Senate Banking hearing, Commerce Secretary Howard Lutnick said his department is drafting a rule that would make chipmakers build in software that tracks an export-restricted chip's location and disables it if it turns up in China. He said he expects it within a month and that it should cover Nvidia, Intel and AMD. His reasoning, which the article does not verify, is that smuggling is happening and Commerce lacks the resources to stop it alone. Nvidia already offers optional location-tracking software. The article's author expects industry resistance and notes that false positives would be costly. Open questions include the legal authority, how location would be verified and which chips and countries would be covered.",
+      "whyItMatters": "A remote-disable requirement would add a supply-continuity question for anyone buying GPU capacity, directly or through a neocloud. Until the rule text appears, it is a proposal; customers with exposure can ask providers how they would handle it."
+    },
+    {
+      "id": "a8",
+      "topic": "economics",
+      "title": "ECB raises rates while the Bank of England surprises with a hold",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+      "publishedOn": "2026-12-17",
+      "summary": "The European Central Bank lifted its deposit rate by a quarter point to 2.75 percent, its third hike this year, and called it the last of 2026. Staff project inflation near 3.1 percent in 2026 and 2027, returning to 2 percent only in 2029, after euro-zone energy prices rose almost 18 percent in November. The Bank of England instead held at 4 percent on a 5 to 4 vote, though markets had priced an over 80 percent chance of a hike. Policymakers saw limited evidence of knock-on effects from the energy shock and now expect inflation to peak near 4 percent in mid-2027, below the earlier forecast of about 5 percent. The Fed raised rates on December 9. Lagarde leaves in February, and her successor will decide whether the hiking has ended.",
+      "whyItMatters": "Borrowing costs are staying high across major economies, and central banks differ on how much of the energy shock is spreading. Customers budgeting AI projects with financed infrastructure or long contracts should assume expensive capital through 2027."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "neglected-edge-exposure",
+      "question": "A customer asks where to spend first, given reports that AI-driven attack platforms are compromising organizations within hours of a patch release. Based on the article, what is the most defensible first step?",
+      "choices": [
+        "Buy a detection product tuned to known ARTEX signatures, since the forks of the withdrawn code share common tooling that can be fingerprinted",
+        "Speed up patching on the core production servers, since those hold the most valuable data and draw the most attacker attention",
+        "Inventory internet-facing systems and API key scopes, especially inherited or legacy partner-facing ones, and remove needless exposure",
+        "Subscribe to threat intelligence on zero-day exploits against core products, since AI tools find new flaws faster than vendors can fix them"
+      ],
+      "answer": 2,
+      "explanation": "The article says these platforms chain known weaknesses, misconfigurations and leaked keys in neglected peripheral systems rather than using zero-days. Shrinking and inventorying that exposure addresses the actual entry points, while signature-based and core-server-only approaches miss them."
+    },
+    {
+      "id": "q2",
+      "articleId": "a1",
+      "conceptId": "behavioral-detection-over-indicators",
+      "question": "ARTEX's code was withdrawn, but forks run on shared hosts and several actors use the same infrastructure. What does that suggest about how defenders should detect these intrusions?",
+      "choices": [
+        "Watch behavior such as command bursts, rapid actions and brute-force logins, since fixed indicators and attribution are unreliable across forks",
+        "Track the original developer's code signatures and hosting, since most forks inherit the same fingerprints and can therefore be blocked together",
+        "Group alerts by the suspected actor behind each campaign, since attribution gives the quickest way to choose which blocking rules to apply",
+        "Focus on the small set of operators still running the original release, since the withdrawal limited how far the tooling could spread"
+      ],
+      "answer": 0,
+      "explanation": "Dozens of forks and overlapping operators make signatures and attribution brittle. The article points to behavioral detection, such as one agent running over 270 commands in an hour, which looks the same whichever fork produced it."
+    },
+    {
+      "id": "q3",
+      "articleId": "a2",
+      "conceptId": "prompt-change-as-release",
+      "question": "A customer edits an agent's system prompt every week and watches only error rates and latency. What does the Grafana launch suggest they are missing?",
+      "choices": [
+        "Cost dashboards grouped by team, since spend attribution is the main way prompt edits cause regressions in production",
+        "A stricter review process for prompt edits, since reviewers can reliably catch behavior changes before any live traffic reaches the agent",
+        "A single observability vendor for all traces, since only one platform can follow multi-step agent calls from end to end",
+        "Version-by-version comparison and offline evaluation against a baseline, since a prompt edit can change answers without raising errors"
+      ],
+      "answer": 3,
+      "explanation": "Grafana's argument is that agents can be confidently wrong without errors and that a prompt change acts like a deploy. Detecting versions from prompt changes and running experiments as a deployment gate addresses that, while error and latency dashboards stay green."
+    },
+    {
+      "id": "q4",
+      "articleId": "a5",
+      "conceptId": "shared-supplier-concentration",
+      "question": "More than 20 UK brands reported breaches within ten days, many traced to a few shared suppliers, with no sign of one campaign. What should a retailer take from this?",
+      "choices": [
+        "Wait for attribution to a single actor before changing controls, since the right response depends on which campaign is behind the incidents",
+        "Map which suppliers can reach customer data and confirm how quickly each would notify them of an intrusion",
+        "Tighten their own perimeter defenses first, since the incidents show that direct attacks on retailers are growing fastest",
+        "Prioritize encrypting data in their own databases, since most of the exposed data in these cases sat in the retailers' own systems"
+      ],
+      "answer": 1,
+      "explanation": "The reported pattern is concentration in shared suppliers such as Yotpo, Apexx and Runa, not a single attacker. Knowing which vendors touch your data and how fast they would tell you addresses that exposure; waiting for attribution or hardening only your own perimeter does not."
+    },
+    {
+      "id": "q5",
+      "articleId": "a3",
+      "conceptId": "open-weight-claims-and-license",
+      "question": "A bank with strict data-residency rules wants to self-host a model for high-volume document analysis and asks whether Mistral Nano can replace a small hosted model. What is the sound response?",
+      "choices": [
+        "Yes, since Mistral reports parity with a comparable small model and Nano fits on one H100, leaving hardware as the remaining question",
+        "Choose Flash 5 instead, since its independent ranking makes it the safer pick for the same workload despite the larger footprint",
+        "Possibly, but pilot it on the bank's own documents and check the license, since parity is Mistral's claim and terms were not stated",
+        "Wait for independent results on Nano, since open-weight releases from vendors are rarely usable in production before outside testing"
+      ],
+      "answer": 2,
+      "explanation": "Nano's parity with a leading small model is the company's own claim, and the article names no license or price. A pilot on the bank's data plus a license check is the proportionate step; Flash 5 needs far more hardware and an independent ranking of one model does not validate another."
+    }
+  ]
+}
