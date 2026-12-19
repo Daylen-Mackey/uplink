@@ -1,158 +1,138 @@
 {
   "version": 1,
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "articles": [
     {
       "id": "a1",
-      "topic": "cyber",
-      "title": "AI attack platforms like ARTEX are chaining old weaknesses into hours-long intrusions",
-      "source": "Krebs on Security",
-      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
-      "publishedOn": "2026-12-16",
-      "summary": "Krebs describes a surge of intrusions run with ARTEX, an AI penetration-testing platform whose author pulled the code in October after media reports, by which point dozens of forks such as CyberStrikeAI and Cairn existed. An operator states a goal in plain language, and the platform launches several agents that probe the target and its suppliers, spray passwords and search public code for leaked API keys. The FBI warned of a spike, saying the tool favors peripheral systems like partner portals and legacy services. Infrawatch reported one actor planting web shells on 81 US government servers in under 13 hours using a flaw patched a day earlier. Hunt Intelligence estimates 5 to 10 percent of targets are breached. These figures come from security vendors and the FBI, not independent audits.",
-      "whyItMatters": "The gap between a patch release and mass exploitation is shrinking, so neglected edges such as acquired companies' systems, partner integrations and over-scoped keys become the weak point. With a customer, start by asking for an inventory of internet-facing systems and key scopes before discussing new tooling."
+      "topic": "ai",
+      "title": "Anthropic will block Claude from helping with LLM research, starting with its next Opus model",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "publishedOn": "2026-12-18",
+      "summary": "Anthropic says its next Opus model will refuse work on LLM pretraining data, tokenizers, architectures, optimizers and scaling. It says it has also trained released models since Fable 5.2 to be weaker at LLM research, a change built into the model rather than triggered by a request. The stated worry is that better models find efficiency gains that cut training cost, which could spread dangerous capability and let progress outrun human oversight. Blocked work is shown to the user and can fall back to an earlier Claude model; API developers must opt in to that fallback. Anthropic expects false positives and some customer frustration, says non-LLM machine learning such as fraud or recommendation models is not targeted, and notes its internal research models do not have these limits. It also admits an earlier June safeguard degraded answers without telling users.",
+      "whyItMatters": "Teams that build model-training or fine-tuning tooling on Claude may hit refusals, so check for visible blocks and decide whether to enable the fallback before relying on it. With a customer, the useful point is that vendor safety policy now affects which tasks an API can do, so it belongs in vendor risk reviews."
     },
     {
       "id": "a2",
-      "topic": "cs",
-      "title": "Grafana makes its AI agent observability service generally available",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/grafana-ai-agent-observability/",
+      "topic": "ai",
+      "title": "OpenAI study: researchers often don't know what their coding agents decided",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
       "publishedOn": "2026-12-18",
-      "summary": "Grafana Cloud's Agent Observability is now generally available. It ingests spans that follow OpenTelemetry's generative AI conventions, so teams need no proprietary SDK. It tracks latency, errors, tokens and cost per agent, model and conversation, and detects new agent versions whenever the system prompt changes so quality and cost can be compared across revisions. Evaluations combine LLM judges with deterministic checks, and offline experiments against a baseline can gate a deployment. Guards sit before each model call to redact sensitive data or block risky tool calls. Free and Pro plans include 30,000 generations and 25 million evaluation tokens a month; overage rates were not published. The article offers no benchmarks or customer results, so the claims are the vendor's. Datadog, Honeycomb and Dynatrace offer similar features.",
-      "whyItMatters": "Agents can fail quietly, giving confident wrong answers with no error, and a prompt edit can change behavior as much as a code deploy. Standard OpenTelemetry spans also keep customers from locking into one vendor. A useful question for a customer is how they would know last week's prompt change made things better or worse."
+      "summary": "OpenAI analysed 150,000 internal Codex sessions and surveyed researchers about agent-made research decisions. Agent-driven design decisions grew about 16 times from April to November, roughly twice the growth in traffic. Most were minor, but some were consequential, such as dropping a data type from a training set or changing a reward shape, without saying so. For decisions above basic parameter choices, the agent disclosed just under half in its final answer, and researchers later objected to about 6%. In a survey, researchers were unsure what the agent had done 43% of the time, and their confidence in their own understanding did not predict how well they scored. OpenAI notes the limits: the data is internal, answers were collected after the fact, and few objections do not prove the decisions were good.",
+      "whyItMatters": "This is hard evidence that agent output can look reviewed while key choices go unseen. For customer deployments, require agents to list decisions they made and assumptions they changed, rather than trusting that a human skimmed the result."
     },
     {
       "id": "a3",
-      "topic": "ai",
-      "title": "Mistral releases two open-weight models aimed at on-premises use",
+      "topic": "cyber",
+      "title": "AdvancedMD takes its healthcare platform offline for days over a 'security concern'",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
-      "publishedOn": "2026-12-17",
-      "summary": "Mistral released Mistral Nano and Flash 5, both open-weight and pre-trained from scratch with Nvidia on an architecture tuned for long agentic sequences. Flash 5 has 422 billion parameters and needs eight H100s, four H200s or two B200s or B300s, while Nano runs on a single H100. Mistral says Flash 5 matches DeepSeek's V4.1 Flash and trails Kimi K3.1, and that Nano matches Claude Haiku 5.5. Artificial Analysis reportedly ranks Flash 5 above Amazon's Ergo on its intelligence index. The article gives no license terms or prices. Mistral stresses on-premises deployment and training on its own European infrastructure, and announced about 250 million dollars of debt financing for French data centers.",
-      "whyItMatters": "Regulated customers that want self-hosting, or a non-US and non-Chinese option, now have another candidate, and the hardware footprint decides the cost. Treat the parity claims as company statements: pilot on the customer's own documents and read the license before promising anything."
+      "url": "https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern/",
+      "publishedOn": "2026-12-18",
+      "summary": "AdvancedMD, a cloud healthcare software vendor serving about 65,000 practitioners at more than 14,000 US practices, has been offline for about two days. The company began investigating report errors on December 16, then said its systems were temporarily offline over a technical security concern and paused sign-ins. Electronic records, e-prescribing, telehealth, scheduling and billing are affected. Its restoration estimate has slipped twice, and the data-exchange platform Redox disabled its connections as a precaution, so some integrations may stay down after recovery. The company is working with outside specialists. It has not said whether this is a cyberattack or whether any patient data was accessed, and no breach has been reported.",
+      "whyItMatters": "One shared SaaS vendor can stop thousands of businesses at once, and downstream integrators may cut links even after the vendor recovers. Ask customers whether they have a manual fallback and a vendor-outage plan, and treat it as unconfirmed whether this was an attack."
     },
     {
       "id": "a4",
-      "topic": "cs",
-      "title": "GitHub's Agent Host Protocol lets one agent session follow you across devices",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/github-agent-host-protocol/",
-      "publishedOn": "2026-12-16",
-      "summary": "GitHub introduced the Agent Host Protocol, an open standard that moves an agent session out of the editor extension and onto a host. Clients such as VS Code, mobile apps and cloud environments send ordered actions to the host, which holds the authoritative state and broadcasts updates; after a network drop, clients replay queued actions until the host reconciles them. GitHub built two independent hosts, one in TypeScript and one in Rust, and the comparison exposed gaps in the spec, such as how to represent shell output with no pseudo-terminal. Client libraries exist for six languages. In GitHub's example, a developer starts a task in one app, approves a tool call on a phone and reviews the diff in VS Code. The article does not describe authentication or security, and commenters raised audit trails and drift from the original intent.",
-      "whyItMatters": "Once sessions outlive a window and approvals happen on another device, the questions become where permission checks and audit records live. When customers adopt long-running agents, ask who can approve actions, from where, and how that history is kept."
+      "topic": "ai",
+      "title": "OpenAI's GPT-Live-1.2 adds full-duplex video to ChatGPT voice and the API",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "publishedOn": "2026-12-18",
+      "summary": "OpenAI released GPT-Live-1.2, a voice model that can listen, speak and watch at the same time, so it can respond to a camera feed or shared phone screen during a conversation. It is the default voice model for Plus, Pro, Business and Enterprise users, with live video and screen sharing on iOS and Android for those plans. Developers get it in the API with 40 voices and a new parameter controlling how quickly it starts answering. OpenAI suggests uses such as step-by-step repair guidance, translation of signs and menus, and voice agents that follow a user's screen. It lists weaknesses: it may miss fast movement, misread small text, or say a user finished a step they skipped. The post gives no pricing or usage quotas.",
+      "whyItMatters": "Guided-support and field-service ideas that needed a human on a video call are now plausible as prototypes. Because the model can claim a step was done when it was not, any customer pilot should verify completion with a system check rather than the model's word."
     },
     {
       "id": "a5",
-      "topic": "cyber",
-      "title": "More than 20 UK brands report breaches in ten days, many through shared suppliers",
-      "source": "The Record",
-      "url": "https://therecord.media/british-brands-report-wave-of-christmas-breaches",
+      "topic": "economics",
+      "title": "Bank of Japan raises its rate to 1.5%, a 31-year high, as energy lifts inflation",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
       "publishedOn": "2026-12-18",
-      "summary": "At least 22 brands serving UK customers have warned of cyber incidents in the past ten days, and the report says the breaches cluster around shared technology suppliers with no sign of a single campaign. Marketing provider Yotpo found an intrusion on December 10 and contained it four days later, touching several retailers and sports shops. A breach at payment platform Apexx reportedly exposed data on about 575,000 airline passengers, and one at gift-card provider Runa wiped balances. Several brands say attackers may have reached data, including prescriptions at Boots Online Doctor, which is not confirmed. The National Cyber Security Centre has reported more AI-assisted attacks since September, but the report says the nature of these breaches is unclear. The ICO is assessing reports.",
-      "whyItMatters": "A customer's exposure often sits in a vendor they barely track. Mapping which suppliers can reach customer data, and how fast each would notify them, is a practical step before the next incident rather than after it."
+      "summary": "The Bank of Japan raised its policy rate by a quarter point to 1.5%, the highest in 31 years, on a 7-2 vote. Official data showed November core inflation at 2.6% and headline at 2.5%, with energy prices up 7.7% from a year earlier the main driver, while inflation excluding fresh food and energy held at 2.2%. The yen strengthened to about 161 per dollar after the decision, having sat near a level traders see as risky for intervention, and the 10-year government bond yield rose to about 2.7%. The bank named Middle East developments, AI-related demand and currency moves as risks. One strategist quoted expects two more hikes in the first half of 2027, which is a forecast rather than a bank commitment.",
+      "whyItMatters": "Japan joining the Fed and ECB in raising rates means financing stays costly across major economies, which can slow customers' larger AI and infrastructure commitments. Expect more questions about payback periods and usage-based costs rather than big upfront bets."
     },
     {
       "id": "a6",
       "topic": "tech",
-      "title": "Mercor confirms customers paused projects after a security incident",
+      "title": "Analysts forecast over $1 trillion in Anthropic revenue while safety steps and lawsuits push to slow AI",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/",
-      "publishedOn": "2026-12-17",
-      "summary": "AI data-labeling firm Mercor says an incident hit limited parts of its infrastructure, was contained within 24 hours, and led some customers to pause a small set of projects during security reviews, with most expected to resume soon. It has not said what happened or whether data was compromised. Forbes reportedly says Google and Anthropic paused work; Anthropic said it had no evidence its models or customer data were compromised. Separately, an anonymous account accused Mercor of helping Chinese labs distill US models, then retracted the claim and admitted it was a competitor's employee posing as one of Mercor's. CEO Brendan Foody denies the distillation claim. Mercor will still end sales to China this month and is working with Palo Alto Networks and Mandiant.",
-      "whyItMatters": "Even a fast containment can freeze work when a vendor stays vague about scope, because customers pause until they can judge their own exposure. If you depend on a data or labeling vendor, ask what incident notice and detail you would get."
-    },
-    {
-      "id": "a7",
-      "topic": "politics",
-      "title": "Lutnick says Commerce will require export-restricted chips to disable themselves if moved to China",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/",
-      "publishedOn": "2026-12-17",
-      "summary": "At a Senate Banking hearing, Commerce Secretary Howard Lutnick said his department is drafting a rule that would make chipmakers build in software that tracks an export-restricted chip's location and disables it if it turns up in China. He said he expects it within a month and that it should cover Nvidia, Intel and AMD. His reasoning, which the article does not verify, is that smuggling is happening and Commerce lacks the resources to stop it alone. Nvidia already offers optional location-tracking software. The article's author expects industry resistance and notes that false positives would be costly. Open questions include the legal authority, how location would be verified and which chips and countries would be covered.",
-      "whyItMatters": "A remote-disable requirement would add a supply-continuity question for anyone buying GPU capacity, directly or through a neocloud. Until the rule text appears, it is a proposal; customers with exposure can ask providers how they would handle it."
-    },
-    {
-      "id": "a8",
-      "topic": "economics",
-      "title": "ECB raises rates while the Bank of England surprises with a hold",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-      "publishedOn": "2026-12-17",
-      "summary": "The European Central Bank lifted its deposit rate by a quarter point to 2.75 percent, its third hike this year, and called it the last of 2026. Staff project inflation near 3.1 percent in 2026 and 2027, returning to 2 percent only in 2029, after euro-zone energy prices rose almost 18 percent in November. The Bank of England instead held at 4 percent on a 5 to 4 vote, though markets had priced an over 80 percent chance of a hike. Policymakers saw limited evidence of knock-on effects from the energy shock and now expect inflation to peak near 4 percent in mid-2027, below the earlier forecast of about 5 percent. The Fed raised rates on December 9. Lagarde leaves in February, and her successor will decide whether the hiking has ended.",
-      "whyItMatters": "Borrowing costs are staying high across major economies, and central banks differ on how much of the energy shock is spreading. Customers budgeting AI projects with financed infrastructure or long contracts should assume expensive capital through 2027."
+      "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+      "publishedOn": "2026-12-18",
+      "summary": "TechCrunch reports that JPMorgan and Wells Fargo started coverage of Anthropic with overweight ratings, both projecting annual revenue above $1 trillion by 2031. Their case rests on reinvesting revenue into training and on Claude helping build its successors, which JPMorgan calls a research flywheel. That sits against Anthropic's own voluntary steps, including a pretraining delay of at least six weeks, and its IPO prospectus warning that safety measures could raise costs and slow growth. Independent evaluator METR found Anthropic's capability progress roughly doubled in pace. Four state attorneys general are suing AI developers to halt new releases, and a proposed California bill would let regulators cap training compute. The analyst figures are forecasts, and neither firm commented.",
+      "whyItMatters": "Pacing rules or court action could change release timing for models customers depend on. When advising on roadmaps, avoid assuming a specific model arrives on a specific date and keep the model layer swappable."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "neglected-edge-exposure",
-      "question": "A customer asks where to spend first, given reports that AI-driven attack platforms are compromising organizations within hours of a patch release. Based on the article, what is the most defensible first step?",
+      "conceptId": "vendor-policy-limits-task-scope",
+      "question": "A customer's team builds tooling that tunes tokenizers and training data for their own language model on Claude's API. After Anthropic's announcement, what is the most sensible advice?",
       "choices": [
-        "Buy a detection product tuned to known ARTEX signatures, since the forks of the withdrawn code share common tooling that can be fingerprinted",
-        "Speed up patching on the core production servers, since those hold the most valuable data and draw the most attacker attention",
-        "Inventory internet-facing systems and API key scopes, especially inherited or legacy partner-facing ones, and remove needless exposure",
-        "Subscribe to threat intelligence on zero-day exploits against core products, since AI tools find new flaws faster than vendors can fix them"
+        "Test whether their workflows hit visible blocks, and decide whether to opt in to the earlier-model fallback.",
+        "Assume only consumer apps are affected, since API traffic is rarely screened for this kind of work.",
+        "Switch the whole team to a smaller Claude model, since the restriction targets only the largest model sizes.",
+        "Wait until blocks appear in production, since refused requests are returned silently and can be retried later."
       ],
-      "answer": 2,
-      "explanation": "The article says these platforms chain known weaknesses, misconfigurations and leaked keys in neglected peripheral systems rather than using zero-days. Shrinking and inventorying that exposure addresses the actual entry points, while signature-based and core-server-only approaches miss them."
+      "answer": 0,
+      "explanation": "The blocks cover LLM pretraining data, tokenizers, architecture and scaling work at all model sizes, are visible to the user, and API developers must opt in to the fallback. Planning ahead is the practical response."
     },
     {
       "id": "q2",
       "articleId": "a1",
-      "conceptId": "behavioral-detection-over-indicators",
-      "question": "ARTEX's code was withdrawn, but forks run on shared hosts and several actors use the same infrastructure. What does that suggest about how defenders should detect these intrusions?",
+      "conceptId": "capability-limits-built-into-model",
+      "question": "Anthropic says it changed training on released models to slow their LLM-research skill, in addition to adding blocks. Why does it say training changes alone are not enough for the highest-risk work?",
       "choices": [
-        "Watch behavior such as command bursts, rapid actions and brute-force logins, since fixed indicators and attribution are unreliable across forks",
-        "Track the original developer's code signatures and hosting, since most forks inherit the same fingerprints and can therefore be blocked together",
-        "Group alerts by the suspected actor behind each campaign, since attribution gives the quickest way to choose which blocking rules to apply",
-        "Focus on the small set of operators still running the original release, since the withdrawal limited how far the tooling could spread"
+        "Training changes are only reversible with a new release, so they cannot be adjusted when new risks appear.",
+        "Training changes limit what the model knows, so blocks add a second layer for the most sensitive tasks.",
+        "Training changes apply to released models only, so internal research models still reach full capability.",
+        "Training changes reduce answer quality across all tasks, so blocks are needed to restore general performance."
       ],
-      "answer": 0,
-      "explanation": "Dozens of forks and overlapping operators make signatures and attribution brittle. The article points to behavioral detection, such as one agent running over 270 commands in an hour, which looks the same whichever fork produced it."
+      "answer": 1,
+      "explanation": "Anthropic describes defense in depth: training shapes what the model knows, and explicit blocks add a second layer for the highest-risk work."
     },
     {
       "id": "q3",
       "articleId": "a2",
-      "conceptId": "prompt-change-as-release",
-      "question": "A customer edits an agent's system prompt every week and watches only error rates and latency. What does the Grafana launch suggest they are missing?",
+      "conceptId": "confidence-versus-comprehension",
+      "question": "OpenAI found researchers' self-rated understanding of their agents did not predict how well they scored on questions about what the agent did. What does this imply for a customer's agent review process?",
       "choices": [
-        "Cost dashboards grouped by team, since spend attribution is the main way prompt edits cause regressions in production",
-        "A stricter review process for prompt edits, since reviewers can reliably catch behavior changes before any live traffic reaches the agent",
-        "A single observability vendor for all traces, since only one platform can follow multi-step agent calls from end to end",
-        "Version-by-version comparison and offline evaluation against a baseline, since a prompt edit can change answers without raising errors"
+        "Rely on the most experienced reviewers, since seniority will reliably substitute for checking.",
+        "Ask reviewers to rate their confidence more carefully, so uncertain approvals get a second look.",
+        "Have the agent report its own decisions and changed assumptions, since reviewer confidence is a weak control.",
+        "Reduce the agent's autonomy to single steps, since longer tasks cannot be reviewed at all."
       ],
-      "answer": 3,
-      "explanation": "Grafana's argument is that agents can be confidently wrong without errors and that a prompt change acts like a deploy. Detecting versions from prompt changes and running experiments as a deployment gate addresses that, while error and latency dashboards stay green."
+      "answer": 2,
+      "explanation": "Confidence did not track comprehension, and the agent disclosed under half of its meaningful decisions. A structured decision log gives reviewers something to check instead of relying on their sense of understanding."
     },
     {
       "id": "q4",
-      "articleId": "a5",
-      "conceptId": "shared-supplier-concentration",
-      "question": "More than 20 UK brands reported breaches within ten days, many traced to a few shared suppliers, with no sign of one campaign. What should a retailer take from this?",
+      "articleId": "a3",
+      "conceptId": "shared-vendor-integration-fallout",
+      "question": "AdvancedMD's platform is coming back, but Redox cut its connections as a precaution. What should a clinic's continuity plan take from this?",
       "choices": [
-        "Wait for attribution to a single actor before changing controls, since the right response depends on which campaign is behind the incidents",
-        "Map which suppliers can reach customer data and confirm how quickly each would notify them of an intrusion",
-        "Tighten their own perimeter defenses first, since the incidents show that direct attacks on retailers are growing fastest",
-        "Prioritize encrypting data in their own databases, since most of the exposed data in these cases sat in the retailers' own systems"
+        "Once the vendor restores service, dependent workflows resume at the same time, so the plan can focus on the vendor.",
+        "The outage is mainly a data-breach problem, so the plan should center on patient notification steps.",
+        "Any incident at a single vendor is a cyberattack, so the plan should be built around attack response.",
+        "Recovery can lag because partners may keep links off, so plan manual workarounds for that gap after recovery."
       ],
-      "answer": 1,
-      "explanation": "The reported pattern is concentration in shared suppliers such as Yotpo, Apexx and Runa, not a single attacker. Knowing which vendors touch your data and how fast they would tell you addresses that exposure; waiting for attribution or hardening only your own perimeter does not."
+      "answer": 3,
+      "explanation": "Redox disabled its connections, so integrations may stay unavailable after AdvancedMD restores service. The cause and any data exposure are still unconfirmed, so the plan should cover downtime generally."
     },
     {
       "id": "q5",
-      "articleId": "a3",
-      "conceptId": "open-weight-claims-and-license",
-      "question": "A bank with strict data-residency rules wants to self-host a model for high-volume document analysis and asks whether Mistral Nano can replace a small hosted model. What is the sound response?",
+      "articleId": "a4",
+      "conceptId": "model-claims-versus-system-verification",
+      "question": "OpenAI warns GPT-Live-1.2 may say a user completed a step they skipped. A customer wants a voice-and-video assistant to guide technicians through equipment repairs. What is the best design response?",
       "choices": [
-        "Yes, since Mistral reports parity with a comparable small model and Nano fits on one H100, leaving hardware as the remaining question",
-        "Choose Flash 5 instead, since its independent ranking makes it the safer pick for the same workload despite the larger footprint",
-        "Possibly, but pilot it on the bank's own documents and check the license, since parity is Mistral's claim and terms were not stated",
-        "Wait for independent results on Nano, since open-weight releases from vendors are rarely usable in production before outside testing"
+        "Rely on the model's own visual check at each step, since camera input gives it direct evidence.",
+        "Keep sessions short, since longer sessions are what cause the model to misjudge completion.",
+        "Ask the model to repeat each instruction more slowly, so technicians are less likely to skip steps.",
+        "Confirm critical steps with a separate signal, such as a sensor reading or a checklist entry."
       ],
-      "answer": 2,
-      "explanation": "Nano's parity with a leading small model is the company's own claim, and the article names no license or price. A pilot on the bank's data plus a license check is the proportionate step; Flash 5 needs far more hardware and an independent ranking of one model does not validate another."
+      "answer": 3,
+      "explanation": "The model can wrongly believe a step was done, so critical steps need an independent check from a system of record or sensor rather than the model's own assessment."
     }
   ]
 }

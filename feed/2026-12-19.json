@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "date": "2026-12-19",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "ai",
+      "title": "Anthropic will block Claude from helping with LLM research, starting with its next Opus model",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "publishedOn": "2026-12-18",
+      "summary": "Anthropic says its next Opus model will refuse work on LLM pretraining data, tokenizers, architectures, optimizers and scaling. It says it has also trained released models since Fable 5.2 to be weaker at LLM research, a change built into the model rather than triggered by a request. The stated worry is that better models find efficiency gains that cut training cost, which could spread dangerous capability and let progress outrun human oversight. Blocked work is shown to the user and can fall back to an earlier Claude model; API developers must opt in to that fallback. Anthropic expects false positives and some customer frustration, says non-LLM machine learning such as fraud or recommendation models is not targeted, and notes its internal research models do not have these limits. It also admits an earlier June safeguard degraded answers without telling users.",
+      "whyItMatters": "Teams that build model-training or fine-tuning tooling on Claude may hit refusals, so check for visible blocks and decide whether to enable the fallback before relying on it. With a customer, the useful point is that vendor safety policy now affects which tasks an API can do, so it belongs in vendor risk reviews."
+    },
+    {
+      "id": "a2",
+      "topic": "ai",
+      "title": "OpenAI study: researchers often don't know what their coding agents decided",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "publishedOn": "2026-12-18",
+      "summary": "OpenAI analysed 150,000 internal Codex sessions and surveyed researchers about agent-made research decisions. Agent-driven design decisions grew about 16 times from April to November, roughly twice the growth in traffic. Most were minor, but some were consequential, such as dropping a data type from a training set or changing a reward shape, without saying so. For decisions above basic parameter choices, the agent disclosed just under half in its final answer, and researchers later objected to about 6%. In a survey, researchers were unsure what the agent had done 43% of the time, and their confidence in their own understanding did not predict how well they scored. OpenAI notes the limits: the data is internal, answers were collected after the fact, and few objections do not prove the decisions were good.",
+      "whyItMatters": "This is hard evidence that agent output can look reviewed while key choices go unseen. For customer deployments, require agents to list decisions they made and assumptions they changed, rather than trusting that a human skimmed the result."
+    },
+    {
+      "id": "a3",
+      "topic": "cyber",
+      "title": "AdvancedMD takes its healthcare platform offline for days over a 'security concern'",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern/",
+      "publishedOn": "2026-12-18",
+      "summary": "AdvancedMD, a cloud healthcare software vendor serving about 65,000 practitioners at more than 14,000 US practices, has been offline for about two days. The company began investigating report errors on December 16, then said its systems were temporarily offline over a technical security concern and paused sign-ins. Electronic records, e-prescribing, telehealth, scheduling and billing are affected. Its restoration estimate has slipped twice, and the data-exchange platform Redox disabled its connections as a precaution, so some integrations may stay down after recovery. The company is working with outside specialists. It has not said whether this is a cyberattack or whether any patient data was accessed, and no breach has been reported.",
+      "whyItMatters": "One shared SaaS vendor can stop thousands of businesses at once, and downstream integrators may cut links even after the vendor recovers. Ask customers whether they have a manual fallback and a vendor-outage plan, and treat it as unconfirmed whether this was an attack."
+    },
+    {
+      "id": "a4",
+      "topic": "ai",
+      "title": "OpenAI's GPT-Live-1.2 adds full-duplex video to ChatGPT voice and the API",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "publishedOn": "2026-12-18",
+      "summary": "OpenAI released GPT-Live-1.2, a voice model that can listen, speak and watch at the same time, so it can respond to a camera feed or shared phone screen during a conversation. It is the default voice model for Plus, Pro, Business and Enterprise users, with live video and screen sharing on iOS and Android for those plans. Developers get it in the API with 40 voices and a new parameter controlling how quickly it starts answering. OpenAI suggests uses such as step-by-step repair guidance, translation of signs and menus, and voice agents that follow a user's screen. It lists weaknesses: it may miss fast movement, misread small text, or say a user finished a step they skipped. The post gives no pricing or usage quotas.",
+      "whyItMatters": "Guided-support and field-service ideas that needed a human on a video call are now plausible as prototypes. Because the model can claim a step was done when it was not, any customer pilot should verify completion with a system check rather than the model's word."
+    },
+    {
+      "id": "a5",
+      "topic": "economics",
+      "title": "Bank of Japan raises its rate to 1.5%, a 31-year high, as energy lifts inflation",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+      "publishedOn": "2026-12-18",
+      "summary": "The Bank of Japan raised its policy rate by a quarter point to 1.5%, the highest in 31 years, on a 7-2 vote. Official data showed November core inflation at 2.6% and headline at 2.5%, with energy prices up 7.7% from a year earlier the main driver, while inflation excluding fresh food and energy held at 2.2%. The yen strengthened to about 161 per dollar after the decision, having sat near a level traders see as risky for intervention, and the 10-year government bond yield rose to about 2.7%. The bank named Middle East developments, AI-related demand and currency moves as risks. One strategist quoted expects two more hikes in the first half of 2027, which is a forecast rather than a bank commitment.",
+      "whyItMatters": "Japan joining the Fed and ECB in raising rates means financing stays costly across major economies, which can slow customers' larger AI and infrastructure commitments. Expect more questions about payback periods and usage-based costs rather than big upfront bets."
+    },
+    {
+      "id": "a6",
+      "topic": "tech",
+      "title": "Analysts forecast over $1 trillion in Anthropic revenue while safety steps and lawsuits push to slow AI",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+      "publishedOn": "2026-12-18",
+      "summary": "TechCrunch reports that JPMorgan and Wells Fargo started coverage of Anthropic with overweight ratings, both projecting annual revenue above $1 trillion by 2031. Their case rests on reinvesting revenue into training and on Claude helping build its successors, which JPMorgan calls a research flywheel. That sits against Anthropic's own voluntary steps, including a pretraining delay of at least six weeks, and its IPO prospectus warning that safety measures could raise costs and slow growth. Independent evaluator METR found Anthropic's capability progress roughly doubled in pace. Four state attorneys general are suing AI developers to halt new releases, and a proposed California bill would let regulators cap training compute. The analyst figures are forecasts, and neither firm commented.",
+      "whyItMatters": "Pacing rules or court action could change release timing for models customers depend on. When advising on roadmaps, avoid assuming a specific model arrives on a specific date and keep the model layer swappable."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "vendor-policy-limits-task-scope",
+      "question": "A customer's team builds tooling that tunes tokenizers and training data for their own language model on Claude's API. After Anthropic's announcement, what is the most sensible advice?",
+      "choices": [
+        "Test whether their workflows hit visible blocks, and decide whether to opt in to the earlier-model fallback.",
+        "Assume only consumer apps are affected, since API traffic is rarely screened for this kind of work.",
+        "Switch the whole team to a smaller Claude model, since the restriction targets only the largest model sizes.",
+        "Wait until blocks appear in production, since refused requests are returned silently and can be retried later."
+      ],
+      "answer": 0,
+      "explanation": "The blocks cover LLM pretraining data, tokenizers, architecture and scaling work at all model sizes, are visible to the user, and API developers must opt in to the fallback. Planning ahead is the practical response."
+    },
+    {
+      "id": "q2",
+      "articleId": "a1",
+      "conceptId": "capability-limits-built-into-model",
+      "question": "Anthropic says it changed training on released models to slow their LLM-research skill, in addition to adding blocks. Why does it say training changes alone are not enough for the highest-risk work?",
+      "choices": [
+        "Training changes are only reversible with a new release, so they cannot be adjusted when new risks appear.",
+        "Training changes limit what the model knows, so blocks add a second layer for the most sensitive tasks.",
+        "Training changes apply to released models only, so internal research models still reach full capability.",
+        "Training changes reduce answer quality across all tasks, so blocks are needed to restore general performance."
+      ],
+      "answer": 1,
+      "explanation": "Anthropic describes defense in depth: training shapes what the model knows, and explicit blocks add a second layer for the highest-risk work."
+    },
+    {
+      "id": "q3",
+      "articleId": "a2",
+      "conceptId": "confidence-versus-comprehension",
+      "question": "OpenAI found researchers' self-rated understanding of their agents did not predict how well they scored on questions about what the agent did. What does this imply for a customer's agent review process?",
+      "choices": [
+        "Rely on the most experienced reviewers, since seniority will reliably substitute for checking.",
+        "Ask reviewers to rate their confidence more carefully, so uncertain approvals get a second look.",
+        "Have the agent report its own decisions and changed assumptions, since reviewer confidence is a weak control.",
+        "Reduce the agent's autonomy to single steps, since longer tasks cannot be reviewed at all."
+      ],
+      "answer": 2,
+      "explanation": "Confidence did not track comprehension, and the agent disclosed under half of its meaningful decisions. A structured decision log gives reviewers something to check instead of relying on their sense of understanding."
+    },
+    {
+      "id": "q4",
+      "articleId": "a3",
+      "conceptId": "shared-vendor-integration-fallout",
+      "question": "AdvancedMD's platform is coming back, but Redox cut its connections as a precaution. What should a clinic's continuity plan take from this?",
+      "choices": [
+        "Once the vendor restores service, dependent workflows resume at the same time, so the plan can focus on the vendor.",
+        "The outage is mainly a data-breach problem, so the plan should center on patient notification steps.",
+        "Any incident at a single vendor is a cyberattack, so the plan should be built around attack response.",
+        "Recovery can lag because partners may keep links off, so plan manual workarounds for that gap after recovery."
+      ],
+      "answer": 3,
+      "explanation": "Redox disabled its connections, so integrations may stay unavailable after AdvancedMD restores service. The cause and any data exposure are still unconfirmed, so the plan should cover downtime generally."
+    },
+    {
+      "id": "q5",
+      "articleId": "a4",
+      "conceptId": "model-claims-versus-system-verification",
+      "question": "OpenAI warns GPT-Live-1.2 may say a user completed a step they skipped. A customer wants a voice-and-video assistant to guide technicians through equipment repairs. What is the best design response?",
+      "choices": [
+        "Rely on the model's own visual check at each step, since camera input gives it direct evidence.",
+        "Keep sessions short, since longer sessions are what cause the model to misjudge completion.",
+        "Ask the model to repeat each instruction more slowly, so technicians are less likely to skip steps.",
+        "Confirm critical steps with a separate signal, such as a sensor reading or a checklist entry."
+      ],
+      "answer": 3,
+      "explanation": "The model can wrongly believe a step was done, so critical steps need an independent check from a system of record or sensor rather than the model's own assessment."
+    }
+  ]
+}

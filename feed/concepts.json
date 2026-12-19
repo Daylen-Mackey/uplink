@@ -94,5 +94,10 @@
   "behavioral-detection-over-indicators",
   "prompt-change-as-release",
   "shared-supplier-concentration",
-  "open-weight-claims-and-license"
+  "open-weight-claims-and-license",
+  "vendor-policy-limits-task-scope",
+  "capability-limits-built-into-model",
+  "confidence-versus-comprehension",
+  "shared-vendor-integration-fallout",
+  "model-claims-versus-system-verification"
 ]
