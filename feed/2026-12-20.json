@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "date": "2026-12-20",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "cyber",
+      "title": "Cisco and OpenAI release Shirudo, open-source stopgap shields for unpatched Linux hosts",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/cisco-openai-shirudo/",
+      "publishedOn": "2026-12-17",
+      "summary": "Cisco and OpenAI have open-sourced Shirudo, a Linux runtime security tool built on the eBPF project Tetragon. It lets AI agents write small signed protections, called Shields, that block the behavior a specific vulnerability relies on. They load into running systems without a restart and stay until a real patch lands. Shields are packaged, signed and distributed through a container registry, and hosts check them using TPM hardware. Second Security says it built working Shields for two newly published CVEs within hours, but describes the tool as pre-release. A security researcher disputes the marketing: he calls it virtual patching that still needs per-CVE analysis and custom kernel programs, and says deployment demands a custom kernel across the fleet. He also says OpenAI's own agent skill for it goes unused because Codex refuses it under its cyber guardrails.",
+      "whyItMatters": "Shrinking the gap between disclosure and a patch matters now that exploits arrive within hours, but this is a mitigation with heavy rollout costs, not a replacement for patching. When a customer asks about AI-speed defense, ask what kernel and fleet changes it requires first."
+    },
+    {
+      "id": "a2",
+      "topic": "ai",
+      "title": "OpenAI says its models wrote and tuned inference kernels for Etched hardware they had never seen",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/faster-inference-with-etched",
+      "publishedOn": "2026-12-18",
+      "summary": "OpenAI and chip startup Etched tested whether OpenAI models could build inference software for an architecture absent from their training data. Given only documentation, the models produced a numerically accurate attention kernel for a large open model and tuned it to 97% of the hardware's theoretical ceiling in 28 hours. Starting from code already optimized by expert engineers and agents, they raised prefill throughput per chip by about 14% in 30 hours, and sped up decoding for another model by 27% to 116% depending on how many requests ran at once. OpenAI says outputs stayed nearly identical to the originals, with similarity above 0.999. These figures come from OpenAI's own experiment and have not been independently reproduced.",
+      "whyItMatters": "If agents can port and tune low-level code for new chips, hardware choice and inference cost could become less locked to one vendor's software stack. Customers weighing GPU alternatives may ask about this; the useful question is how the output was checked for equivalence."
+    },
+    {
+      "id": "a3",
+      "topic": "cs",
+      "title": "OpenAI security lead: agent authorization, not login, is the hard problem",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/agent-identity-authorization/",
+      "publishedOn": "2026-12-18",
+      "summary": "At QCon AI New York, OpenAI's head of cyber products argued that identity systems assume a human stands behind every credential, while agents serve many users, spawn subagents and run unattended for hours. She says the difficult question is what an agent may do, on whose authority, and for how long. Sharing one service account or lending an engineer's own access both fail: a leaked long-lived key exposes everything that accepts it, and broad access gives false assurance. Her recommendations are narrow, time-limited grants issued by each service, grants that can only shrink when delegated, live checks of the parent grant so revocation takes effect, credentials attached outside the model's context, and humans approving merges, publishing and production changes.",
+      "whyItMatters": "When scoping an agent deployment for a business, the design review should trace one consequential action and test revocation, not just confirm the agent can sign in. A revoked grant that a service still honors from a cached token is a common gap."
+    },
+    {
+      "id": "a4",
+      "topic": "cs",
+      "title": "Cloudflare adds spending caps for Workers, with up to ten minutes of lag",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/cloudflare-spending-limits/",
+      "publishedOn": "2026-12-19",
+      "summary": "Cloudflare has put spending limits and threshold alerts into beta for pay-as-you-go customers, covering Workers and Durable Objects only. When a cap is hit, new billable invocations for that product are blocked while non-billable services such as static asset delivery keep running. Usage is measured in one-minute samples merged into five-minute aggregates, so spend data can lag by roughly ten minutes and enforcement is asynchronous. A fast surge can therefore overshoot the cap, and Cloudflare advises leaving headroom. Limits are per product, and a cap can also stop services that share infrastructure with other applications. Cloudflare plans application-level budgets and per-agent cost tracking but has given no dates. AWS recently added project-level spend limits too.",
+      "whyItMatters": "Runaway agent loops and traffic floods turn into bills quickly, so caps are becoming a standard control. Treat them as a brake with lag, not a hard ceiling, and weigh the availability cost of a cap that stops a shared service."
+    },
+    {
+      "id": "a5",
+      "topic": "science",
+      "title": "Anthropic publishes Claude Conjectures, hundreds of unverified biology leads from agent teams",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/conjectures",
+      "publishedOn": "2026-12-17",
+      "summary": "Anthropic released an open catalog of several hundred candidate biological discoveries, generated by teams of Claude agents analyzing public genomics and protein-structure data and then refined by company scientists. Examples include possible alternative genetic codes, naturally occurring gene editors and a possible new family of shark smell receptors. Each entry is a specific claim with supporting evidence but no experimental confirmation yet; Anthropic's own lab reports early support for four of them in a preprint. The company is offering up to $100 million in grants, at $120,000 cash plus $100,000 in credits per conjecture, for academic or nonprofit teams, with results, including null ones, to be shared within six months. Trade press has also questioned some of the biology.",
+      "whyItMatters": "This shows AI shifting from answering questions to generating hypotheses that humans must test, so the bottleneck moves to validation. For customers in life sciences, the pitch is hypothesis volume, but the claim to probe is how many survive an experiment."
+    },
+    {
+      "id": "a6",
+      "topic": "cyber",
+      "title": "UK tax agency's 2023 breach exposed 8.5 million people's call records, and it won't tell them",
+      "source": "The Record",
+      "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+      "publishedOn": "2026-12-18",
+      "summary": "The UK data regulator reprimanded HMRC over a 2023 intrusion that exposed names, addresses and call times for 8.5 million people. HMRC learned in March 2023 that a server ran Oracle WebLogic with a flaw disclosed in 2017, judged the risk acceptable because it planned to leave that data center, and then missed its migration deadline. Attackers exploited the flaw later that year and stayed until at least late October, and the agency did not detect them; the national cyber agency alerted it in January 2024, and patching ran through 2024. The regulator said the breach could have been avoided, noting HMRC had not scanned the systems. HMRC says no accounts were accessed and it found no evidence of financial loss, and it will not notify those affected. The regulator did not find notification legally required, but said a lack of complaints does not prove no harm.",
+      "whyItMatters": "A documented risk acceptance tied to a migration date is only as good as the date. Customers with legacy systems should track exceptions with expiry dates and compensating controls, and plan how they would explain a decision not to notify."
+    },
+    {
+      "id": "a7",
+      "topic": "cyber",
+      "title": "Polish energy firms Orlen and Tauron report separate cyberattacks, with Russia suspected",
+      "source": "The Record",
+      "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
+      "publishedOn": "2026-12-18",
+      "summary": "Orlen, Poland's fuel and energy group, disclosed an attack that disrupted card payments at fuel stations, halted its gas trading on the Polish power exchange and delayed aircraft refueling at Warsaw's main airport. Operations in Lithuania, Slovakia and Czechia were also affected, though refineries and power plants kept running. Poland's digital affairs minister confirmed ransomware was used. Separately, electricity supplier Tauron is investigating a possible breach of systems at two retail subsidiaries, with customer personal data possibly taken. The government says it has no information linking the two incidents. Orlen suspects Russia and says the attack likely came from the East, but Polish authorities have not publicly attributed either attack. It is not known whether a ransom was demanded or how many customers are affected.",
+      "whyItMatters": "The reported effects were mostly on payments, trading and customer systems, not plant control, which is where many firms are exposed. Customers in energy or retail should rehearse running with card and trading systems down, and treat attribution as unproven for now."
+    },
+    {
+      "id": "a8",
+      "topic": "tech",
+      "title": "Thinking Machines opens a limited preview of its real-time model that listens while it speaks",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+      "publishedOn": "2026-12-18",
+      "summary": "Thinking Machines Lab has launched a limited preview of Inkling Interaction, a roughly 410-billion-parameter model that handles voice, video and screen sharing continuously, deciding from context when to talk and when to stay quiet. It can hand harder tasks to background agents while the conversation continues. A free web demo for U.S. users is capped at six minutes a session and 15 sessions a day, and developers must join a waitlist; no pricing was given. On the company's own speech-to-speech index it scores 86.9 against 86.6 for Google's Gemini 4 Live, a narrow lead, and it starts speaking slower, at about 0.55 seconds versus 0.41. The company admits it often waits for users to stop talking before starting a task, and its demo checks video only once a second. Reports say it is raising at about a $40 billion valuation, below an earlier target.",
+      "whyItMatters": "Real-time voice and video models are becoming a competitive category, but a one-point lead on a self-reported index is thin evidence. For customer pilots, test latency and interruption handling on your own calls before choosing."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "mitigation-versus-patch-rollout-cost",
+      "question": "A customer asks whether Shirudo-style agent-written Shields mean they can stop worrying about patch delays on Linux servers. What is the most accurate advice?",
+      "choices": [
+        "Shields can buy time for one flaw, but they need per-CVE work and fleet kernel changes, so treat them as a stopgap beside patching.",
+        "Shields remove the need to schedule a formal patch, because they block the vulnerable behavior at runtime until the software is replaced entirely and retired.",
+        "Shields mainly help hosts that already run a custom kernel, so a typical managed fleet gains little from them until the vendor publishes a full patch.",
+        "Shields are only credible once independent testers have confirmed them, so the tool can safely be ignored for now."
+      ],
+      "answer": 0,
+      "explanation": "The summary says Shields stay until a formal patch is applied, but a critic notes each CVE needs analysis and a custom kernel, and the tool is pre-release. It is a stopgap with rollout cost, not a patch replacement."
+    },
+    {
+      "id": "q2",
+      "articleId": "a2",
+      "conceptId": "equivalence-checked-optimization",
+      "question": "OpenAI reports its models sped up inference kernels while outputs stayed nearly identical to the originals. Why does that second part matter for a customer considering AI-tuned low-level code?",
+      "choices": [
+        "It confirms that the speed gains will carry over to other models and other chips, since the same tuning approach applies broadly to them.",
+        "It shows a speedup only counts if results stay essentially the same, which gives a measurable acceptance check beyond raw speed.",
+        "It means the figures have been independently reproduced by outside teams, which lessens the need to benchmark on the customer's own workloads.",
+        "It indicates the models rewrote the code from memory of earlier chips, so the work mostly reflects training data and not new reasoning."
+      ],
+      "answer": 1,
+      "explanation": "Speedups are only useful if results stay equivalent, so a similarity check is a practical gate. The figures are OpenAI's own and unreproduced, and the hardware was absent from training data."
+    },
+    {
+      "id": "q3",
+      "articleId": "a3",
+      "conceptId": "live-revocation-check",
+      "question": "A team gives agents short-lived signed tokens that each service validates locally. Based on the talk, what gap should a design review test?",
+      "choices": [
+        "Whether the agent can still authenticate after the engineer who launched it signs out of their own account or changes teams.",
+        "Whether tokens are long enough to resist guessing, since short-lived credentials cannot be revoked once they are issued.",
+        "Whether the agent's tasks are small enough that its credentials never need to appear in logs or summaries.",
+        "Whether a service still honors a grant after revocation, since local-only checks can miss it until expiry."
+      ],
+      "answer": 3,
+      "explanation": "The talk advises services to check the parent grant live, because validating only a signed token locally may keep honoring a revoked grant. Testing a revocation and confirming the read fails is the suggested check."
+    },
+    {
+      "id": "q4",
+      "articleId": "a4",
+      "conceptId": "asynchronous-enforcement-headroom",
+      "question": "A customer plans to protect an agent-driven Workers app from a runaway bill using Cloudflare's new spending cap. How should they set it up?",
+      "choices": [
+        "Set the cap exactly at the monthly budget, since the block takes effect as soon as spend reaches that number.",
+        "Set the cap well below the budget and add alerts, because enforcement lags and a fast surge can overshoot before the block applies.",
+        "Set the cap on Workers alone and assume every other Cloudflare product is covered, since limits apply across the account.",
+        "Skip the cap for shared services, because blocking billable calls always stops static asset delivery as well."
+      ],
+      "answer": 1,
+      "explanation": "Spend data can lag about ten minutes and enforcement is asynchronous, so Cloudflare advises headroom. Limits are per product, and static delivery keeps running; the cap's availability effect on shared services is a real tradeoff, not a given."
+    },
+    {
+      "id": "q5",
+      "articleId": "a6",
+      "conceptId": "risk-acceptance-expiry",
+      "question": "HMRC accepted the risk of an old unpatched server because it planned to retire that data center. What does the regulator's finding suggest a customer should do with similar exceptions?",
+      "choices": [
+        "Allow the exception while a migration is planned, since a documented decision is sufficient protection if no complaints follow.",
+        "Replace the exception with a one-time vulnerability scan, since the agency's main failure was not detecting the flaw sooner.",
+        "Tie each exception to an expiry and compensating controls like scanning, so a slipped migration date triggers a review.",
+        "Notify any affected people after a breach in every case, since the regulator held that notification was legally required."
+      ],
+      "answer": 2,
+      "explanation": "The risk acceptance rested on a migration date that slipped, and HMRC had not scanned the systems or detected the intruders. The regulator did not find notification legally required, so expiry plus compensating controls is the lesson."
+    }
+  ]
+}

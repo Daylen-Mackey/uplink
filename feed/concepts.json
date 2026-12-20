@@ -99,5 +99,10 @@
   "capability-limits-built-into-model",
   "confidence-versus-comprehension",
   "shared-vendor-integration-fallout",
-  "model-claims-versus-system-verification"
+  "model-claims-versus-system-verification",
+  "mitigation-versus-patch-rollout-cost",
+  "equivalence-checked-optimization",
+  "live-revocation-check",
+  "asynchronous-enforcement-headroom",
+  "risk-acceptance-expiry"
 ]
