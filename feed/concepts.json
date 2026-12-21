@@ -104,5 +104,10 @@
   "equivalence-checked-optimization",
   "live-revocation-check",
   "asynchronous-enforcement-headroom",
-  "risk-acceptance-expiry"
+  "risk-acceptance-expiry",
+  "multi-model-cache-penalty",
+  "single-baseline-cost-claim",
+  "bottleneck-migration",
+  "cross-family-review-diversity",
+  "model-code-sandbox-isolation"
 ]

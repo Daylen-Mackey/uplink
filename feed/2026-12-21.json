@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "date": "2026-12-21",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "ai",
+      "title": "GitHub's Copilot Fusion mixes models turn by turn, and the prompt cache is the catch",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/copilot-fusion-orchestration/",
+      "publishedOn": "2026-12-20",
+      "summary": "GitHub's Copilot Fusion picks a plan for each coding-agent task: a workflow pattern plus a model and reasoning effort for each role. Patterns include a single model, a cascade where a cheap model works and a read-only judge sends weak results to a stronger model, and a critique loop with up to three reviewers. GitHub flags the prompt cache as the hidden cost: early telemetry showed full cache hits on roughly one in ten same-model turns when models were mixed, against nearly nine in ten when one model ran alone. Fusion therefore keeps a root model in charge and switches only when justified. Artificial Analysis reportedly measured the top tier at 67% lower cost per task than one Claude Code configuration. Reddit users report mixed results, and developer control over model choice is limited.",
+      "whyItMatters": "Routing across models is becoming a product feature, but savings depend on cache behavior and on your own task mix. When a customer cites a vendor's cost-per-task number, ask what baseline it used and offer to measure on their workload."
+    },
+    {
+      "id": "a2",
+      "topic": "cs",
+      "title": "OpenAI engineer: AI moved the software bottleneck from writing code to everything around it",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/openai-software-factory/",
+      "publishedOn": "2026-12-19",
+      "summary": "At QCon AI New York, OpenAI's Jason Zhou argued that faster code generation does not mean customers see value faster, because the constraint shifts to requirements, review, source control and testing. He described a fictional ticketing firm where automated review cleared most changes but left a human queue, parallel pushes collided, and three individually passing changes caused 36 failures together. He said agent traffic pushed OpenAI's merge success below 90 percent, leading to a rebuilt source-control layer. Testing is now selective: a minimum set before merge, the full suite after, accepting a main branch that breaks more often. Review agents run in shadow mode until trusted, and humans stay accountable where rules such as SOX require it. These are one speaker's claims, not independent data.",
+      "whyItMatters": "Customers who add coding agents often find the pipeline, not the typing, limits them. Suggest measuring idea-to-customer time and planning review, CI and merge capacity before scaling agent output."
+    },
+    {
+      "id": "a3",
+      "topic": "cs",
+      "title": "Amazon's Kiro Crew describes the controls behind roughly 1,000 merged pull requests a week",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/kiro-crew-software-factory/",
+      "publishedOn": "2026-12-21",
+      "summary": "A follow-up on Amazon's open-source Kiro Crew team lays out how it kept quality up as agents wrote most changes. Manual review lasted under a day. The team moved to review bots, then severity tiers where only blocking findings must be fixed in the same pull request, then role-split reviewers drawn from different model families because a model shares its own family's blind spots. Simple changes are auto-approved after an agent loop makes checks pass, and post-merge gates exercise core flows in the real app. Failure modes include a ten-line fix ballooning into a subsystem. The throughput, coverage and time figures are the team's own. The article gives no defect, rollback or incident data, and does not say how the auto-approved tier is defined or audited.",
+      "whyItMatters": "This is a concrete maturity path for customers wondering how much review to automate. Ask for rollback and incident rates before treating a vendor or team claim of stability as proven."
+    },
+    {
+      "id": "a4",
+      "topic": "politics",
+      "title": "US Senate unanimously passes a bill tightening AI chip export controls",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "publishedOn": "2026-12-20",
+      "summary": "The Senate passed a combined bill, reportedly built from the AI Overwatch Act, the Chip Security Act and the Match Act, whose provisions had ridden on a defense spending bill that failed. As described, it would block the most powerful AI chips from going to adversaries such as China and Iran, bar sales of chipmaking equipment to companies there, and require businesses to track where advanced chips are located. The House could take it up as soon as Monday, according to Reuters as cited by TechCrunch. The article ties the urgency to scrutiny of Nvidia chips reaching China and quotes Sen. Elizabeth Warren calling it a critical step. It reports no comment from chipmakers, and the final text could still change in the House.",
+      "whyItMatters": "Hardware supply and compliance rules can shift quickly, which affects customers planning GPU capacity or operating in affected regions. Raise it as a reason to keep compute plans flexible and to check where their chips and cloud regions sit."
+    },
+    {
+      "id": "a5",
+      "topic": "ai",
+      "title": "OpenAI explains how ChatGPT builds a custom interface for each answer",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "publishedOn": "2026-12-18",
+      "summary": "OpenAI describes Intelligent UI, where ChatGPT answers with an interface generated for the request instead of plain Markdown or a fixed card. The model writes Markdown, JavaScript and JSX-style components from a low-level library with strong defaults, which keeps token use down. A server-side compiler turns the stream into a program while tokens arrive, and a client runtime runs it in an isolated sandbox with native renderers on mobile. Model-written code cannot make direct network requests and may only send safe UI updates and call a limited action API. OpenAI says it red-teamed the system with its own models until attacks stopped working. Early load tests more than doubled server CPU before optimization cut the extra cost to a low single-digit percentage. The post does not mention API access.",
+      "whyItMatters": "Generated interfaces are an emerging pattern for customer-facing assistants. The design shows how to treat model-written code as untrusted, which is worth borrowing before a customer lets an agent render its own UI."
+    },
+    {
+      "id": "a6",
+      "topic": "ai",
+      "title": "Anthropic and Arm extend a standard that lets AI agents operate physical devices",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "publishedOn": "2026-12-16",
+      "summary": "Anthropic says the Model Hardware Standard, a research-preview specification that lets agents control varied equipment through one interface with per-device safety limits, has been extended with Arm and HHMI Janelia. Arm helped scale it from single devices to fleets that authorized agents can discover over a network, and to low-power chips so a sensor can answer an agent directly. Named partners include Infineon, NXP, Universal Robots, AWS, which is adding support to its Strands Agents toolkit, and Oracle, which is exploring lab and data center uses. Anthropic, Arm and Janelia are preparing an open-source release with no date given. Adoption claims come from Anthropic's own announcement, and the safety limits are not independently evaluated in the post.",
+      "whyItMatters": "Agents reaching into factories, labs and data centers raise the stakes of permissions and safety limits. Manufacturing and lab customers may ask about it, so frame it as early-stage and ask who defines each device's limits."
+    },
+    {
+      "id": "a7",
+      "topic": "politics",
+      "title": "Hochul's veto leaves New York City's surveillance pricing ban on track",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/",
+      "publishedOn": "2026-12-19",
+      "summary": "Surveillance pricing means charging different prices based on personal data. New York lawmakers passed a statewide ban in June, and Gov. Kathy Hochul said she will veto it, telling The New York Times she wants to prevent exploitative practices but not block real savings. Negotiations over amendments reportedly collapsed this week; her proposals would have limited the ban to goods and let retailers keep using the practice for discounts. TechCrunch reports that the veto should let New York City's separate ban, passed on December 12 and due to take effect in December 2027, proceed, because a state law would have preempted it. A critic in the American Prospect argued her changes would have gutted the ban. The article does not report business reactions or the city law's exact scope.",
+      "whyItMatters": "Retail and travel customers using AI for personalized pricing face growing legal risk, especially in cities. Suggest they map which signals feed their pricing models and be ready to show them."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "multi-model-cache-penalty",
+      "question": "A customer wants an agent to send every turn of a long coding session to whichever model looks cheapest for that turn. What is the main hidden cost to flag?",
+      "choices": [
+        "Models cannot read history written by another model, so any switch forces the task to restart from the original prompt and context.",
+        "Each switch adds a judge call, so total token use roughly doubles compared with keeping one model for the session.",
+        "Changing models often can discard cached context, so full-price prompt processing may offset the lower per-token rates.",
+        "Reasoning effort cannot vary within one session, so the router must fix a single effort level before the task begins."
+      ],
+      "answer": 2,
+      "explanation": "GitHub's telemetry showed far fewer full cache hits when models were mixed, so the savings from cheaper turns can be eaten by reprocessing context. That is why Fusion keeps a root model and switches only when justified."
+    },
+    {
+      "id": "q2",
+      "articleId": "a1",
+      "conceptId": "single-baseline-cost-claim",
+      "question": "A customer cites a third-party benchmark showing a routing product costs 67% less per task than one competitor configuration, and wants to budget on it. What is the best advice?",
+      "choices": [
+        "Budget on the figure, since an outside benchmarker measured it and the vendor's own numbers were not used.",
+        "Hold off until the vendor shares its internal telemetry, because only the vendor's own data can show real cost per task.",
+        "Check mainly that the competitor setup is one the customer already runs, and adopt the router without testing their workload.",
+        "Test it on the customer's own tasks and against a cheaper baseline setup, since one comparison with one configuration may not transfer."
+      ],
+      "answer": 3,
+      "explanation": "A single benchmark against one named configuration says little about a different task mix or a cheaper baseline. A small trial on real tasks shows whether the saving holds, and user reports on Fusion were mixed."
+    },
+    {
+      "id": "q3",
+      "articleId": "a2",
+      "conceptId": "bottleneck-migration",
+      "question": "A customer's coding agents doubled pull request volume, yet releases are no faster. What is the most useful reading of this?",
+      "choices": [
+        "The limit has likely moved to review, merging, testing or requirements, so track idea-to-customer time and look for the next one.",
+        "Review capacity is the only issue, so hiring more human reviewers should restore the release speed the customer expected before agents.",
+        "The agents are probably writing lower-quality code, so cut the volume until quality improves, then ramp up again.",
+        "Full test suites should run before every merge, since the extra compute is the cheapest way to rebuild confidence in each release."
+      ],
+      "answer": 0,
+      "explanation": "The speaker's point is that faster code writing moves the bottleneck to the surrounding work, and each fix exposes the next constraint. OpenAI runs selected tests before merge precisely because running everything is not feasible at agent volume."
+    },
+    {
+      "id": "q4",
+      "articleId": "a3",
+      "conceptId": "cross-family-review-diversity",
+      "question": "Kiro Crew draws its pull request reviewers from different model families. What problem does this address?",
+      "choices": [
+        "It lowers review cost, because some model families charge less per token for the long diffs that high-volume pipelines produce.",
+        "A model reviewing its own family's output tends to share its blind spots, so mixing families improves the odds real issues are caught.",
+        "Different families cover different programming languages, so each reviewer handles the repositories it knows best.",
+        "Agreement among several families works as a vote, which lets every pull request merge without a human or automated gate."
+      ],
+      "answer": 1,
+      "explanation": "The team's reasoning is that same-family review repeats the same weaknesses. Diversity helps detection, but it complements severity tiers and post-merge gates rather than replacing them."
+    },
+    {
+      "id": "q5",
+      "articleId": "a5",
+      "conceptId": "model-code-sandbox-isolation",
+      "question": "A customer wants an assistant that generates interactive widgets as code in their app. Which design lesson from ChatGPT's Intelligent UI fits best?",
+      "choices": [
+        "Have a second model review each widget's code before rendering, which is enough to run it with the host page's full privileges.",
+        "Limit the assistant to Markdown output, because any model-generated interactive component is too risky to ship.",
+        "Treat the generated code as untrusted: run it in isolation, allow a small action API, and block its direct network access.",
+        "Run it with page privileges but strip script tags, then rely on content filters to catch data being sent out."
+      ],
+      "answer": 2,
+      "explanation": "OpenAI runs model-written code in a sandbox that can only send safe UI updates and call limited actions, with direct network requests blocked, then red-teams the setup. Review by another model or filtering alone leaves the code with too much reach."
+    }
+  ]
+}
