@@ -109,5 +109,10 @@
   "single-baseline-cost-claim",
   "bottleneck-migration",
   "cross-family-review-diversity",
-  "model-code-sandbox-isolation"
+  "model-code-sandbox-isolation",
+  "safeguard-fallback-routing",
+  "pilot-scope-limits",
+  "utilization-breakeven",
+  "misconfiguration-versus-intent",
+  "ambiguous-low-yield-signal"
 ]
