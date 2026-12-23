@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "date": "2026-12-23",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "cyber",
+      "title": "HashiCorp CI credentials stolen through two hijacked bot accounts, and HCP Terraform was suspended",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/hashicorp-ci-credential-theft/",
+      "publishedOn": "2026-12-23",
+      "summary": "Researchers at Aikido Security say attackers used two compromised HashiCorp automation accounts on December 5 to run credential-stealing workflows across about a dozen repositories, including Terraform, Vault, Packer and Consul. Aikido claims release keys and signing-service credentials were exposed. HashiCorp confirmed malicious activity in its CI systems, restricted new releases and began rotating credentials, and says it has no evidence its signing key was taken or that any release was signed without authorization. It later confirmed unauthorized access inside HCP Terraform and suspended that service for close to two days. No malicious code has been found in published releases so far. HashiCorp has not said how the attackers got in or whether the two incidents are linked.",
+      "whyItMatters": "Many customers run Terraform in their own pipelines, so expect questions. A valid signature is weaker evidence while signing credentials are in doubt, so pinned versions, committed lock files and held auto-upgrades are sensible. Also ask whether CI jobs on unreviewed branches receive the same secrets as protected ones."
+    },
+    {
+      "id": "a2",
+      "topic": "ai",
+      "title": "Anthropic says outcome-trained code review policies cut reverts by two-thirds as merges grew sevenfold",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/ai-code-review/",
+      "publishedOn": "2026-12-22",
+      "summary": "Anthropic describes how it handled review becoming the bottleneck once agents multiplied pull requests. Rather than relying on subjective review comments, it built an evaluation set from a year of real outcomes such as incidents, reverts and failed canary promotions, and tuned its review agent against that. A policy engine classifies the kind of change and routes it to zero, one or two human reviewers, while billing, security, authentication and compliance changes still get people. Anthropic reports reverts per thousand changes fell from 4.9 to 1.6 and median approval waits dropped. These figures are self-reported, many teams contributed to reliability gains, and the tools involved are still in beta.",
+      "whyItMatters": "Customers adopting coding agents often find review, not writing, is the new constraint. The useful lesson is to tune and audit review against your own incident history, with sensitive areas kept on human paths. Treat vendor revert numbers as a hypothesis to test against your own data."
+    },
+    {
+      "id": "a3",
+      "topic": "cs",
+      "title": "Your LLM judge may be grading style and position, not correctness",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/articles/your-evals-are-lying-to-you-debugging-llm-as-judge-and-rag/",
+      "publishedOn": "2026-12-23",
+      "summary": "An InfoQ article catalogs how LLM-as-judge and RAG evaluations mislead. Judges can favor friendlier or longer answers over correct refusals, prefer whichever answer sits in a given slot, lean toward outputs from their own model family, and drift silently when a model alias is updated. In RAG, a single end-to-end score hides whether retrieval or generation failed, and a lucky pass can break when a policy changes. The suggested fixes are swap tests, giving the judge the authoritative policy, calibrating against a few dozen human-labeled cases, preferring deterministic checks, slicing results by segment, and turning each production failure into a test case.",
+      "whyItMatters": "A green eval dashboard can give a customer false confidence before launch. When advising a team, ask who owns the ground truth and whether the judge was checked against human labels, particularly for cases where the product must say no."
+    },
+    {
+      "id": "a4",
+      "topic": "ai",
+      "title": "OpenAI updates ChatGPT for Financial Services on GPT-6.3 Astra, with admin controls and a finance search index",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "publishedOn": "2026-12-22",
+      "summary": "OpenAI released an update for banks, asset managers and investment firms, built on its GPT-6.3 Astra model. It adds a search index for financial filings, company screeners, email comparison of lender term sheets, updated Office add-ins and new data from LSEG and Grata. Administrators can limit apps and actions by role, create information barriers between workspaces, choose data storage and, in supported regions, inference location, and export logs for compliance. OpenAI says business data is not used for training by default. On its own 56-task banking eval it reports 50.9% against 46.8% for a Claude model at about 70% lower cost per task. Those results are vendor-run and unreplicated.",
+      "whyItMatters": "Regulated customers will weigh governance and data location as much as model quality. When a vendor cites its own benchmark, suggest a pilot on the customer's own tasks and cost per task before treating the gap as real."
+    },
+    {
+      "id": "a5",
+      "topic": "cs",
+      "title": "AWS adds automatic harness tuning to Strands Evals, with a held-out test split",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/strands-harness-optimizer/",
+      "publishedOn": "2026-12-22",
+      "summary": "AWS released a harness optimizer for its Strands Evals SDK that tunes agent settings such as instruction prompts and context summarization thresholds toward a chosen objective under constraints like a token budget. It splits tasks into training, validation and test sets: it searches on training data, picks a winner on validation, and compares that winner with the baseline on the untouched test set to limit overfitting. AWS reports, for an agent on Claude Haiku 5.5, a telecom benchmark pass rate rising from 60% to 99% and a terminal benchmark token cost down 71%. The figures are AWS's own, cover one model and four benchmarks, and the output contains full transcripts that should stay out of version control.",
+      "whyItMatters": "Automated tuning can cut agent cost, but it overfits without held-out cases. If a customer wants to tune prompts or settings, insist on a test set the optimizer never saw and handle transcripts as sensitive data."
+    },
+    {
+      "id": "a6",
+      "topic": "cyber",
+      "title": "Guitar Center says 4.3 million customers' payment card data was stolen via a legacy cloud key",
+      "source": "The Record",
+      "url": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach",
+      "publishedOn": "2026-12-22",
+      "summary": "Guitar Center told regulators that attackers hit its e-commerce system on November 27. According to its notices, they used an API key embedded in a legacy cloud application to reach an internal search component, then exploited a flaw in a public-facing legacy server to reach the transaction database. Taken data covered online orders from 2015, including card numbers, expiry dates, contact details and an encryption key, but not security codes. Oregon officials put the count at about 4.37 million people, and many cards had expired. No group has claimed responsibility, and the company has not reported any misuse. It has taken legacy components offline, rotated credentials and notified the FBI and card brands.",
+      "whyItMatters": "Old systems with embedded keys remain a common way in. A useful customer conversation is an inventory of legacy endpoints, secrets and retained card data, including what sits in logs and test environments."
+    },
+    {
+      "id": "a7",
+      "topic": "tech",
+      "title": "Indian nonprofit asks regulator to block Meta's Muse on WhatsApp unless rival AI assistants get access",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
+      "publishedOn": "2026-12-22",
+      "summary": "A nonprofit, Together We Fight Society, filed a 505-page complaint with the Competition Commission of India. It alleges Meta uses WhatsApp's dominance to favor its own assistant, Muse, after cutting third-party AI agents off from WhatsApp's business API. It asks that Muse be restrained in India while rivals stay excluded. These are the complainant's allegations: Meta and the regulator did not comment, and no investigation has been reported. Regulators in Britain and the EU have ordered interim access for rival assistants while they investigate, and Brazil opened formal proceedings. India's IT ministry reportedly plans to summon Meta.",
+      "whyItMatters": "Teams that distribute AI features through a messaging platform depend on that platform's terms, which can change. Customers using WhatsApp as a channel should keep a fallback channel and track these cases, since the rules differ by region."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "signature-trust-after-signing-key-risk",
+      "question": "HashiCorp says it has no evidence its signing key was taken, but researchers claim signing-service credentials were exposed. What is the most sensible stance for a customer running Terraform in CI?",
+      "choices": [
+        "Pin versions, keep lock files, hold auto-upgrades, and verify new releases until rotation is confirmed",
+        "Upgrade promptly to the newest release, since a valid signature shows it came from HashiCorp",
+        "Switch the whole pipeline to another provisioning tool this week, because the suspension of HCP Terraform shows the product is unsafe",
+        "Do nothing until HashiCorp names the attackers, because the exposure depends on who is behind the access"
+      ],
+      "answer": 0,
+      "explanation": "With signing credentials in doubt, a valid signature is weaker proof, so freezing known-good versions and checking new ones is the proportionate step. Rushing to upgrade trusts the signature; abandoning the tool overreacts to unproven claims; attribution does not change exposure."
+    },
+    {
+      "id": "q2",
+      "articleId": "a2",
+      "conceptId": "outcome-grounded-review-tuning",
+      "question": "A customer's coding agents have doubled their pull request volume and human review is backing up. Based on Anthropic's approach, what would you suggest first?",
+      "choices": [
+        "Add a second AI reviewer but keep a person approving every change, since that adds coverage safely",
+        "Tune review on the customer's incident history, route by change type, and keep humans on sensitive areas",
+        "Let the agent approve most changes, since reverts fell in Anthropic's data and should carry over elsewhere",
+        "Train the reviewer on past reviewer comments, since those show what the team values and are the quickest labeled data to collect"
+      ],
+      "answer": 1,
+      "explanation": "Anthropic's gains came from judging review against real outcomes and keeping people on high-risk paths. More reviewers still leave a human bottleneck, its numbers are self-reported, and comment-based labels are subjective."
+    },
+    {
+      "id": "q3",
+      "articleId": "a3",
+      "conceptId": "judge-validated-against-human-labels",
+      "question": "A team's LLM judge scores their support bot at 94%, but they have never compared it with human grading. What is the most useful next step?",
+      "choices": [
+        "Raise the rating scale to 1-10 so the judge can separate good answers from great ones and expose small drops",
+        "Swap the judge to the newest model available, since a stronger judge should track the intended policy more closely",
+        "Hand-label a few dozen cases, give the judge the real policy, run swap tests, and inspect false passes",
+        "Add more test questions from the same dataset so the pass rate rests on a larger and less noisy sample"
+      ],
+      "answer": 2,
+      "explanation": "The article's core point is that a judge needs human-owned labels and policy; checking agreement and bias exposes false passes. A finer scale, a newer judge or more of the same data can all keep the same blind spots."
+    },
+    {
+      "id": "q4",
+      "articleId": "a5",
+      "conceptId": "held-out-test-for-tuning",
+      "question": "A customer wants to use automated tuning on their agent's prompts and settings. Why does the Strands design keep a separate test set the optimizer never sees?",
+      "choices": [
+        "It lowers token use during the search, because fewer tasks are scored in each round and rounds finish sooner",
+        "It lets the optimizer try more settings at once, since training, validation and test runs can go in parallel",
+        "It keeps transcripts out of version control, because only test tasks produce full transcripts of the runs",
+        "It checks that the tuned winner beats the baseline on tasks it was not tuned on, limiting overfitting"
+      ],
+      "answer": 3,
+      "explanation": "Tuning on the same tasks used to judge success inflates results. The final comparison on untouched cases shows whether gains generalize; the other options describe side effects or unrelated concerns."
+    },
+    {
+      "id": "q5",
+      "articleId": "a4",
+      "conceptId": "vendor-eval-versus-customer-pilot",
+      "question": "A bank asks whether OpenAI's reported 50.9% versus 46.8% result on its finance eval means they should switch models. What would you tell them?",
+      "choices": [
+        "Switch now, because the higher score and the lower cost per task together settle quality and budget",
+        "Treat it as a lead: run both models on the bank's own tasks, comparing quality, cost per task and controls",
+        "Ignore it, because a vendor-built benchmark of 56 tasks says nothing about real financial work at a bank",
+        "Wait for regulators to publish guidance on AI in banking before comparing any models, since it sets criteria"
+      ],
+      "answer": 1,
+      "explanation": "The benchmark is vendor-run and small, so it is a hypothesis rather than proof, but not worthless. A pilot on the customer's own tasks, plus data-location and admin controls, is the weaker-risk way to decide."
+    }
+  ]
+}

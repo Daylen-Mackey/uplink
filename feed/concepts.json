@@ -114,5 +114,10 @@
   "pilot-scope-limits",
   "utilization-breakeven",
   "misconfiguration-versus-intent",
-  "ambiguous-low-yield-signal"
+  "ambiguous-low-yield-signal",
+  "signature-trust-after-signing-key-risk",
+  "outcome-grounded-review-tuning",
+  "judge-validated-against-human-labels",
+  "held-out-test-for-tuning",
+  "vendor-eval-versus-customer-pilot"
 ]
