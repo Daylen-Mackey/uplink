@@ -119,5 +119,10 @@
   "outcome-grounded-review-tuning",
   "judge-validated-against-human-labels",
   "held-out-test-for-tuning",
-  "vendor-eval-versus-customer-pilot"
+  "vendor-eval-versus-customer-pilot",
+  "monitor-independence-from-monitored",
+  "stale-allow-rule-classifier-bypass",
+  "mandate-defined-agent-autonomy",
+  "statistic-without-baseline",
+  "proposal-versus-binding-rule"
 ]
