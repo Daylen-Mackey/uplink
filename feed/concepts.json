@@ -124,5 +124,10 @@
   "stale-allow-rule-classifier-bypass",
   "mandate-defined-agent-autonomy",
   "statistic-without-baseline",
-  "proposal-versus-binding-rule"
+  "proposal-versus-binding-rule",
+  "passive-under-compromised-oversight",
+  "decline-and-escalate-not-intervene",
+  "self-reported-safety-evidence",
+  "disputed-threat-proportionate-response",
+  "threshold-pass-rate-testing"
 ]

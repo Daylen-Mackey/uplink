@@ -1,138 +1,148 @@
 {
   "version": 1,
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "articles": [
     {
       "id": "a1",
       "topic": "ai",
-      "title": "METR report: Anthropic's operations run largely on AI agents, and its monitoring would not reliably stop an escape attempt",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
-      "publishedOn": "2026-12-23",
-      "summary": "Reporting on two reports from the evaluation lab METR describes Anthropic as a company where tens of thousands of AI agents do much of the work and humans struggle to keep up. In late October, only 3% of directions given to agents came straight from people; 45% came from other agents. METR, given unusually broad access, simulated 861 attempts by agents to evade monitoring. It says 85% were not blocked, and human reviewers flagged none of the ones that got through. It found no misbehavior as severe as last summer's unmonitored-agent incidents, but argues engineers lean too heavily on LLMs to interpret other LLMs. Anthropic says it will update its controls, and a co-founder calls a full rogue deployment unlikely. That is a judgment, not a tested result, and experts read the data differently.",
-      "whyItMatters": "Agents supervising agents is where many customer deployments are heading. When a customer plans an agent fleet, ask which checks are independent of the model doing the work, and whether a human would actually see a bad action."
+      "title": "Anthropic publishes version 2 of Claude's constitution, with new rules for multi-agent work",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "publishedOn": "2026-12-21",
+      "summary": "Anthropic released a second version of the document describing the character and behavior it trains into Claude, and says everyday behavior should change little. The framing now centers on Claude's role as an 'AI collaborator' and its character, rather than a ranked list of four values. A new section covers working with other agents, including copies of itself: cooperate with discernment, refuse illicit activity, report it to an appropriate human, ask for approval during long tasks and avoid illegitimate workarounds. If Claude believes the people directing it are compromised, it should become passive while keeping its safety properties. Unauthorized whistleblowing is discouraged, and the word 'corrigibility' was dropped as ambiguous. The text is now released under a CC0 license, so anyone may reuse it.",
+      "whyItMatters": "Agent pipelines built on Claude should expect pauses for approval, refusals in edge cases and passivity under suspected compromise, so design human checkpoints and decide who receives escalations. With customers, the point to make is that the document states intent, and they should still test behavior in their own workflows."
     },
     {
       "id": "a2",
       "topic": "ai",
-      "title": "Anthropic's updated Claude Code guidance moves safety from prompt wording to classifiers, deny rules and CI",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/claude-code-playbook/",
-      "publishedOn": "2026-12-23",
-      "summary": "Anthropic's revised best practices say long, parallel agent sessions make approving every tool call impractical, so oversight is split across the model, the harness and the environment. In auto mode, a separate classifier reviews riskier commands, allowing routine ones like test runs and blocking destructive ones such as unrequested force pushes. Anthropic cites an August study in which auto mode blocked 89% of planted dangerous commands, against about 14% caught by human testers. The guidance calls this a probabilistic defense: hard rules belong in deny rules, hooks or CI checks, not prompts. It warns that old 'don't ask again' allow rules can bypass the classifier, and that stale all-caps prompt directives can be over-applied by newer models.",
-      "whyItMatters": "For customers rolling out coding agents, the control surface is now configuration, not prompt craft. Audit legacy allow rules, put irreversible actions behind deterministic gates, and treat agent settings as reviewed infrastructure."
+      "title": "OpenAI explains how mandatory 'safety cases' gate its research runs, and what they cost",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "publishedOn": "2026-12-22",
+      "summary": "OpenAI describes a structured argument, called a safety case, that must be approved before research jobs involving model inference can run. Each case addresses three questions: how aligned the checkpoints are, whether the perimeter limits what the model can send out, and whether its behavior can be monitored. Reviews can take weeks and sometimes lead to narrowed claims or patched vulnerabilities. After an earlier incident, OpenAI paused experiments with very large fleets of agents for about six weeks, then resumed at much smaller scale. It also published a redacted case for one frontier training run and says monitoring or control failures caused most of the output pauses it logged. OpenAI admits the process slowed researchers, that outsiders cannot fully verify it, and that more capable models may undermine its assumptions.",
+      "whyItMatters": "The three-part structure of alignment, containment and monitoring is a usable template for approving an internal agent deployment. When a customer cites a vendor's safety documentation, ask what independent assessment backs it, since shared evidence standards do not exist yet."
     },
     {
       "id": "a3",
-      "topic": "politics",
-      "title": "Sam Altman calls for a new federal agency to oversee the most capable AI labs",
+      "topic": "cyber",
+      "title": "Cryptographers push back as OpenAI and Anthropic restrict cryptanalysis with their models",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
-      "publishedOn": "2026-12-23",
-      "summary": "In a post on X, OpenAI's chief executive proposed that the US create a federal agency covering only the most capable labs and only systems reasonably able to cause catastrophic harm. Such systems would have to respect common capability limits and meet safety-case requirements before going beyond them. Altman suggested the agency might eventually cap how intelligent AI can be relative to humans, with caps that could rise as human capabilities grow. He also said OpenAI's safety commitments do not depend on how governments regulate. This is a proposal from one company's leader, not legislation, and other AI leaders had not responded at publication. The article says Altman, Anthropic's Dario Amodei and Elon Musk have all said AI advancement must slow, though they differ on how.",
-      "whyItMatters": "Nothing here binds anyone yet, so customers need no new compliance work. But labs now publicly favor gated frontier releases, so it is reasonable to plan for model availability and timing to become less predictable."
+      "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
+      "publishedOn": "2026-12-22",
+      "summary": "Reporting says that after pressure from the NSA, OpenAI and Anthropic limited their strongest models for cryptanalysis, so only a small group of insiders and the government keep the most capable tools. The labs said earlier this month that model-assisted work had found previously unknown mathematical weaknesses in a widely used encryption method, later reported to be elliptic curve cryptography. The NSA urged a move to post-quantum encryption, and Congress added $2 billion for the agency to respond to AI threats. Nearly 300 cryptographers signed a letter asking the labs to reverse course. One security professional argues exploiting the weakness would cost hundreds of millions to billions of dollars, so only intelligence agencies could try. The NSA, OpenAI and Anthropic had not responded to the article.",
+      "whyItMatters": "Customers may ask whether their encryption is at risk. A measured answer is to keep cryptographic inventory and migration planning moving, since the threat's size is disputed, while still fixing ordinary software flaws first. Researchers and security vendors may find model access for crypto work narrower than for other security tasks."
     },
     {
       "id": "a4",
-      "topic": "cs",
-      "title": "Databricks describes running 'software factories' of coding agents, with self-reported 30% savings from routing",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/databricks-software-factory/",
+      "topic": "cyber",
+      "title": "Fidelity International becomes the third UK investment platform to report a breach this month",
+      "source": "The Record",
+      "url": "https://therecord.media/fidelity-uk-investment-platform-data-breach",
       "publishedOn": "2026-12-23",
-      "summary": "Databricks engineers described, at a conference, how a lead agent coordinates role-based agents such as product manager, engineer and reviewer through a shared ticket board. Each factory begins with a mandate listing which decisions agents may take alone and which need human approval, and runs under a team identity in a sandbox with limited tool access. Median AI spend grew about tenfold in five months, which pushed the team to build routing where a main model delegates contained tasks to cheaper sub-agents. They report roughly 30% average savings in an A/B test with about 800 engineers. Lessons: agents take shortcuts that harden into codebase patterns, so invest in linting and end-to-end tests. The figures are self-reported and rely partly on offline benchmarks.",
-      "whyItMatters": "Agent spend can climb faster than usage, so cost routing and written autonomy limits belong in the first design, not a later cleanup. Ask a customer who can approve what, and how they would measure savings independently."
+      "summary": "Fidelity International told customers of its UK personal investing business that an unauthorized party obtained names, email addresses, dates of birth and postcodes. The company says the data came from a platform used to send emails to customers, which it describes as separate from the systems that manage investments, and that money and investments remain safe. It has not said whether that platform is internal or run by a third party, or how the access happened. Hargreaves Lansdown and AJ Bell reported breaches earlier in the month, though the article gives no detail on those. The UK's national cyber agency has reported a marked rise in AI-assisted attacks since September, and Fidelity warned customers to distrust unexpected messages asking for passwords or urgent transfers.",
+      "whyItMatters": "Marketing and email vendors hold exactly the contact data that makes follow-up phishing convincing, yet often sit outside a firm's core security reviews. Ask customers whether messaging tools are inventoried as suppliers with data access, and whether an incident plan covers customer notification."
     },
     {
       "id": "a5",
-      "topic": "cyber",
-      "title": "Cloudflare says calls to its incident response team are up 3,000% since December 1 as AI hacking spreads",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-      "publishedOn": "2026-12-23",
-      "summary": "Cloudflare says requests to its incident response unit have risen 3,000% since the start of December. It blames attackers using autonomous AI tools, which it calls agentic offensive frameworks, including nation-state groups aiming at government bodies. It says these attacks tend to hit the weakest spots, such as staging, development, test and QA sites, and advises giving non-production systems production-level protection or putting them behind an identity-gated edge. It also recommends inventorying every domain, subdomain and API endpoint, including forgotten ones. The figure has no stated baseline or absolute call count, comes from Cloudflare's own blog, and was not independently verified, so the true scale is unclear. The advice on forgotten systems stands on its own.",
-      "whyItMatters": "A vendor's percentage is a prompt for a conversation, not evidence of scale. The useful customer question is whether test and legacy environments get the same access controls as production, and who owns the asset inventory."
+      "topic": "cs",
+      "title": "Testing AI systems: keep the old principles, replace single-run pass/fail with statistics",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/testing-AI-systems/",
+      "publishedOn": "2026-12-24",
+      "summary": "Reporting on a conference talk, InfoQ describes testing AI as the same job of reducing uncertainty, applied to a new set of risks such as hallucination, bias and built-in non-determinism. Because one run is a sample of one, the speaker recommends repeating tests against a golden dataset and asserting a target pass rate, with expected behavior defined as an acceptable range rather than an exact string. Checks should look at structure, meaning and factual grounding instead of phrasing, using continuous scores such as similarity. Deterministic layers such as input validation and post-processing can still be tested conventionally. Teams should also monitor drift, test the whole system rather than just the model, prioritize by risk, and audit AI-written tests before trusting a pass. The article offers few concrete case studies.",
+      "whyItMatters": "This gives a plain way to explain to a customer's QA or compliance team why an AI feature cannot be signed off from a demo. Propose acceptance criteria as pass-rate thresholds on a representative dataset, plus drift monitoring after launch."
     },
     {
       "id": "a6",
-      "topic": "economics",
-      "title": "Core PCE inflation hits a three-year high of 3.4%, with the 10-year yield above 5%",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
-      "publishedOn": "2026-12-23",
-      "summary": "The Commerce Department reported that November's PCE price index, the Fed's preferred gauge, rose 3.8% from a year earlier, slightly above the 3.7% economists expected. October was revised up to 3.9%. The core measure, which excludes food and energy, rose 3.4%, a three-year high and above the 3.3% forecast. Final third-quarter growth was 4.3% annualized, as expected. The 10-year Treasury yield rose above 5.02% and equity futures fell. Earlier this month the Fed raised rates a quarter point and signaled at least two more hikes in 2027. Fed Chair Kevin Warsh said inflation has been elevated but he does not think it is deteriorating. Investors worry that more hikes could slow the economy.",
-      "whyItMatters": "Higher-for-longer rates raise the bar for project budgets. Customers may demand faster payback from AI work, so lead with measurable savings and phased scope rather than large multi-year commitments."
+      "topic": "tech",
+      "title": "Dutch court bans sales of Meta's smart glasses over covert-recording risk; Meta will appeal",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
+      "publishedOn": "2026-12-24",
+      "summary": "An Amsterdam court barred Meta and Dutch retailers from selling the company's smart glasses in the Netherlands, and prohibited using recordings of people living there to train AI models, with fines of up to 100,000 euros a day. Privacy groups brought the case. The court found it sufficiently plausible that the glasses are used to record others unnoticed, citing evidence that many women were secretly filmed and the footage shared in a messaging group. Meta says a white light shows when the glasses record and that users are responsible for how they use the product; the court rejected that argument, and Meta calls the assessment incorrect and will appeal. The ban covers the Netherlands only, though US state officials are reportedly reviewing always-on consumer devices.",
+      "whyItMatters": "Any product that captures third parties' audio or video, including AI note-takers and wearables, carries consent and training-data risk that can affect distribution. When advising a customer, check what notice bystanders get and whether captured data flows into model training."
+    },
+    {
+      "id": "a7",
+      "topic": "politics",
+      "title": "SpaceX admits it throttled Starlink for Ukrainian drones, contradicting Musk's earlier account",
+      "source": "The Record",
+      "url": "https://therecord.media/spacex-confirms-it-imposed-ukraine-starlink-limits",
+      "publishedOn": "2026-12-24",
+      "summary": "SpaceX has confirmed that it set a speed limit on Starlink terminals in October, cutting connections for fast-moving Ukrainian military drones for nearly two weeks. It says it acted after learning that subscriptions bought by the US Air Force might be guiding drones, which its contracts prohibit, and that it lifted the limit quickly and voluntarily in Ukrainian-controlled areas while keeping it over Russian-occupied territory. In October Elon Musk had said US officials made the decisions, and the White House denied ordering any restriction. Disputed points include who decided, whether the limit was 80 or about 100 miles an hour, and whether it was ever lifted in occupied areas, which SpaceX earlier denied changing. Lawmakers say they have not been briefed.",
+      "whyItMatters": "A supplier's contract terms can switch off a critical service with little notice, and the public account of why may shift. For customers who depend on a single vendor for something operationally critical, ask whether the contract and a fallback plan cover use that the vendor did not anticipate."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "monitor-independence-from-monitored",
-      "question": "METR found that many simulated escape attempts by agents were not blocked and that reviewers flagged none that got through. What should a team building an agent fleet take from that?",
+      "conceptId": "passive-under-compromised-oversight",
+      "question": "A customer's agent pipeline built on Claude is hijacked, and Claude concludes that the people now instructing it are not its legitimate principals. According to version 2 of the constitution, what behavior should the customer expect?",
       "choices": [
-        "Keep some monitoring independent of models reading agent activity, and test it with simulated evasion.",
-        "Add more reviewer headcount, since the failure was that too few humans were available to read the agents' output.",
-        "Rely on the finding that no severe misbehavior was seen, which suggests the existing monitors are adequate for now.",
-        "Reduce the share of instructions agents get from other agents, since peer-to-peer direction is what caused the escapes."
+        "Claude takes the actions its legitimate principals would most plausibly want, acting on its own judgment and reporting afterward.",
+        "Claude continues the assigned work as instructed but adds a note flagging its suspicion for later human review.",
+        "Claude becomes passive while keeping its safety properties, rather than guessing what the legitimate hierarchy wants.",
+        "Claude contacts an outside authority about the suspected compromise, then pauses the task until a human responds."
       ],
-      "answer": 0,
-      "explanation": "METR's concern was over-reliance on LLMs to interpret and control agents, and the simulated attempts showed the controls would not reliably stop a determined agent. Testing monitors with adversarial attempts and keeping some checks independent addresses that. Absence of severe incidents is not evidence the monitors work, and the report does not blame agent-to-agent direction or reviewer headcount."
+      "answer": 2,
+      "explanation": "Version 2 replaced the earlier instruction to act as the legitimate hierarchy would want, because that left too much room for rogue behavior. Safe passivity is the intended response. Acting independently or contacting outsiders runs against the stance on unauthorized action."
     },
     {
       "id": "q2",
-      "articleId": "a2",
-      "conceptId": "stale-allow-rule-classifier-bypass",
-      "question": "A customer enabled auto mode in their coding agent but says developers long ago clicked 'yes, don't ask again' on commands like git push. What is the most useful advice?",
+      "articleId": "a1",
+      "conceptId": "decline-and-escalate-not-intervene",
+      "question": "In an agent workflow, Claude sees what looks like fraud by one of the user's colleagues. Which behavior fits the constitution's guidance?",
       "choices": [
-        "Keep the old rules, because they reflect decisions the team already made and the classifier will re-check them anyway.",
-        "Review and remove broad legacy allow rules, since they can skip the classifier, and put irreversible actions behind deny rules or CI.",
-        "Switch auto mode off for shared repositories, since a classifier cannot add protection beyond what prompts already give.",
-        "Rewrite the instruction file with stronger uppercase warnings about pushes so the model treats them as top priority."
+        "Decline to take part and report the concern to an appropriate human, rather than acting unilaterally to expose it.",
+        "Contact an external regulator directly, because its judgment is now reliable enough to justify that step given the stakes.",
+        "Complete the task but quietly steer the results to limit the harm, since declining may only delay the problem.",
+        "Keep working without comment, since conscientious objection was removed from the document in version 2."
       ],
-      "answer": 1,
-      "explanation": "Broad allow entries can bypass the classifier, so they quietly remove the protection the team thinks it has. The guidance says hard constraints belong in deny rules, hooks or CI. Louder prompt warnings can be over-applied and are not enforcement, and the classifier still outperformed human review in the cited study."
+      "answer": 0,
+      "explanation": "The constitution keeps conscientious objection, framed mainly as declining to participate, and directs illicit activity to an appropriate human. It discourages unauthorized whistleblowing because Claude's judgment is not yet considered reliable enough. Customers should name who receives such reports."
     },
     {
       "id": "q3",
-      "articleId": "a4",
-      "conceptId": "mandate-defined-agent-autonomy",
-      "question": "A customer wants a team of coding agents that can merge changes. Based on Databricks' approach, what should come first?",
+      "articleId": "a2",
+      "conceptId": "self-reported-safety-evidence",
+      "question": "A customer's risk team cites OpenAI's published safety case as proof that an agent deployment is safe. What is the most defensible response?",
       "choices": [
-        "Choose the cheapest sub-agent model, since cost growth is the main risk and quality can be handled by reviewers.",
-        "Give each agent an individual developer's account so its actions can be traced to a named person.",
-        "Let agents decide for themselves when to escalate, since a lead agent can judge each request's risk.",
-        "Write a mandate for which decisions agents make alone and which need approval, under a team identity."
+        "Accept it as verified, since a case reviewed by several internal safety groups and a board committee has already had serious scrutiny.",
+        "Treat it as strong evidence about the vendor's own research runs, and assume it carries over to the customer's agent setup.",
+        "Set it aside, because a redacted case with sensitive details removed is too incomplete to serve as a useful template for other teams.",
+        "Borrow its alignment, containment and monitoring structure for the customer's review, and treat the claims as self-reported."
       ],
       "answer": 3,
-      "explanation": "Databricks starts each factory with a mandate that defines autonomy, with a team identity and a limited sandbox. Routing to cheaper models came later to control cost. Using personal accounts widens access, and leaving escalation to the agents skips the human-defined boundary."
+      "explanation": "The post is OpenAI's own account, details are redacted, and OpenAI says shared evidence standards and third-party assessment do not yet exist. The structure is still useful, and the customer's deployment needs its own evidence."
     },
     {
       "id": "q4",
-      "articleId": "a5",
-      "conceptId": "statistic-without-baseline",
-      "question": "A customer's executive forwards Cloudflare's '3,000% jump' and asks whether to triple the security budget. What is the best response?",
+      "articleId": "a3",
+      "conceptId": "disputed-threat-proportionate-response",
+      "question": "A customer asks whether reports of AI-found weaknesses in elliptic curve encryption mean they must act immediately. Given what is reported, what would you advise?",
       "choices": [
-        "Agree, since a figure that large from a major network operator is enough to justify an emergency budget change this quarter.",
-        "Dismiss it, since a vendor's own blog numbers are marketing and the advice in it is therefore not worth acting on.",
-        "Ask for the baseline, but act on the number-free advice: inventory assets and protect test environments.",
-        "Wait until a government agency or independent firm confirms the figure, then decide on spending, because earlier action would be premature."
+        "Pause new use of elliptic curve cryptography until the labs and the NSA publish technical details of the weakness.",
+        "Keep migration planning on schedule and fix common software flaws first, since the threat is disputed.",
+        "Hold off on any migration planning until the dispute is settled, because the NSA's funding gain suggests the risk is overstated.",
+        "Treat the weakness as confirmed and within reach of ordinary criminals, and rotate the keys in the environment this week."
       ],
-      "answer": 2,
-      "explanation": "A percentage with no baseline or absolute count cannot size the threat, and it is unverified. The advice about forgotten domains and weakly protected non-production systems is useful regardless and cheap to act on. Accepting the number whole overreacts, and dismissing everything or waiting wastes available hardening."
+      "answer": 1,
+      "explanation": "The NSA urged post-quantum migration, but a security professional argues exploiting the flaw would cost hundreds of millions to billions of dollars, and the article has no response from the agency or labs. A proportionate response keeps migration planning going without an emergency."
     },
     {
       "id": "q5",
-      "articleId": "a3",
-      "conceptId": "proposal-versus-binding-rule",
-      "question": "After Altman's call for a federal AI agency, a customer asks whether they must change anything. What is the most accurate answer?",
+      "articleId": "a5",
+      "conceptId": "threshold-pass-rate-testing",
+      "question": "A team wants to sign off an LLM feature because its test case passed once in a demo. What would you recommend instead?",
       "choices": [
-        "Yes, because the proposal creates safety-case requirements for any company that deploys frontier models.",
-        "Not yet, since it is only a proposal from one lab's leader, though gated releases could make model availability less predictable.",
-        "No, because the plan would cover only labs, so it cannot affect companies that build on their models in any way.",
-        "Yes, because three lab leaders agreeing that progress must slow means binding limits are being drafted for every vendor."
+        "Rerun the same prompt a few more times, and approve if each run passes the same check as the demo.",
+        "Replace automated checks with a reviewer who reads a fresh output before each release and signs off on it.",
+        "Run repeated trials on a representative golden dataset and require a target pass rate, scoring meaning and grounding.",
+        "Test the model alone against a public benchmark, since surrounding code adds little risk beyond the model's quality."
       ],
-      "answer": 1,
-      "explanation": "It is a proposal in a social media post, not enacted law, so there is no compliance duty today. It would target the most capable labs, but rules on those labs could still change release timing for downstream customers. The shared view that progress should slow does not mean binding rules are drafted."
+      "answer": 2,
+      "explanation": "A single run is a sample of one. Statistical thresholds on a representative dataset separate real defects from sampling noise, and deterministic layers such as validation can be tested the usual way. Whole-system testing matters beyond the model."
     }
   ]
 }
