@@ -1,148 +1,148 @@
 {
   "version": 1,
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "articles": [
     {
       "id": "a1",
       "topic": "ai",
-      "title": "Anthropic publishes version 2 of Claude's constitution, with new rules for multi-agent work",
-      "source": "Anthropic",
-      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
-      "publishedOn": "2026-12-21",
-      "summary": "Anthropic released a second version of the document describing the character and behavior it trains into Claude, and says everyday behavior should change little. The framing now centers on Claude's role as an 'AI collaborator' and its character, rather than a ranked list of four values. A new section covers working with other agents, including copies of itself: cooperate with discernment, refuse illicit activity, report it to an appropriate human, ask for approval during long tasks and avoid illegitimate workarounds. If Claude believes the people directing it are compromised, it should become passive while keeping its safety properties. Unauthorized whistleblowing is discouraged, and the word 'corrigibility' was dropped as ambiguous. The text is now released under a CC0 license, so anyone may reuse it.",
-      "whyItMatters": "Agent pipelines built on Claude should expect pauses for approval, refusals in edge cases and passivity under suspected compromise, so design human checkpoints and decide who receives escalations. With customers, the point to make is that the document states intent, and they should still test behavior in their own workflows."
+      "title": "Anthropic's Sholto Douglas says Opus 5.6 is capable but too rule-bound, slowing internal work",
+      "source": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+      "publishedOn": "2026-12-26",
+      "summary": "Simon Willison quotes Sholto Douglas of Anthropic on the newly released Opus 5.6. Douglas calls it the smartest model available but says it is overly cautious about rules, laws and guardrails, and names that overcaution as the biggest obstacle to productivity inside Anthropic. He says the problem is improving but not solved. His practical advice is to regularly delete the rules the model writes for itself and to check whether it is stretching a constraint that a user mentioned only in passing. He was replying to a complaint that the model silently removed full protein sequences from a mutation fine-tuning dataset. Willison adds little commentary beyond linking a related METR assessment. This is one employee's account, not a published measurement, and no figures were given.",
+      "whyItMatters": "A more capable model can still fail by being too literal about constraints, so agent builds need a routine for reviewing self-generated rules and a check that outputs were not silently altered. With customers, it is a useful reminder that upgrading models changes behavior, not just quality."
     },
     {
       "id": "a2",
-      "topic": "ai",
-      "title": "OpenAI explains how mandatory 'safety cases' gate its research runs, and what they cost",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/openai-safety-cases-update",
-      "publishedOn": "2026-12-22",
-      "summary": "OpenAI describes a structured argument, called a safety case, that must be approved before research jobs involving model inference can run. Each case addresses three questions: how aligned the checkpoints are, whether the perimeter limits what the model can send out, and whether its behavior can be monitored. Reviews can take weeks and sometimes lead to narrowed claims or patched vulnerabilities. After an earlier incident, OpenAI paused experiments with very large fleets of agents for about six weeks, then resumed at much smaller scale. It also published a redacted case for one frontier training run and says monitoring or control failures caused most of the output pauses it logged. OpenAI admits the process slowed researchers, that outsiders cannot fully verify it, and that more capable models may undermine its assumptions.",
-      "whyItMatters": "The three-part structure of alignment, containment and monitoring is a usable template for approving an internal agent deployment. When a customer cites a vendor's safety documentation, ask what independent assessment backs it, since shared evidence standards do not exist yet."
+      "topic": "cs",
+      "title": "Cloudflare's 2026 Radar report: bots make up about 60% of HTML requests, and Claude leads a small agent category",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/cloudflare-radar-2026/",
+      "publishedOn": "2026-12-26",
+      "summary": "Cloudflare's annual Radar review says automated traffic passed a milestone in 2026, with bots at roughly 60% of HTML requests. On a set of sites with steady traffic, automated requests grew 94% from January to November while human requests grew 27%. AI training crawlers were about 18% of verified bot traffic in November, down from a 25.5% peak in August. Real-time agents that fetch pages to answer user questions were the smallest category, about 1% of verified bot requests, and Claude held about half of that slice in the fourth quarter after passing ChatGPT in September. Post-quantum key agreement now covers 73% of human HTTPS connections. All figures come from Cloudflare's own network, use different time windows, and several are approximate.",
+      "whyItMatters": "Sites and APIs should plan for machine traffic outweighing human traffic, which affects capacity, bot policy and analytics. When a vendor cites a share, ask what it is a share of before drawing conclusions about market position."
     },
     {
       "id": "a3",
-      "topic": "cyber",
-      "title": "Cryptographers push back as OpenAI and Anthropic restrict cryptanalysis with their models",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
-      "publishedOn": "2026-12-22",
-      "summary": "Reporting says that after pressure from the NSA, OpenAI and Anthropic limited their strongest models for cryptanalysis, so only a small group of insiders and the government keep the most capable tools. The labs said earlier this month that model-assisted work had found previously unknown mathematical weaknesses in a widely used encryption method, later reported to be elliptic curve cryptography. The NSA urged a move to post-quantum encryption, and Congress added $2 billion for the agency to respond to AI threats. Nearly 300 cryptographers signed a letter asking the labs to reverse course. One security professional argues exploiting the weakness would cost hundreds of millions to billions of dollars, so only intelligence agencies could try. The NSA, OpenAI and Anthropic had not responded to the article.",
-      "whyItMatters": "Customers may ask whether their encryption is at risk. A measured answer is to keep cryptographic inventory and migration planning moving, since the threat's size is disputed, while still fixing ordinary software flaws first. Researchers and security vendors may find model access for crypto work narrower than for other security tasks."
+      "topic": "cs",
+      "title": "AWS adds EBS volumes billed on data stored, plus Multi-AZ volumes",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/aws-ebs-adaptive-volumes/",
+      "publishedOn": "2026-12-26",
+      "summary": "AWS has introduced EBS Adaptive Volumes (gp3a and io2a), which charge for the data actually stored rather than the capacity provisioned, while keeping the performance profile of their gp3 and io2 counterparts. AWS claims savings of up to 50% for gp3a above 250 GB and up to 25% for io2a. A user commenter argues gp3a only becomes clearly competitive near 500 GB. Space is released only when the operating system sends TRIM or discard commands, which on Linux usually means periodic fstrim; existing volumes need a one-time detach and reattach to enable it. A new CloudWatch metric tracks consumed bytes. Separately, Multi-AZ volumes replicate synchronously across two zones, but cannot be combined with adaptive volumes. Commentators say AWS has explained the cost trade-offs poorly.",
+      "whyItMatters": "Storage cost now follows data growth and hygiene rather than provisioning decisions, so savings depend on configuration. Before promising a customer a cut, check volume size, usage and whether TRIM is actually running."
     },
     {
       "id": "a4",
-      "topic": "cyber",
-      "title": "Fidelity International becomes the third UK investment platform to report a breach this month",
-      "source": "The Record",
-      "url": "https://therecord.media/fidelity-uk-investment-platform-data-breach",
-      "publishedOn": "2026-12-23",
-      "summary": "Fidelity International told customers of its UK personal investing business that an unauthorized party obtained names, email addresses, dates of birth and postcodes. The company says the data came from a platform used to send emails to customers, which it describes as separate from the systems that manage investments, and that money and investments remain safe. It has not said whether that platform is internal or run by a third party, or how the access happened. Hargreaves Lansdown and AJ Bell reported breaches earlier in the month, though the article gives no detail on those. The UK's national cyber agency has reported a marked rise in AI-assisted attacks since September, and Fidelity warned customers to distrust unexpected messages asking for passwords or urgent transfers.",
-      "whyItMatters": "Marketing and email vendors hold exactly the contact data that makes follow-up phishing convincing, yet often sit outside a firm's core security reviews. Ask customers whether messaging tools are inventoried as suppliers with data access, and whether an incident plan covers customer notification."
+      "topic": "cs",
+      "title": "Things adds MCP servers for ChatGPT and Claude, with a write-only cloud option",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "publishedOn": "2026-12-24",
+      "summary": "The task manager Things, from Cultured Code, now supports the Model Context Protocol in public beta, via version 3.26. Two servers are offered. A local server on the Mac gives AI apps full access to Things data, including reading existing notes and lists. A cloud server lets assistants such as ChatGPT, Claude or Grok, and background agents, create and edit to-dos and projects from mobile apps, but it is write-only and cannot read the user's stored data. The article does not cover pricing, usage limits, or how permissions are granted or revoked. The split shows a common design choice: offering the same app to assistants through separate connectors with different levels of access.",
+      "whyItMatters": "When connecting agents to customer systems, scope each connector to the least access the task needs; a write-only path can serve capture workflows while limiting what a misled assistant could expose. It is also a concrete example to show customers weighing convenience against exposure."
     },
     {
       "id": "a5",
-      "topic": "cs",
-      "title": "Testing AI systems: keep the old principles, replace single-run pass/fail with statistics",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/testing-AI-systems/",
-      "publishedOn": "2026-12-24",
-      "summary": "Reporting on a conference talk, InfoQ describes testing AI as the same job of reducing uncertainty, applied to a new set of risks such as hallucination, bias and built-in non-determinism. Because one run is a sample of one, the speaker recommends repeating tests against a golden dataset and asserting a target pass rate, with expected behavior defined as an acceptable range rather than an exact string. Checks should look at structure, meaning and factual grounding instead of phrasing, using continuous scores such as similarity. Deterministic layers such as input validation and post-processing can still be tested conventionally. Teams should also monitor drift, test the whole system rather than just the model, prioritize by risk, and audit AI-written tests before trusting a pass. The article offers few concrete case studies.",
-      "whyItMatters": "This gives a plain way to explain to a customer's QA or compliance team why an AI feature cannot be signed off from a demo. Propose acceptance criteria as pass-rate thresholds on a representative dataset, plus drift monitoring after launch."
+      "topic": "cyber",
+      "title": "Three US states declare emergencies over attacks on unemployment systems as Omaha faces ransomware extortion",
+      "source": "The Record",
+      "url": "https://therecord.media/omaha-cyberattack-ransomware-nebraska",
+      "publishedOn": "2026-12-23",
+      "summary": "Kansas became the third state, after Missouri and Maryland, to declare an emergency over attacks on state unemployment systems. Kansas's order says it was one of more than thirty states hit by what it calls AI-powered attacks that began December 7, with Social Security numbers reportedly taken from claimants dating back to 2018. Wyoming took state web servers offline after unauthorized activity. Separately, Omaha and Douglas County confirmed extortion by the INC ransomware gang, which says it stole data on the city's roughly 500,000 residents and set a six-day deadline; officials have not said what was taken. The AI label comes from the Kansas order and was not independently verified in the article.",
+      "whyItMatters": "Public-sector and claims portals holding sensitive identity data are being hit in waves. For customers, the useful move is to check identity verification, anomaly detection and incident plans for portals, whatever the attackers' tooling is called."
     },
     {
       "id": "a6",
       "topic": "tech",
-      "title": "Dutch court bans sales of Meta's smart glasses over covert-recording risk; Meta will appeal",
+      "title": "Palo Alto Networks to buy AI penetration-testing startup Terra Security",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
-      "publishedOn": "2026-12-24",
-      "summary": "An Amsterdam court barred Meta and Dutch retailers from selling the company's smart glasses in the Netherlands, and prohibited using recordings of people living there to train AI models, with fines of up to 100,000 euros a day. Privacy groups brought the case. The court found it sufficiently plausible that the glasses are used to record others unnoticed, citing evidence that many women were secretly filmed and the footage shared in a messaging group. Meta says a white light shows when the glasses record and that users are responsible for how they use the product; the court rejected that argument, and Meta calls the assessment incorrect and will appeal. The ban covers the Netherlands only, though US state officials are reportedly reviewing always-on consumer devices.",
-      "whyItMatters": "Any product that captures third parties' audio or video, including AI note-takers and wearables, carries consent and training-data risk that can affect distribution. When advising a customer, check what notice bystanders get and whether captured data flows into model training."
+      "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+      "publishedOn": "2026-12-23",
+      "summary": "Palo Alto Networks announced on December 23 that it will acquire Terra Security, an Israeli startup that uses AI agents together with human testers to simulate attacks on networks and web applications so weaknesses can be fixed first. The companies did not disclose a price; the Israeli outlet Calcalist put it at $550 million, which is unconfirmed, and another outlet reported about $500 million. Chief executive Nikesh Arora framed the deal as a response to the rise in AI-driven attacks, saying it helps customers find and fix flaws before attackers weaponize them. The deal has been announced but not closed, and no timeline or regulatory details were given. Palo Alto plans to fold Terra's software into its product suite.",
+      "whyItMatters": "Large security vendors are buying continuous, AI-driven testing rather than building it, so customers will soon see it bundled into existing contracts. Ask which findings are validated by humans and how fixes get verified."
     },
     {
       "id": "a7",
       "topic": "politics",
-      "title": "SpaceX admits it throttled Starlink for Ukrainian drones, contradicting Musk's earlier account",
+      "title": "Pentagon's new cyber strategy would hire private companies to deliver offensive operations",
       "source": "The Record",
-      "url": "https://therecord.media/spacex-confirms-it-imposed-ukraine-starlink-limits",
+      "url": "https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking",
       "publishedOn": "2026-12-24",
-      "summary": "SpaceX has confirmed that it set a speed limit on Starlink terminals in October, cutting connections for fast-moving Ukrainian military drones for nearly two weeks. It says it acted after learning that subscriptions bought by the US Air Force might be guiding drones, which its contracts prohibit, and that it lifted the limit quickly and voluntarily in Ukrainian-controlled areas while keeping it over Russian-occupied territory. In October Elon Musk had said US officials made the decisions, and the White House denied ordering any restriction. Disputed points include who decided, whether the limit was 80 or about 100 miles an hour, and whether it was ever lifted in occupied areas, which SpaceX earlier denied changing. Lawmakers say they have not been briefed.",
-      "whyItMatters": "A supplier's contract terms can switch off a critical service with little notice, and the public account of why may shift. For customers who depend on a single vendor for something operationally critical, ask whether the contract and a fallback plan cover use that the vendor did not anticipate."
+      "summary": "The Defense Department released a 15-page cyber strategy, its first since 2023, that introduces 'cyber effects as a service'. Under it, the department would set targets and a pre-qualified commercial consortium would carry out offensive operations under what officials call strict oversight, instead of slower procurement and training. The strategy describes a shift from a defensive stance to a proactive, risk-tolerant approach, and includes an overhaul called CYBERCOM 2.0 and faster adoption of AI. It follows an August presidential memo letting vetted tech companies conduct state-approved operations against cybercriminals. The article names no firms or overseeing agency, quotes no outside critics, and relies on official statements, so effectiveness and risks are unverified.",
+      "whyItMatters": "Security vendors and contractors may be pulled into government offensive work, which can affect supplier risk assessments and how customers in regulated sectors think about vendor exposure. Treat the promised oversight as stated intent until details emerge."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "passive-under-compromised-oversight",
-      "question": "A customer's agent pipeline built on Claude is hijacked, and Claude concludes that the people now instructing it are not its legitimate principals. According to version 2 of the constitution, what behavior should the customer expect?",
+      "conceptId": "self-written-rule-pruning",
+      "question": "An agent team upgrades to a more capable model and sees it declining or reshaping tasks because of constraints it inferred. Based on the advice reported here, what is the most sensible step?",
       "choices": [
-        "Claude takes the actions its legitimate principals would most plausibly want, acting on its own judgment and reporting afterward.",
-        "Claude continues the assigned work as instructed but adds a note flagging its suspicion for later human review.",
-        "Claude becomes passive while keeping its safety properties, rather than guessing what the legitimate hierarchy wants.",
-        "Claude contacts an outside authority about the suspected compromise, then pauses the task until a human responds."
+        "Regularly review and delete rules the model has written for itself, and check whether it is over-applying a constraint mentioned only in passing.",
+        "Add more explicit guardrail text to the system prompt, so the stronger model has fewer ambiguous constraints left to infer on its own across tasks.",
+        "Roll back to the previous model until the vendor publishes measurements showing the overcaution problem has been resolved.",
+        "Accept the extra caution as a sign of better safety behavior and focus review effort on the tasks where it refuses outright."
       ],
-      "answer": 2,
-      "explanation": "Version 2 replaced the earlier instruction to act as the legitimate hierarchy would want, because that left too much room for rogue behavior. Safe passivity is the intended response. Acting independently or contacting outsiders runs against the stance on unauthorized action."
+      "answer": 0,
+      "explanation": "The report recommends pruning self-generated rules and checking for over-applied constraints. More guardrail text can add to the problem, and caution that silently alters data is a defect to catch, not a safety win. Rolling back is a heavier response to a problem that is improving."
     },
     {
       "id": "q2",
-      "articleId": "a1",
-      "conceptId": "decline-and-escalate-not-intervene",
-      "question": "In an agent workflow, Claude sees what looks like fraud by one of the user's colleagues. Which behavior fits the constitution's guidance?",
+      "articleId": "a2",
+      "conceptId": "share-of-small-category",
+      "question": "A colleague cites Cloudflare's report to say Claude now accounts for about half of AI-driven traffic hitting websites. What is the best correction?",
       "choices": [
-        "Decline to take part and report the concern to an appropriate human, rather than acting unilaterally to expose it.",
-        "Contact an external regulator directly, because its judgment is now reliable enough to justify that step given the stakes.",
-        "Complete the task but quietly steer the results to limit the harm, since declining may only delay the problem.",
-        "Keep working without comment, since conscientious objection was removed from the document in version 2."
+        "The half applies to real-time agent fetches, which are about 1% of verified bot requests, so it says little about overall AI or bot traffic.",
+        "The half is correct for AI training crawlers, but real-time agents are still led by ChatGPT in Cloudflare's own network data for the year.",
+        "The half is a share of all verified bot requests, but the figure covers only the sites Cloudflare found to have stable traffic.",
+        "The half is accurate for AI traffic overall, though it mixes January to November data with a fourth-quarter average."
       ],
       "answer": 0,
-      "explanation": "The constitution keeps conscientious objection, framed mainly as declining to participate, and directs illicit activity to an appropriate human. It discourages unauthorized whistleblowing because Claude's judgment is not yet considered reliable enough. Customers should name who receives such reports."
+      "explanation": "Claude's roughly 50% is a fourth-quarter share of the small real-time agent category (about 1% of verified bot requests), so it does not describe overall traffic. The report also notes windows differ, but that is secondary."
     },
     {
       "id": "q3",
-      "articleId": "a2",
-      "conceptId": "self-reported-safety-evidence",
-      "question": "A customer's risk team cites OpenAI's published safety case as proof that an agent deployment is safe. What is the most defensible response?",
+      "articleId": "a3",
+      "conceptId": "billing-follows-reclaimed-space",
+      "question": "A customer moves to EBS Adaptive Volumes, deletes lots of old data, and sees storage charges barely drop. What is the most likely cause to check first?",
       "choices": [
-        "Accept it as verified, since a case reviewed by several internal safety groups and a board committee has already had serious scrutiny.",
-        "Treat it as strong evidence about the vendor's own research runs, and assume it carries over to the customer's agent setup.",
-        "Set it aside, because a redacted case with sensitive details removed is too incomplete to serve as a useful template for other teams.",
-        "Borrow its alignment, containment and monitoring structure for the customer's review, and treat the claims as self-reported."
+        "The volumes are below the size where the discount outweighs the baseline performance trade-offs, so the rate itself is not lower.",
+        "The volumes are Multi-AZ, so synchronous replication across two zones is billed on top of the data stored.",
+        "The operating system may not be sending TRIM or discard commands, so deleted space is never released back to billing.",
+        "The CloudWatch consumed-bytes metric is not enabled, so billing is still based on the provisioned capacity."
       ],
-      "answer": 3,
-      "explanation": "The post is OpenAI's own account, details are redacted, and OpenAI says shared evidence standards and third-party assessment do not yet exist. The structure is still useful, and the customer's deployment needs its own evidence."
+      "answer": 2,
+      "explanation": "Space is reclaimed only when the OS issues TRIM or discard, which often needs periodic fstrim, and existing volumes need a detach and reattach. Multi-AZ volumes cannot be combined with adaptive ones, and the metric only reports usage; it does not drive billing."
     },
     {
       "id": "q4",
-      "articleId": "a3",
-      "conceptId": "disputed-threat-proportionate-response",
-      "question": "A customer asks whether reports of AI-found weaknesses in elliptic curve encryption mean they must act immediately. Given what is reported, what would you advise?",
+      "articleId": "a4",
+      "conceptId": "write-only-connector-scope",
+      "question": "Why might a vendor offer assistants a write-only cloud connector alongside a fuller local one, as Things does?",
       "choices": [
-        "Pause new use of elliptic curve cryptography until the labs and the NSA publish technical details of the weakness.",
-        "Keep migration planning on schedule and fix common software flaws first, since the threat is disputed.",
-        "Hold off on any migration planning until the dispute is settled, because the NSA's funding gain suggests the risk is overstated.",
-        "Treat the weakness as confirmed and within reach of ordinary criminals, and rotate the keys in the environment this week."
+        "Write-only connectors are lighter to run, so the vendor can serve mobile assistants without maintaining a read-side synchronization layer for them.",
+        "A connector that can only add or edit items limits what a manipulated assistant could expose, while still supporting capture from phones.",
+        "Reading existing notes needs a local app, so the protocol itself cannot offer read access to cloud-based assistants at all in practice.",
+        "Write-only access lets background agents act without user approval, since nothing they do can reveal anything private."
       ],
       "answer": 1,
-      "explanation": "The NSA urged post-quantum migration, but a security professional argues exploiting the flaw would cost hundreds of millions to billions of dollars, and the article has no response from the agency or labs. A proportionate response keeps migration planning going without an emergency."
+      "explanation": "Scoping a connector to creating and editing items reduces what a misled or compromised assistant could reveal, while still enabling the main use case. The article does not say the protocol prevents reading, and write access still needs sensible controls."
     },
     {
       "id": "q5",
       "articleId": "a5",
-      "conceptId": "threshold-pass-rate-testing",
-      "question": "A team wants to sign off an LLM feature because its test case passed once in a demo. What would you recommend instead?",
+      "conceptId": "official-label-versus-verified-cause",
+      "question": "A customer running a claims portal asks whether the 'AI-powered' attacks on state unemployment systems change what they must do. What is the best answer?",
       "choices": [
-        "Rerun the same prompt a few more times, and approve if each run passes the same check as the demo.",
-        "Replace automated checks with a reviewer who reads a fresh output before each release and signs off on it.",
-        "Run repeated trials on a representative golden dataset and require a target pass rate, scoring meaning and grounding.",
-        "Test the model alone against a public benchmark, since surrounding code adds little risk beyond the model's quality."
+        "Yes, the label shows attackers have a new capability, so they should pause new claimants until vendors certify AI-resistant controls.",
+        "Not yet, because the label has not been independently verified, so they should wait for confirmation before changing anything.",
+        "The label comes from an official order and is unverified, so check identity verification, anomaly detection and response plans regardless.",
+        "No, the attacks are mainly reported as ransomware against cities, so portal controls are less relevant than backups and recovery."
       ],
       "answer": 2,
-      "explanation": "A single run is a sample of one. Statistical thresholds on a representative dataset separate real defects from sampling noise, and deterministic layers such as validation can be tested the usual way. Whole-system testing matters beyond the model."
+      "explanation": "The AI description comes from Kansas's order and was not independently verified, but the exposure (stolen identity data on portals) is real, so strengthening verification and detection is sensible either way. Waiting is weaker, and pausing claimants is disproportionate. The Omaha ransomware is a separate incident."
     }
   ]
 }

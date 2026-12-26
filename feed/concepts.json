@@ -129,5 +129,10 @@
   "decline-and-escalate-not-intervene",
   "self-reported-safety-evidence",
   "disputed-threat-proportionate-response",
-  "threshold-pass-rate-testing"
+  "threshold-pass-rate-testing",
+  "self-written-rule-pruning",
+  "share-of-small-category",
+  "billing-follows-reclaimed-space",
+  "write-only-connector-scope",
+  "official-label-versus-verified-cause"
 ]
