@@ -134,5 +134,10 @@
   "share-of-small-category",
   "billing-follows-reclaimed-space",
   "write-only-connector-scope",
-  "official-label-versus-verified-cause"
+  "official-label-versus-verified-cause",
+  "folklore-versus-controlled-test",
+  "multi-turn-pressure-testing",
+  "placement-as-configuration",
+  "local-agent-footprint-audit",
+  "secondhand-report-scope"
 ]
