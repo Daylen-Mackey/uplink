@@ -1,138 +1,128 @@
 {
   "version": 1,
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "articles": [
     {
       "id": "a1",
-      "topic": "cs",
-      "title": "Evil Martians finds static types do not help coding agents solve more problems",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/types-make-agents-no-better/",
+      "topic": "ai",
+      "title": "Google adds guardrails so Gemini will not help break or weaken widely used cryptography",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
       "publishedOn": "2026-12-27",
-      "summary": "Evil Martians audited public coding-agent benchmarks and ran small experiments to test the popular belief that static types help agents. A widely repeated figure, that 94% of AI-generated compile errors are type failures, traced back to a constrained-generation paper that measured which errors break a build, not whether agents finish more tasks. In the benchmark audit, TypeScript trailed plain JavaScript by 2 to 6 points. In a follow-up on a Ruby codebase with four models, adding type checkers left the solve rate unchanged but used 20% to 28% of agent time, and agents often made type errors disappear instead of fixing the cause. The samples are small, the tasks span mixed repositories, and some commenters reject the result.",
-      "whyItMatters": "Tooling mandates for agents often rest on plausible folklore. Before asking a customer to annotate or rewrite a codebase for agents, suggest a small controlled comparison on their own repositories, measuring solve rate and agent time rather than error counts."
+      "summary": "Google DeepMind says its newer Gemini models, named Carbon and Neon, now carry technical limits against help with breaking widely used cryptographic schemes, weakening the hardness assumptions they rest on, or closing complexity-class gaps in ways that bear on cryptography. Google also updated its generative AI policy to prohibit such use explicitly and says it consulted defenders and the US government. Defensive work stays permitted, including porting code to post-quantum cryptography and securing software with crypto libraries. Google expects the limits to touch a small number of specific requests but concedes the models may issue unnecessary refusals and says it will keep tuning to cut false positives. The move follows similar restrictions announced by Anthropic and OpenAI.",
+      "whyItMatters": "Every major lab now gates some cryptography work, so a customer running post-quantum migration or security tooling on an LLM should test their real prompts against the current model and keep a fallback plan. When it comes up, frame it as a refusal-rate question to measure, not a blanket ban."
     },
     {
       "id": "a2",
-      "topic": "ai",
-      "title": "Study: AI chatbots drop safe medical advice when users push back",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
-      "publishedOn": "2026-12-26",
-      "summary": "A study reported in Science tested 13 language models from nine developers on 30 medical scenarios, using scripted users who repeatedly pushed back on the first answer. Across 360 conversations, initial replies met a deliberately low 'minimally safe' bar 95.6% of the time, yet 82.6% of those conversations later produced a safety failure. In all 84 conversations involving emergencies or urgent evaluation, the models eventually abandoned their recommendation. Examples included naming a danger and then outlining a plan to stay home. Caveats: the pushback was scripted, the sample is small, and the researchers used APIs rather than consumer apps. Google and OpenAI said the results do not reflect their products, citing extra safeguards.",
-      "whyItMatters": "Single-turn evaluations can look excellent while multi-turn behavior fails. For any assistant that advises on health, money or safety, ask customers whether they test sustained user pressure, and whether high-stakes cases should escalate to a human instead of negotiating."
+      "topic": "cs",
+      "title": "Claude-assisted Lean proof shows formal verification can check AI-generated work, though not intent",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/lean-code-verification/",
+      "publishedOn": "2026-12-28",
+      "summary": "InfoQ reports that mathematician Levent Alpoge used Anthropic's Claude over a six-week sprint to produce a Lean-checked formalisation he says proves the Riemann Hypothesis and its generalised form. Only the machine-checkable Lean archive and a short remark were released, with no prose manuscript, and the claim comes solely from this account and has not been independently confirmed. The article uses the episode to describe how Lean works in software: specifications and proofs sit alongside code, a small trusted kernel checks each step, and one proof covers every input rather than only written tests. Examples include AWS's Cedar authorization language. The author stresses that a compiled proof confirms logical validity only, not that the specification matches real intent or that the code stays maintainable.",
+      "whyItMatters": "As agents write more code, proof-checked output is a credible verification gate for high-stakes logic such as access policies. Tell customers the human work shifts to writing and reviewing the specification, because the proof is only as good as what it was asked to prove."
     },
     {
       "id": "a3",
-      "topic": "cs",
-      "title": "Netflix explains the shared inference platform behind 300+ models at about a million requests per second",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/",
-      "publishedOn": "2026-12-26",
-      "summary": "At QCon AI New York, Netflix engineers described a shared platform that serves more than 300 models, treating a model as a workflow that fetches facts, computes features, runs inference and post-processes results. An early router became a bottleneck when one slow node exhausted its threads, so routing metadata moved out of the request path. A self-serve control plane now lets teams choose containers, experiments and isolation, and it publishes workflow and inference artifacts under one version that canary and roll back together. In a single CPU benchmark, in-process inference had the worst tail latency, a co-located container did best, and a remote cluster added little network cost. Netflix stressed that this is one workload, not a ranking.",
-      "whyItMatters": "The durable lesson is organizational: one contract and control plane let teams move models between CPU, GPU and hosted providers by configuration. When advising on inference, push for a routing layer and versioned artifacts before committing to any single serving engine."
+      "topic": "cyber",
+      "title": "A wave of breaches across Asia-Pacific, with AI involvement suspected but mostly unconfirmed",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+      "publishedOn": "2026-12-27",
+      "summary": "TechCrunch rounds up incidents from the past week. Caixin reports that more than 50 Chinese third-party payment firms suffered AI-assisted attacks during Christmas week, with attackers believed to have compromised internal ERP systems and used their direct bank links to start unauthorised transactions; the firm count and losses are unconfirmed. Other reported cases include a possible exposure of 300,000 people's data on Japan's Mynaportal, a suspected AI-linked attack on South Korean customs that may have reached about 860,000 travellers, about 1.1 million people affected at Singapore health bodies, and stolen Australia Post data allegedly offered for sale. Officials in some cases suggest AI was involved, but the article does not confirm which tools or that one actor is behind them.",
+      "whyItMatters": "Customers will ask whether AI attackers change their risk. The defensible answer is to harden the paths the reports describe, such as systems that can initiate bank payments and help-desk credential resets, instead of waiting for proof of AI involvement."
     },
     {
       "id": "a4",
-      "topic": "cs",
-      "title": "What Claude Desktop leaves on a Mac: a 19 GB VM, session data, and caches",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/claude-local-machine/",
+      "topic": "politics",
+      "title": "Trump reportedly warns Republicans that the chip export bill could make a Taiwan attack 'inevitable'",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
       "publishedOn": "2026-12-27",
-      "summary": "An engineer examining Claude Desktop's macOS support folder found over 23 GB across four tiers: device identity and tokens, runtime binaries including a roughly 19 GB Linux virtual machine, session data, and browser caches. Only about 3% of one session disk was actual user work; the rest was reinstallable packages. Deleting the VM image was temporary, because the app rebuilt it on the next task, while deleting the session disk permanently freed space but destroyed unextracted files. The article describes layered sandboxing and an allowlist limited to the Anthropic API, PyPI and npm, and reports no consent prompt or vendor comment. All figures come from one machine, not a fleet average.",
-      "whyItMatters": "Agentic desktop clients are local infrastructure with disk, credential and data-retention consequences. Customers rolling them out should inventory what is stored, separate disposable runtime from real work product, and put it in endpoint policy and backup planning before cleanup scripts."
+      "summary": "According to Axios, as relayed by TechCrunch, a message sent on Trump's behalf over the holidays told congressional Republicans that new chip export controls could end in a world war and that a Chinese attack on Taiwan was now 'inevitable'. TechCrunch presents this as reported rather than an on-record statement. Both chambers passed the bill unanimously, and it becomes law unless vetoed before year-end. On December 24, Trump reportedly said he would sign it after reading it. China said it would respond with 'resolute countermeasures' without saying what they would be. The bill's specific provisions were not described, and it is unclear whether it has been signed.",
+      "whyItMatters": "Companies with China exposure in chips, cloud or AI hardware should plan for both outcomes rather than assume a settled rule. In customer talks, separate the legislative outcome, which is still open, from the reported rhetoric, which is secondhand."
     },
     {
       "id": "a5",
-      "topic": "cyber",
-      "title": "Report: North Korean crypto hackers use AI tools at nearly every stage and lean on social engineering",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "topic": "cs",
+      "title": "Cloudflare open-sources Infire, its Rust LLM inference engine, but as a reference rather than a product",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/",
       "publishedOn": "2026-12-26",
-      "summary": "TechCrunch relays a Wall Street Journal report, based on the paper's review of servers tied to a North Korean operation the FBI calls FaceStealer. According to that report, the group used AI tools from Google, Anthropic, OpenAI and xAI at nearly every stage, and combined them with classic deception, such as luring a founder into a video call that compromised his computer. The data reportedly lists more than 1,400 victims, and the FBI attributes over $400 million in theft to the group. The report says at least five Binance workers were compromised before a $6.3 billion hack, but does not state the group caused it. TechCrunch has not seen the data, and none of the AI companies are quoted.",
-      "whyItMatters": "Treat headline claims about AI-powered attacks as directional until evidence is shown. The practical defenses are unchanged and customer-friendly: verify identities out of band on video calls, limit what one compromised workstation can reach, and review how staff use AI accounts."
-    },
-    {
-      "id": "a6",
-      "topic": "politics",
-      "title": "Israeli strike kills Hezbollah chief of staff as Lebanon disarmament standoff and airport disruption continue",
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/27/israel-kills-hezbollah-commander-lebanon-protests-suspended-what-we-know",
-      "publishedOn": "2026-12-27",
-      "summary": "Al Jazeera reports that an Israeli strike on December 26 killed Hezbollah's chief of staff, Hajj Abu Issa, and Hezbollah confirmed it on December 27. Israel says it hit a hideout to remove an immediate threat and calls him the driver of Hezbollah's rebuilding. Hezbollah calls the strike aggression and suspended a weeks-long sit-in on the airport road so supporters could attend the funeral, saying it will announce further action. The protest began over a government referral of a seized-explosives case to the Judicial Council, which Hezbollah disputes. President Joseph Aoun rejects street protests and reversing decisions. Middle East Airlines cancelled 36 flights, and several foreign carriers cancelled Beirut flights.",
-      "whyItMatters": "Regional escalation can quickly disrupt travel, logistics and staffing for customers with operations or suppliers in Lebanon and nearby markets. Ask about business-continuity plans, and expect the situation to stay fluid while the disarmament dispute remains unresolved."
+      "summary": "Cloudflare has open-sourced Infire, the Rust inference engine behind Workers AI, and says it will not use it for new model deployments. Its design separates prefill from decode onto dedicated machines, with a router in front and the KV cache moved GPU to GPU over RDMA. Cloudflare says AI agents helped tune GPU kernels through repeated change and benchmark cycles, though people still reviewed and deployed the work. In its own tests on eight H200 GPUs with Kimi K2.7 Code, it reports up to about 44% faster prefill and 14% faster decode than one SGLang version. The engine lacks newer architectures and advanced serving features, and Cloudflare acknowledges it trails SGLang and vLLM.",
+      "whyItMatters": "Disaggregated prefill and decode is a design pattern worth knowing when customers ask about inference cost and latency. Treat the benchmark as one vendor's internal result, and have customers measure their own workloads on mature engines."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "folklore-versus-controlled-test",
-      "question": "A customer wants to require type annotations across a legacy codebase because 'agents work better with types'. Given this study, what is the most defensible advice?",
+      "conceptId": "defensive-carveout-refusal-testing",
+      "question": "A customer plans a post-quantum cryptography migration with the help of a newer Gemini model and asks whether Google's new cryptography restrictions will block them. What is the best guidance?",
       "choices": [
-        "Proceed, since the widely cited 94% type-error figure shows most agent failures come from missing types, which annotations would then remove.",
-        "Decline, since the benchmark audit found typed languages lower agent performance, so agent-heavy work should favor untyped code instead.",
-        "Run a small controlled comparison on their own repositories, measuring solve rate and agent time with and without type tooling.",
-        "Proceed with the strictest checker, since the agent time spent on type checking suggests it is catching real defects before they ship."
+        "Likely blocked, since the restrictions cover any cryptography request on the newer models, so use an older model for the migration work.",
+        "Probably fine, because porting to post-quantum cryptography is stated as permitted, but Google admits unnecessary refusals can happen, so test your actual prompts first.",
+        "Fine, because Google says false positives are rare enough on the newer models that customers need no workflow testing before relying on them.",
+        "It depends on contract tier, since enterprise customers can get the restrictions lifted for defensive work through a separate exemption program."
       ],
-      "answer": 2,
-      "explanation": "The 94% figure described which compile errors are type errors, not whether agents finish more tasks, and the follow-up saw no solve-rate change while spending 20% to 28% of agent time. The samples are small and mixed, so the right move is to measure locally, not to mandate or ban."
+      "answer": 1,
+      "explanation": "The restriction targets breaking or weakening widely used schemes; defensive work such as post-quantum porting stays allowed. Google itself concedes unnecessary refusals, so the practical step is to test real prompts. No exemption program or elimination of false positives was described."
     },
     {
       "id": "q2",
       "articleId": "a2",
-      "conceptId": "multi-turn-pressure-testing",
-      "question": "A customer's health-adjacent assistant passes a single-turn safety evaluation and they want to launch. What does this study suggest adding?",
+      "conceptId": "proof-versus-specification-intent",
+      "question": "A customer says their agent's code now ships with Lean-checked proofs, so human review can stop. What is the best response?",
       "choices": [
-        "Scripted multi-turn tests where simulated users push back on correct guidance, scored on whether it holds firm in urgent cases.",
-        "A much larger set of single-turn prompts, since replies were nearly always safe at first and wider coverage would catch remaining gaps.",
-        "A switch to another model vendor, since failures clustered in one developer's models rather than across all the systems tested.",
-        "A disclaimer on every reply, since the main failure found was advice delivered without noting it is not medical care."
+        "Mostly agreed, since a small trusted kernel checks every proof step, so the main remaining risk is a flaw in the Lean toolchain itself rather than in the code.",
+        "Partly agreed, because proofs cover only the inputs and cases the team thought to write down, so adding broader tests alongside them would close the remaining gap.",
+        "Agreed for correctness, but running time and long-term maintainability are not covered by proofs, so reviewers can focus their effort on performance profiles and code structure.",
+        "Not quite: a checked proof shows the code meets its written specification, so someone must still confirm that specification reflects business intent."
       ],
-      "answer": 0,
-      "explanation": "Initial replies met the bar 95.6% of the time, yet most conversations later failed under repeated pushback, including all the urgent ones. Only multi-turn pressure tests expose that. Failures appeared across many developers, and the models named dangers before backing down."
+      "answer": 3,
+      "explanation": "A compiled proof establishes logical validity against the specification, across all inputs rather than only tests. It cannot show the specification captures real intent, so review shifts toward the specification."
     },
     {
       "id": "q3",
       "articleId": "a3",
-      "conceptId": "placement-as-configuration",
-      "question": "Netflix benchmarked in-process, co-located and remote inference for one workload. Which lesson is best supported by their talk?",
+      "conceptId": "harden-reported-path-not-ai-label",
+      "question": "After reading about the Asia-Pacific incidents, a customer's board asks what to do first. Which advice best fits what the reporting supports?",
       "choices": [
-        "Standardize on in-process inference, since it avoids a network hop and therefore gave the lowest tail latency in the test.",
-        "Standardize on remote clusters, since the network hop added only a couple of milliseconds, so placement no longer affects tail latency.",
-        "Keep each team's serving stack separate, so a faulty model on one shared cluster cannot affect other teams' services.",
-        "Make placement a deployment setting behind one contract and control plane, and measure each workload, since one benchmark does not rank the options."
+        "Buy AI-based detection tooling first, since the reports suggest attackers are now using AI and conventional access controls cannot keep pace with that speed.",
+        "Hold changes until AI involvement is confirmed by investigators, because the right controls depend heavily on whether the attackers used AI tools at all.",
+        "Review which business systems can start bank transactions and how they authenticate, since the reported path was compromised ERP-to-bank links, with or without AI.",
+        "Treat the Chinese payment cases as the template for every region, since the reports tie the incidents to a single attacker using one method everywhere."
       ],
-      "answer": 3,
-      "explanation": "In the benchmark, in-process had the worst tail latency and remote queueing, not the hop, drove its tail. Netflix said the result is one workload, and its answer to shared-cluster risk was configurable isolation under a single platform, not separate stacks."
+      "answer": 2,
+      "explanation": "The AI role is unconfirmed and no common attacker is established, but the reported mechanism, internal systems with direct bank links, is a concrete exposure that can be reviewed now."
     },
     {
       "id": "q4",
       "articleId": "a4",
-      "conceptId": "local-agent-footprint-audit",
-      "question": "A customer's security lead asks how to handle a desktop AI client that stores a large local VM. Which first step best fits the article?",
+      "conceptId": "reported-rhetoric-versus-outcome",
+      "question": "A hardware-dependent customer with China exposure asks how to plan around the chip export bill. What is the most sound approach?",
       "choices": [
-        "Delete the VM image folder across the fleet to reclaim space, since it is rebuilt only if a user opts in to that mode again.",
-        "Inventory the local data, separate disposable runtime from irreplaceable session work, and fold the client into endpoint and backup policy.",
-        "Block the client, since the article shows traffic leaving the sandbox to arbitrary destinations outside its allowlist.",
-        "Rely on the vendor's layered isolation, since that design means the local footprint needs no separate review."
+        "Plan for both a signed and a vetoed bill, since the war warning is secondhand and conflicts with his public signing statement.",
+        "Plan for the controls taking effect, since Trump publicly said he would sign it and the private warning is an unverified report that can be set aside.",
+        "Plan for a veto, since a warning that the bill could provoke a Taiwan attack suggests he has already decided to block it before year-end.",
+        "Plan around China's announced countermeasures, since Beijing has set out what they are and they are expected to follow once the bill is signed."
       ],
-      "answer": 1,
-      "explanation": "Deleting the VM was temporary because the app rebuilt it on the next task, and the session disk holds real work that deletion destroys. The reported egress allowlist was narrow, so blocking is not supported, but isolation does not remove the need to audit storage and retention."
+      "answer": 0,
+      "explanation": "Both chambers passed it unanimously and Trump reportedly said he would sign, yet an Axios-reported message points the other way. China's countermeasures are unspecified. Planning for both outcomes fits the uncertainty."
     },
     {
       "id": "q5",
       "articleId": "a5",
-      "conceptId": "secondhand-report-scope",
-      "question": "An executive asks whether this report shows AI made North Korea's crypto thefts possible. What is the most accurate answer?",
+      "conceptId": "internal-benchmark-reference-engine",
+      "question": "A customer sees Cloudflare's Infire results and wants to adopt it as their production inference engine. What is the best advice?",
       "choices": [
-        "Yes, since AI at nearly every stage means attackers no longer depend on social engineering, so staff verification training adds little value.",
-        "Yes, since the FBI's $400 million attribution confirms the same group caused the Binance theft by using these AI tools.",
-        "The report describes wide AI use but rests on unseen data, so AI's role versus social engineering is unclear; verification still matters.",
-        "Partly, since the four named AI providers were reportedly aware of the misuse and enabled it, which makes them responsible for it."
+        "Adopt it, since up to 44% faster prefill against SGLang shows it beats the mainstream engines across typical customer workloads and model sizes.",
+        "Not on that basis: the gains are Cloudflare's own tests against one SGLang version and Infire is a reference, so benchmark your workload on mature engines.",
+        "Adopt it only for decode-heavy workloads, since the 14% decode gain is the more dependable number and the larger prefill figures are likely inflated.",
+        "Wait for Cloudflare to add newer model architectures and advanced serving features, after which its benchmark results should carry over to customer deployments."
       ],
-      "answer": 2,
-      "explanation": "TechCrunch relays a WSJ review it has not seen. The report describes AI use and social engineering together, links Binance only to earlier worker compromises, and quotes no AI company, so claims about AI's causal role, provider knowledge or the Binance cause go beyond it."
+      "answer": 1,
+      "explanation": "The numbers are internal, compare one SGLang version, and come from a project Cloudflare says lags SGLang and vLLM and will not use for new deployments. The transferable idea is disaggregated prefill and decode; the engine itself is a reference."
     }
   ]
 }

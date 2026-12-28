@@ -139,5 +139,10 @@
   "multi-turn-pressure-testing",
   "placement-as-configuration",
   "local-agent-footprint-audit",
-  "secondhand-report-scope"
+  "secondhand-report-scope",
+  "defensive-carveout-refusal-testing",
+  "proof-versus-specification-intent",
+  "harden-reported-path-not-ai-label",
+  "reported-rhetoric-versus-outcome",
+  "internal-benchmark-reference-engine"
 ]

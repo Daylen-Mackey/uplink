@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "date": "2026-12-28",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "ai",
+      "title": "Google adds guardrails so Gemini will not help break or weaken widely used cryptography",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+      "publishedOn": "2026-12-27",
+      "summary": "Google DeepMind says its newer Gemini models, named Carbon and Neon, now carry technical limits against help with breaking widely used cryptographic schemes, weakening the hardness assumptions they rest on, or closing complexity-class gaps in ways that bear on cryptography. Google also updated its generative AI policy to prohibit such use explicitly and says it consulted defenders and the US government. Defensive work stays permitted, including porting code to post-quantum cryptography and securing software with crypto libraries. Google expects the limits to touch a small number of specific requests but concedes the models may issue unnecessary refusals and says it will keep tuning to cut false positives. The move follows similar restrictions announced by Anthropic and OpenAI.",
+      "whyItMatters": "Every major lab now gates some cryptography work, so a customer running post-quantum migration or security tooling on an LLM should test their real prompts against the current model and keep a fallback plan. When it comes up, frame it as a refusal-rate question to measure, not a blanket ban."
+    },
+    {
+      "id": "a2",
+      "topic": "cs",
+      "title": "Claude-assisted Lean proof shows formal verification can check AI-generated work, though not intent",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/lean-code-verification/",
+      "publishedOn": "2026-12-28",
+      "summary": "InfoQ reports that mathematician Levent Alpoge used Anthropic's Claude over a six-week sprint to produce a Lean-checked formalisation he says proves the Riemann Hypothesis and its generalised form. Only the machine-checkable Lean archive and a short remark were released, with no prose manuscript, and the claim comes solely from this account and has not been independently confirmed. The article uses the episode to describe how Lean works in software: specifications and proofs sit alongside code, a small trusted kernel checks each step, and one proof covers every input rather than only written tests. Examples include AWS's Cedar authorization language. The author stresses that a compiled proof confirms logical validity only, not that the specification matches real intent or that the code stays maintainable.",
+      "whyItMatters": "As agents write more code, proof-checked output is a credible verification gate for high-stakes logic such as access policies. Tell customers the human work shifts to writing and reviewing the specification, because the proof is only as good as what it was asked to prove."
+    },
+    {
+      "id": "a3",
+      "topic": "cyber",
+      "title": "A wave of breaches across Asia-Pacific, with AI involvement suspected but mostly unconfirmed",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+      "publishedOn": "2026-12-27",
+      "summary": "TechCrunch rounds up incidents from the past week. Caixin reports that more than 50 Chinese third-party payment firms suffered AI-assisted attacks during Christmas week, with attackers believed to have compromised internal ERP systems and used their direct bank links to start unauthorised transactions; the firm count and losses are unconfirmed. Other reported cases include a possible exposure of 300,000 people's data on Japan's Mynaportal, a suspected AI-linked attack on South Korean customs that may have reached about 860,000 travellers, about 1.1 million people affected at Singapore health bodies, and stolen Australia Post data allegedly offered for sale. Officials in some cases suggest AI was involved, but the article does not confirm which tools or that one actor is behind them.",
+      "whyItMatters": "Customers will ask whether AI attackers change their risk. The defensible answer is to harden the paths the reports describe, such as systems that can initiate bank payments and help-desk credential resets, instead of waiting for proof of AI involvement."
+    },
+    {
+      "id": "a4",
+      "topic": "politics",
+      "title": "Trump reportedly warns Republicans that the chip export bill could make a Taiwan attack 'inevitable'",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+      "publishedOn": "2026-12-27",
+      "summary": "According to Axios, as relayed by TechCrunch, a message sent on Trump's behalf over the holidays told congressional Republicans that new chip export controls could end in a world war and that a Chinese attack on Taiwan was now 'inevitable'. TechCrunch presents this as reported rather than an on-record statement. Both chambers passed the bill unanimously, and it becomes law unless vetoed before year-end. On December 24, Trump reportedly said he would sign it after reading it. China said it would respond with 'resolute countermeasures' without saying what they would be. The bill's specific provisions were not described, and it is unclear whether it has been signed.",
+      "whyItMatters": "Companies with China exposure in chips, cloud or AI hardware should plan for both outcomes rather than assume a settled rule. In customer talks, separate the legislative outcome, which is still open, from the reported rhetoric, which is secondhand."
+    },
+    {
+      "id": "a5",
+      "topic": "cs",
+      "title": "Cloudflare open-sources Infire, its Rust LLM inference engine, but as a reference rather than a product",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/",
+      "publishedOn": "2026-12-26",
+      "summary": "Cloudflare has open-sourced Infire, the Rust inference engine behind Workers AI, and says it will not use it for new model deployments. Its design separates prefill from decode onto dedicated machines, with a router in front and the KV cache moved GPU to GPU over RDMA. Cloudflare says AI agents helped tune GPU kernels through repeated change and benchmark cycles, though people still reviewed and deployed the work. In its own tests on eight H200 GPUs with Kimi K2.7 Code, it reports up to about 44% faster prefill and 14% faster decode than one SGLang version. The engine lacks newer architectures and advanced serving features, and Cloudflare acknowledges it trails SGLang and vLLM.",
+      "whyItMatters": "Disaggregated prefill and decode is a design pattern worth knowing when customers ask about inference cost and latency. Treat the benchmark as one vendor's internal result, and have customers measure their own workloads on mature engines."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "defensive-carveout-refusal-testing",
+      "question": "A customer plans a post-quantum cryptography migration with the help of a newer Gemini model and asks whether Google's new cryptography restrictions will block them. What is the best guidance?",
+      "choices": [
+        "Likely blocked, since the restrictions cover any cryptography request on the newer models, so use an older model for the migration work.",
+        "Probably fine, because porting to post-quantum cryptography is stated as permitted, but Google admits unnecessary refusals can happen, so test your actual prompts first.",
+        "Fine, because Google says false positives are rare enough on the newer models that customers need no workflow testing before relying on them.",
+        "It depends on contract tier, since enterprise customers can get the restrictions lifted for defensive work through a separate exemption program."
+      ],
+      "answer": 1,
+      "explanation": "The restriction targets breaking or weakening widely used schemes; defensive work such as post-quantum porting stays allowed. Google itself concedes unnecessary refusals, so the practical step is to test real prompts. No exemption program or elimination of false positives was described."
+    },
+    {
+      "id": "q2",
+      "articleId": "a2",
+      "conceptId": "proof-versus-specification-intent",
+      "question": "A customer says their agent's code now ships with Lean-checked proofs, so human review can stop. What is the best response?",
+      "choices": [
+        "Mostly agreed, since a small trusted kernel checks every proof step, so the main remaining risk is a flaw in the Lean toolchain itself rather than in the code.",
+        "Partly agreed, because proofs cover only the inputs and cases the team thought to write down, so adding broader tests alongside them would close the remaining gap.",
+        "Agreed for correctness, but running time and long-term maintainability are not covered by proofs, so reviewers can focus their effort on performance profiles and code structure.",
+        "Not quite: a checked proof shows the code meets its written specification, so someone must still confirm that specification reflects business intent."
+      ],
+      "answer": 3,
+      "explanation": "A compiled proof establishes logical validity against the specification, across all inputs rather than only tests. It cannot show the specification captures real intent, so review shifts toward the specification."
+    },
+    {
+      "id": "q3",
+      "articleId": "a3",
+      "conceptId": "harden-reported-path-not-ai-label",
+      "question": "After reading about the Asia-Pacific incidents, a customer's board asks what to do first. Which advice best fits what the reporting supports?",
+      "choices": [
+        "Buy AI-based detection tooling first, since the reports suggest attackers are now using AI and conventional access controls cannot keep pace with that speed.",
+        "Hold changes until AI involvement is confirmed by investigators, because the right controls depend heavily on whether the attackers used AI tools at all.",
+        "Review which business systems can start bank transactions and how they authenticate, since the reported path was compromised ERP-to-bank links, with or without AI.",
+        "Treat the Chinese payment cases as the template for every region, since the reports tie the incidents to a single attacker using one method everywhere."
+      ],
+      "answer": 2,
+      "explanation": "The AI role is unconfirmed and no common attacker is established, but the reported mechanism, internal systems with direct bank links, is a concrete exposure that can be reviewed now."
+    },
+    {
+      "id": "q4",
+      "articleId": "a4",
+      "conceptId": "reported-rhetoric-versus-outcome",
+      "question": "A hardware-dependent customer with China exposure asks how to plan around the chip export bill. What is the most sound approach?",
+      "choices": [
+        "Plan for both a signed and a vetoed bill, since the war warning is secondhand and conflicts with his public signing statement.",
+        "Plan for the controls taking effect, since Trump publicly said he would sign it and the private warning is an unverified report that can be set aside.",
+        "Plan for a veto, since a warning that the bill could provoke a Taiwan attack suggests he has already decided to block it before year-end.",
+        "Plan around China's announced countermeasures, since Beijing has set out what they are and they are expected to follow once the bill is signed."
+      ],
+      "answer": 0,
+      "explanation": "Both chambers passed it unanimously and Trump reportedly said he would sign, yet an Axios-reported message points the other way. China's countermeasures are unspecified. Planning for both outcomes fits the uncertainty."
+    },
+    {
+      "id": "q5",
+      "articleId": "a5",
+      "conceptId": "internal-benchmark-reference-engine",
+      "question": "A customer sees Cloudflare's Infire results and wants to adopt it as their production inference engine. What is the best advice?",
+      "choices": [
+        "Adopt it, since up to 44% faster prefill against SGLang shows it beats the mainstream engines across typical customer workloads and model sizes.",
+        "Not on that basis: the gains are Cloudflare's own tests against one SGLang version and Infire is a reference, so benchmark your workload on mature engines.",
+        "Adopt it only for decode-heavy workloads, since the 14% decode gain is the more dependable number and the larger prefill figures are likely inflated.",
+        "Wait for Cloudflare to add newer model architectures and advanced serving features, after which its benchmark results should carry over to customer deployments."
+      ],
+      "answer": 1,
+      "explanation": "The numbers are internal, compare one SGLang version, and come from a project Cloudflare says lags SGLang and vLLM and will not use for new deployments. The transferable idea is disaggregated prefill and decode; the engine itself is a reference."
+    }
+  ]
+}
