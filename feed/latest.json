@@ -1,128 +1,148 @@
 {
   "version": 1,
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "articles": [
     {
       "id": "a1",
       "topic": "ai",
-      "title": "Google adds guardrails so Gemini will not help break or weaken widely used cryptography",
+      "title": "OpenAI proposes pacing AI progress by perplexity, and researchers say it has blind spots",
       "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-      "publishedOn": "2026-12-27",
-      "summary": "Google DeepMind says its newer Gemini models, named Carbon and Neon, now carry technical limits against help with breaking widely used cryptographic schemes, weakening the hardness assumptions they rest on, or closing complexity-class gaps in ways that bear on cryptography. Google also updated its generative AI policy to prohibit such use explicitly and says it consulted defenders and the US government. Defensive work stays permitted, including porting code to post-quantum cryptography and securing software with crypto libraries. Google expects the limits to touch a small number of specific requests but concedes the models may issue unnecessary refusals and says it will keep tuning to cut false positives. The move follows similar restrictions announced by Anthropic and OpenAI.",
-      "whyItMatters": "Every major lab now gates some cryptography work, so a customer running post-quantum migration or security tooling on an LLM should test their real prompts against the current model and keep a fallback plan. When it comes up, frame it as a refusal-rate question to measure, not a blanket ban."
+      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+      "publishedOn": "2026-12-28",
+      "summary": "OpenAI's chief scientist has suggested that labs agree shared limits on perplexity, a measure of how well a model predicts the next word, as a way to pace frontier development. OpenAI released years of internal measurements alongside the idea, and Anthropic later published its own capability figures and a different proposal: measure capability after training finishes. Outside researchers raised objections. A preliminary METR analysis found two base models with nearly identical perplexity despite very different reasoning ability, because perplexity misses post-training and extra inference-time compute. Others warned that a rule invites gaming, that capping pretraining could push labs toward riskier reinforcement learning, and that the two labs' numbers use different internal datasets, so they cannot be compared directly.",
+      "whyItMatters": "Any future pacing rule would shape which models customers can get and when. For now it is a proposal with weak evidence behind it. If a customer asks whether regulation will slow model upgrades, you can say that nothing is settled, that the measure being debated misses much of what makes models capable, and that their roadmap should not assume a particular cadence."
     },
     {
       "id": "a2",
       "topic": "cs",
-      "title": "Claude-assisted Lean proof shows formal verification can check AI-generated work, though not intent",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/lean-code-verification/",
-      "publishedOn": "2026-12-28",
-      "summary": "InfoQ reports that mathematician Levent Alpoge used Anthropic's Claude over a six-week sprint to produce a Lean-checked formalisation he says proves the Riemann Hypothesis and its generalised form. Only the machine-checkable Lean archive and a short remark were released, with no prose manuscript, and the claim comes solely from this account and has not been independently confirmed. The article uses the episode to describe how Lean works in software: specifications and proofs sit alongside code, a small trusted kernel checks each step, and one proof covers every input rather than only written tests. Examples include AWS's Cedar authorization language. The author stresses that a compiled proof confirms logical validity only, not that the specification matches real intent or that the code stays maintainable.",
-      "whyItMatters": "As agents write more code, proof-checked output is a credible verification gate for high-stakes logic such as access policies. Tell customers the human work shifts to writing and reviewing the specification, because the proof is only as good as what it was asked to prove."
+      "title": "Databricks: the gap between AI capability and business return is a trust gap",
+      "source": "Databricks",
+      "url": "https://www.databricks.com/blog/mind-gap-between-rocket-ships-and-reality",
+      "publishedOn": "2026-12-23",
+      "summary": "A Databricks executive argues that companies struggle to turn model capability into returns mainly because outputs cannot yet be trusted, not because of culture or legacy processes. Her advice is to write down the business's own definitions and rules as an ontology, which many firms have never agreed on (even what counts as a customer), to mix classic software, machine learning and generative AI by how much precision each step needs, and to record decisions and overrides so the system can learn from them. She cites Databricks benchmarks in which an agent given an ontology scored far higher than general frontier agents, and a curated semantic layer lifted accuracy from the low 80s to the mid 90s. These figures come from the vendor and its partners, and the post does not explain the benchmark methods.",
+      "whyItMatters": "It supports a practical pitch: before bigger models, fix shared definitions and add verification. Treat the benchmark gains as a hypothesis to test on the customer's own data, since vendor-reported numbers rarely transfer unchanged."
     },
     {
       "id": "a3",
       "topic": "cyber",
-      "title": "A wave of breaches across Asia-Pacific, with AI involvement suspected but mostly unconfirmed",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
-      "publishedOn": "2026-12-27",
-      "summary": "TechCrunch rounds up incidents from the past week. Caixin reports that more than 50 Chinese third-party payment firms suffered AI-assisted attacks during Christmas week, with attackers believed to have compromised internal ERP systems and used their direct bank links to start unauthorised transactions; the firm count and losses are unconfirmed. Other reported cases include a possible exposure of 300,000 people's data on Japan's Mynaportal, a suspected AI-linked attack on South Korean customs that may have reached about 860,000 travellers, about 1.1 million people affected at Singapore health bodies, and stolen Australia Post data allegedly offered for sale. Officials in some cases suggest AI was involved, but the article does not confirm which tools or that one actor is behind them.",
-      "whyItMatters": "Customers will ask whether AI attackers change their risk. The defensible answer is to harden the paths the reports describe, such as systems that can initiate bank payments and help-desk credential resets, instead of waiting for proof of AI involvement."
+      "title": "CISA adds an exploited ServiceNow AI Platform flaw to its must-patch list",
+      "source": "CISA",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "publishedOn": "2026-12-22",
+      "summary": "On December 22 CISA put two flaws with evidence of active exploitation on its Known Exploited Vulnerabilities list: an unsafe-reflection bug in the ServiceNow AI Platform and an SQL injection bug in Apple's iOS and iPadOS. The alert gives no deadline itself. It points to a directive that tells US federal civilian agencies to prioritize fast fixes for high-risk exploited flaws on internet-facing systems, and to check whether attackers got in before the patch was applied. CISA encourages every organization, not only agencies, to use the list to rank its patching, and lower-risk items can be deferred under that approach.",
+      "whyItMatters": "An AI workflow platform is now on the exploited list, so customers running agent or workflow tools from large vendors should treat them like any internet-facing enterprise system. When you advise on patching, add a look-back step: confirm nothing was exploited before the fix, and rotate any credentials the platform holds."
     },
     {
       "id": "a4",
-      "topic": "politics",
-      "title": "Trump reportedly warns Republicans that the chip export bill could make a Taiwan attack 'inevitable'",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
-      "publishedOn": "2026-12-27",
-      "summary": "According to Axios, as relayed by TechCrunch, a message sent on Trump's behalf over the holidays told congressional Republicans that new chip export controls could end in a world war and that a Chinese attack on Taiwan was now 'inevitable'. TechCrunch presents this as reported rather than an on-record statement. Both chambers passed the bill unanimously, and it becomes law unless vetoed before year-end. On December 24, Trump reportedly said he would sign it after reading it. China said it would respond with 'resolute countermeasures' without saying what they would be. The bill's specific provisions were not described, and it is unclear whether it has been signed.",
-      "whyItMatters": "Companies with China exposure in chips, cloud or AI hardware should plan for both outcomes rather than assume a settled rule. In customer talks, separate the legislative outcome, which is still open, from the reported rhetoric, which is secondhand."
+      "topic": "cyber",
+      "title": "Coinbase says a deposit bug let attackers drain hot wallets; analysts count over $80 million",
+      "source": "The Record",
+      "url": "https://therecord.media/coinbase-crypto-theft-cyberattack",
+      "publishedOn": "2026-12-28",
+      "summary": "On Christmas Day attackers abused a bug in how Coinbase processed deposits and moved funds out of its hot wallets to dozens of outside wallets. Blockchain security firms put the outflow at about $84 million, mostly in a dollar stablecoin that was swapped into Ether. Coinbase's security chief described a small amount of corporate cash, said customer funds and accounts were not affected, and said the bug is patched and recovery is under way. The article does not explain the gap between that wording and the analysts' figure, does not identify the attackers, and gives no technical detail of the bug. The customer-impact statements come from the company and were not independently confirmed.",
+      "whyItMatters": "Money-moving logic is a business-rule attack surface, not just a network one. When a customer's incident statement and outside figures differ, say so plainly and ask which number is verified, rather than repeating either."
     },
     {
       "id": "a5",
-      "topic": "cs",
-      "title": "Cloudflare open-sources Infire, its Rust LLM inference engine, but as a reference rather than a product",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/",
-      "publishedOn": "2026-12-26",
-      "summary": "Cloudflare has open-sourced Infire, the Rust inference engine behind Workers AI, and says it will not use it for new model deployments. Its design separates prefill from decode onto dedicated machines, with a router in front and the KV cache moved GPU to GPU over RDMA. Cloudflare says AI agents helped tune GPU kernels through repeated change and benchmark cycles, though people still reviewed and deployed the work. In its own tests on eight H200 GPUs with Kimi K2.7 Code, it reports up to about 44% faster prefill and 14% faster decode than one SGLang version. The engine lacks newer architectures and advanced serving features, and Cloudflare acknowledges it trails SGLang and vLLM.",
-      "whyItMatters": "Disaggregated prefill and decode is a design pattern worth knowing when customers ask about inference cost and latency. Treat the benchmark as one vendor's internal result, and have customers measure their own workloads on mature engines."
+      "topic": "cyber",
+      "title": "AI-found vulnerabilities are piling up, and patching is the new bottleneck",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+      "publishedOn": "2026-12-28",
+      "summary": "A year-end TechCrunch piece, drawing on Wall Street Journal reporting and Epoch AI data, says nearly 19,000 security flaws were identified in December so far, against about 5,400 a year earlier. The US National Vulnerability Database published over 107,000 flaws from January to November, more than double its 2025 total. The article argues that finding bugs is the easy part: teams must decide which matter and fix them while attackers also use AI to move faster, which it calls panic patching. It also says AI tools have cut hiring of junior programmers more than other roles, and cites a federal projection of strong growth for security analysts. The article offers no recommendations of its own.",
+      "whyItMatters": "Expect customers' vulnerability backlogs to grow faster than their teams. Prioritization by exploitation evidence, plus automated verification of fixes, is a more useful conversation than raw counts, which mostly measure how many bugs AI tools can find."
+    },
+    {
+      "id": "a6",
+      "topic": "science",
+      "title": "Springer Nature takes research systems offline after a Christmas Eve cyberattack",
+      "source": "The Record",
+      "url": "https://therecord.media/cyberattack-disrupts-access-to-science-journals",
+      "publishedOn": "2026-12-28",
+      "summary": "Springer Nature, a publisher that hosts a large share of the world's scientific papers, detected a cyberattack on December 24 and shut down several systems as a precaution. Hundreds of journals, including Nature and the BioMed Central portfolio, showed error pages, and authors and reviewers could not use the submission and peer-review portal. The company says it has no evidence research records were affected and plans phased restoration, with no date for full access. It has hired outside investigators. Who is behind the attack, how it happened and whether a ransom was demanded are all unknown; a spokesperson did not answer the ransom question.",
+      "whyItMatters": "A single supplier outage can stall a whole workflow, here literature access and peer review. For customers whose AI pipelines depend on external data or content providers, ask what happens when one goes dark, and whether cached or alternative sources exist."
+    },
+    {
+      "id": "a7",
+      "topic": "politics",
+      "title": "Singapore criminally charges Megaspeed over $162 million of Nvidia servers",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/",
+      "publishedOn": "2026-12-28",
+      "summary": "Singapore has charged Megaspeed with conspiring to illegally transfer 576 servers holding Nvidia chips, valued at about $162 million, to another local company. Prosecutors allege a third firm lied to obtain the servers and that the buyer knew they were fraudulently obtained; these are allegations, not court findings, and Megaspeed is due back in court in late February. The US has separately put Megaspeed on its trade blacklist and is still investigating. The report also mentions a former Megaspeed executive whom US officials accuse of passing information to China, which China denies. The article is a short item that relies on a New York Times report, so details remain unverified.",
+      "whyItMatters": "Export-control enforcement is spreading to criminal cases abroad, which raises the compliance bar for anyone buying or reselling GPU capacity. Customers sourcing compute through intermediaries should expect provenance questions and can reduce risk by asking suppliers for documented chain of custody."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "defensive-carveout-refusal-testing",
-      "question": "A customer plans a post-quantum cryptography migration with the help of a newer Gemini model and asks whether Google's new cryptography restrictions will block them. What is the best guidance?",
+      "conceptId": "single-metric-pacing-blind-spot",
+      "question": "A customer hears that labs might cap frontier progress using perplexity and asks whether that would reliably limit how capable next year's models become. What is the best answer based on the criticism so far?",
       "choices": [
-        "Likely blocked, since the restrictions cover any cryptography request on the newer models, so use an older model for the migration work.",
-        "Probably fine, because porting to post-quantum cryptography is stated as permitted, but Google admits unnecessary refusals can happen, so test your actual prompts first.",
-        "Fine, because Google says false positives are rare enough on the newer models that customers need no workflow testing before relying on them.",
-        "It depends on contract tier, since enterprise customers can get the restrictions lifted for defensive work through a separate exemption program."
+        "Probably yes, since perplexity has tracked capability closely enough in the past that a cap on it would also cap reasoning and tool-use gains.",
+        "Not reliably, because models with nearly the same perplexity can differ a lot in reasoning once post-training and inference-time compute are added.",
+        "Partly, because the cap would limit pretraining but labs could not improve models through any other route once perplexity is held fixed.",
+        "Not at all, because the two labs publish perplexity on different internal codebases and units, so the measure says nothing about capability."
       ],
       "answer": 1,
-      "explanation": "The restriction targets breaking or weakening widely used schemes; defensive work such as post-quantum porting stays allowed. Google itself concedes unnecessary refusals, so the practical step is to test real prompts. No exemption program or elimination of false positives was described."
+      "explanation": "METR's preliminary analysis found base models with near-identical perplexity but very different reasoning, since perplexity misses post-training and inference-time compute. The first option overstates the link, the third ignores other routes to capability, and the fourth overreaches: incomparable units across labs do not make the metric uninformative within one lab."
     },
     {
       "id": "q2",
-      "articleId": "a2",
-      "conceptId": "proof-versus-specification-intent",
-      "question": "A customer says their agent's code now ships with Lean-checked proofs, so human review can stop. What is the best response?",
+      "articleId": "a1",
+      "conceptId": "metric-gaming-and-displaced-risk",
+      "question": "Suppose regulators adopted a perplexity cap as the main check on frontier labs. Which risk, raised by researchers, is the most direct consequence of that design?",
       "choices": [
-        "Mostly agreed, since a small trusted kernel checks every proof step, so the main remaining risk is a flaw in the Lean toolchain itself rather than in the code.",
-        "Partly agreed, because proofs cover only the inputs and cases the team thought to write down, so adding broader tests alongside them would close the remaining gap.",
-        "Agreed for correctness, but running time and long-term maintainability are not covered by proofs, so reviewers can focus their effort on performance profiles and code structure.",
-        "Not quite: a checked proof shows the code meets its written specification, so someone must still confirm that specification reflects business intent."
+        "Smaller labs would be unable to report perplexity at all, so only the largest labs could comply with the rule and the burden would fall unevenly.",
+        "Labs would stop publishing internal measurements, since sharing years of detailed training data would become a competitive liability for them.",
+        "Models would become worse at predicting text overall, which would reduce their usefulness for customers who rely on them for drafting work.",
+        "Labs could game the number or shift effort to reinforcement learning, which can bring its own unintended behaviors and leaves other risks unwatched."
       ],
       "answer": 3,
-      "explanation": "A compiled proof establishes logical validity against the specification, across all inputs rather than only tests. It cannot show the specification captures real intent, so review shifts toward the specification."
+      "explanation": "Researchers warned that a single rule creates incentives to game it, and that capping pretraining may push work toward reinforcement learning, where reward flaws have been linked to unintended behavior. The other options are plausible-sounding but not what the critics argued."
     },
     {
       "id": "q3",
-      "articleId": "a3",
-      "conceptId": "harden-reported-path-not-ai-label",
-      "question": "After reading about the Asia-Pacific incidents, a customer's board asks what to do first. Which advice best fits what the reporting supports?",
+      "articleId": "a2",
+      "conceptId": "shared-definitions-before-bigger-models",
+      "question": "A customer's AI agent keeps giving inconsistent answers about 'active customers' across departments. Based on the Databricks argument, what is the most useful first step?",
       "choices": [
-        "Buy AI-based detection tooling first, since the reports suggest attackers are now using AI and conventional access controls cannot keep pace with that speed.",
-        "Hold changes until AI involvement is confirmed by investigators, because the right controls depend heavily on whether the attackers used AI tools at all.",
-        "Review which business systems can start bank transactions and how they authenticate, since the reported path was compromised ERP-to-bank links, with or without AI.",
-        "Treat the Chinese payment cases as the template for every region, since the reports tie the incidents to a single attacker using one method everywhere."
+        "Capture agreed definitions and rules in a governed ontology the agent can use, and check its answers against them.",
+        "Move to the largest available frontier model, since accuracy gaps are mainly a model capability problem that further scale will close for the customer.",
+        "Fine-tune on past support transcripts so the agent learns each department's wording from examples without any shared definition being agreed first.",
+        "Restrict the agent to generating drafts that staff review, and defer any work on definitions until enough usage data has built up over time."
       ],
-      "answer": 2,
-      "explanation": "The AI role is unconfirmed and no common attacker is established, but the reported mechanism, internal systems with direct bank links, is a concrete exposure that can be reviewed now."
+      "answer": 0,
+      "explanation": "The post's core claim is a trust gap that comes from missing business context, so defining terms and checking against them comes first. A bigger model, fine-tuning on mixed wording, or review-only drafts leave the definitional conflict in place. The cited gains are vendor-reported, so test them on your own data."
     },
     {
       "id": "q4",
       "articleId": "a4",
-      "conceptId": "reported-rhetoric-versus-outcome",
-      "question": "A hardware-dependent customer with China exposure asks how to plan around the chip export bill. What is the most sound approach?",
+      "conceptId": "incident-statement-versus-outside-figures",
+      "question": "Coinbase calls the loss a small amount of corporate cash while analysts count over $80 million leaving its wallets. How should an advisor treat this when a customer cites the incident?",
       "choices": [
-        "Plan for both a signed and a vetoed bill, since the war warning is secondhand and conflicts with his public signing statement.",
-        "Plan for the controls taking effect, since Trump publicly said he would sign it and the private warning is an unverified report that can be set aside.",
-        "Plan for a veto, since a warning that the bill could provoke a Taiwan attack suggests he has already decided to block it before year-end.",
-        "Plan around China's announced countermeasures, since Beijing has set out what they are and they are expected to follow once the bill is signed."
+        "Accept the company's figure, since it has the most direct knowledge of its own books and accounts and has stated it publicly.",
+        "Accept the analysts' figure, since on-chain movements prove the loss was larger than the company admits.",
+        "Note that both can be partly true, since outflows may differ from net loss, and ask which numbers are verified first.",
+        "Disregard the incident until the attackers are identified, because the amount cannot be judged without knowing who is responsible for it."
       ],
-      "answer": 0,
-      "explanation": "Both chambers passed it unanimously and Trump reportedly said he would sign, yet an Axios-reported message points the other way. China's countermeasures are unspecified. Planning for both outcomes fits the uncertainty."
+      "answer": 2,
+      "explanation": "The article does not explain the gap. Outflow and net loss can differ, for example if funds are recovered or the 'small' wording is relative, so the careful move is to keep both claims separate and verify. The company's customer-impact claims were also not independently confirmed."
     },
     {
       "id": "q5",
-      "articleId": "a5",
-      "conceptId": "internal-benchmark-reference-engine",
-      "question": "A customer sees Cloudflare's Infire results and wants to adopt it as their production inference engine. What is the best advice?",
+      "articleId": "a3",
+      "conceptId": "compromise-assessment-before-patch",
+      "question": "A customer patches an exploited flaw in an internet-facing workflow platform and considers the matter closed. What does the CISA guidance suggest they add?",
       "choices": [
-        "Adopt it, since up to 44% faster prefill against SGLang shows it beats the mainstream engines across typical customer workloads and model sizes.",
-        "Not on that basis: the gains are Cloudflare's own tests against one SGLang version and Infire is a reference, so benchmark your workload on mature engines.",
-        "Adopt it only for decode-heavy workloads, since the 14% decode gain is the more dependable number and the larger prefill figures are likely inflated.",
-        "Wait for Cloudflare to add newer model architectures and advanced serving features, after which its benchmark results should carry over to customer deployments."
+        "Move to a different vendor, since an exploited flaw in a platform means it is better replaced than patched, whatever the timeline involved.",
+        "Check for signs of compromise before the patch and review credentials it holds, since a fix does not undo earlier access.",
+        "Wait for CISA to publish a deadline, because patching before an official date risks breaking integrations that have not yet been tested.",
+        "Limit the effort to federal systems, because the catalog and its guidance are meant to apply to government agencies and their contractors."
       ],
       "answer": 1,
-      "explanation": "The numbers are internal, compare one SGLang version, and come from a project Cloudflare says lags SGLang and vLLM and will not use for new deployments. The transferable idea is disaggregated prefill and decode; the engine itself is a reference."
+      "explanation": "The directive tells agencies to check whether attackers got in before patching, because a patch closes the hole but does not remove prior access. CISA also encourages all organizations to use the catalog. Replacing the vendor or waiting for a deadline are weaker responses."
     }
   ]
 }
