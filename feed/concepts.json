@@ -149,5 +149,10 @@
   "metric-gaming-and-displaced-risk",
   "shared-definitions-before-bigger-models",
   "incident-statement-versus-outside-figures",
-  "compromise-assessment-before-patch"
+  "compromise-assessment-before-patch",
+  "preproduction-asset-parity",
+  "managed-service-stored-secrets",
+  "forecaster-stake-and-disagreement",
+  "bounded-fallback-admission-control",
+  "extraction-quality-ceiling"
 ]

@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "date": "2026-12-30",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "cyber",
+      "title": "Google says an intruder copied two Gemini models from a testing environment",
+      "source": "The Record",
+      "url": "https://therecord.media/google-gemini-cyberattack-ai",
+      "publishedOn": "2026-12-29",
+      "summary": "Google disclosed on December 29 that an attacker used a compromised employee credential on December 24 and 25 to copy two released models, Gemini 4 Hydrogen and Gemini 4 Carbon, out of a testing environment. Google says it blocked the access and has seen no sign of model tampering, insider involvement, or access to customer, user or training data, nor to its unreleased models. It is working with law enforcement, and Alphabet also filed an 8-K with the SEC. Unknown so far: who the attacker is, how the credential was obtained, how long the access lasted, whether AI tools were used, and what happens to the copies. All of these claims come from Google's own statement.",
+      "whyItMatters": "Model weights and fine-tunes now sit in the same pre-production environments as any other valuable asset, and a single stolen credential was enough. When a customer hosts or fine-tunes models, ask whether test and staging environments get the same credential scoping, logging and egress limits as production."
+    },
+    {
+      "id": "a2",
+      "topic": "cyber",
+      "title": "Citrix says attackers stole data from its cloud device-management service through an unmaintained component",
+      "source": "The Record",
+      "url": "https://therecord.media/citrix-cyberattack-breach-cloud",
+      "publishedOn": "2026-12-29",
+      "summary": "Citrix says an attacker broke into its Endpoint Management cloud service on Christmas Eve through a flaw in Apache Axis 1.4, an obsolete component that no longer gets maintenance. CISA had listed the flaw as exploited on November 18. The attacker took one server, then reached customer databases and backups. Stolen data may include staff names, emails, phone numbers, device location history, and credentials, tokens, certificates and keys. Citrix is treating every credential stored for an affected customer as exposed, has rebuilt the service, and has not named a culprit or said how many customers were hit. It also warns that the same bug is being used against unpatched on-premises XenMobile servers.",
+      "whyItMatters": "A vendor-run service can inherit the same old-component risk as your own servers, and its stored secrets become your problem. Customers using managed device or identity tooling should rotate keys, tokens and certificates now, whether or not they have been notified, and watch for phishing that uses the leaked staff details."
+    },
+    {
+      "id": "a3",
+      "topic": "ai",
+      "title": "Investors expect AI to get cheaper to use and costlier to build in 2027, and they disagree on GPU prices",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+      "publishedOn": "2026-12-29",
+      "summary": "TechCrunch gathered 2027 predictions from investors and founders. Several expect open-weight models that are good enough for most needs to cool spending on closed frontier models, with labs moving up the stack into applications and workflows. One cited figure says token use rose 89% since summer while token spending stayed flat. The forecasts diverge on hardware: one investor expects GPU rental prices to double and new US data centre permits to stall, while another expects supply to ease. Others predict a shakeout of weaker GPU cloud providers and more demand for local, encrypted inference on sensitive work. Most speakers have a financial stake, and a cited survey of enterprise returns reports perceptions, not measured outcomes.",
+      "whyItMatters": "Plan customer budgets around falling cost per task rather than any specific hardware price forecast, since the forecasters themselves disagree. Contracts and architectures that let a customer swap models or hosts keep both outcomes survivable, and an open-weight option is a reasonable thing to price alongside a closed model."
+    },
+    {
+      "id": "a4",
+      "topic": "cs",
+      "title": "Grab redesigns a shared data service so a cache failure can't cascade into its database",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/grab-merchant-data-resilience/",
+      "publishedOn": "2026-12-28",
+      "summary": "Grab's merchant data service reads from Redis and falls back to a database. When Redis degraded, reads timed out and fell back to the database, whose added load caused errors and retries, which fed the failure loop. The redesign treats cache errors differently from cache misses, sorts requests into three priority classes, and caps fallback traffic with a shared token budget that rejects background work first. Connection pools and circuit breakers are separated by class, operators can throttle clients without a deploy, and the SDK may serve bounded-age cached values on approved paths. Grab reports only controlled load tests, with no production latency or error figures, and says end-to-end retry budgets are still unfinished.",
+      "whyItMatters": "AI systems add the same fallback pattern: a failing retrieval store or model provider triggers retries and backup calls that can overload what remains. Ask customers which traffic is allowed to fail first, and whether every fallback path has a hard budget."
+    },
+    {
+      "id": "a5",
+      "topic": "cs",
+      "title": "A Confluence-to-RAG pipeline shows why extraction quality caps answer quality",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/",
+      "publishedOn": "2026-12-29",
+      "summary": "An engineer describes turning a company's Confluence space into a searchable base for AI assistants using three separate Go tools: a crawler that writes linked Markdown, an indexer that stores chunks, keyword and vector data in one SQLite file, and a local MCP server that exposes a search tool. Retrieval combines keyword and vector scoring, because keywords catch service names and ticket IDs that embeddings blur while vectors handle paraphrased questions. Hashes drive incremental updates, and every result carries a page ID and source URL. Limits: cloud only, attachments not indexed, permissions not preserved, modest scale, and no retrieval metrics reported.",
+      "whyItMatters": "Most enterprise RAG complaints trace back to the content layer, not the model. When a customer's assistant gives poor answers, check coverage, structure, links, provenance and access rights before changing embeddings or prompts, and note that a local export ignores per-user permissions."
+    },
+    {
+      "id": "a6",
+      "topic": "tech",
+      "title": "Meta's chief AI officer is reported to have privately described AI's economic effects far more bleakly than the company's public line",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+      "publishedOn": "2026-12-29",
+      "summary": "The New York Times reported, and TechCrunch summarized, a recording of Alexandr Wang speaking privately with startup founders last summer. He is quoted saying AI could outperform people at building businesses, that big tech could hollow out the economy, and that governments may end up redistributing AI's wealth. This contrasts with Mark Zuckerberg's public position that AI should empower workers. Wang apologized on X for his language and said the excerpts lacked context. The host says he deliberately pushed Wang to be provocative. TechCrunch carried no statement from Meta, and it is unclear whether the remarks were a thought experiment or a sincere view.",
+      "whyItMatters": "Customers' boards and employees read this kind of story, and it feeds worries about job displacement and concentration of AI power. Treat executives' private musings as weak evidence about plans, and keep deployment conversations anchored on measured workflow outcomes."
+    },
+    {
+      "id": "a7",
+      "topic": "cyber",
+      "title": "Wyoming becomes the fourth state this month to declare an emergency over cyberattacks",
+      "source": "The Record",
+      "url": "https://therecord.media/wyoming-state-government-cyberattacks",
+      "publishedOn": "2026-12-29",
+      "summary": "Wyoming's governor declared an emergency after what the state's technology director called several separate but similarly styled attacks on state sites and infrastructure. The reported timeline: a payments vendor, CGI, took systems offline on December 8; CrowdStrike warned of a mass exploitation event on December 9; and further incidents exploited web server and application flaws on December 20 and 25. The director called the latest two sophisticated and AI-assisted, with attempts to steal machine keys. Maryland, Missouri and Kansas have made similar declarations, and the article says more than two dozen states have been hit. It does not name an attacker or say how much personal data was taken.",
+      "whyItMatters": "Public-sector customers and their suppliers are in a live incident wave. Machine-key theft means patching alone will not end exposure, so ask whether keys are rotated and whether vendors can show their own response plans. The AI-assisted label comes from officials and is not independently confirmed."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "preproduction-asset-parity",
+      "question": "Google says a stolen employee credential let an intruder copy two models from a testing environment. What is the most useful lesson for a customer that fine-tunes and hosts its own models?",
+      "choices": [
+        "Treat staging and test environments holding weights as production-grade assets, with scoped credentials, access logging and limits on data leaving them.",
+        "Keep fine-tuned models only on the provider's public cloud endpoints, since the main exposure is weights stored on a company's own servers and staff laptops.",
+        "Rely on the provider's statement that there was no tampering, and defer any review of its own access controls until investigators publish detailed results.",
+        "Encrypt the final production weights and accept lighter controls on test copies, since only released versions carry business risk."
+      ],
+      "answer": 0,
+      "explanation": "The reported entry point was a credential on a test environment. Weights are valuable wherever they sit, so pre-production needs controls comparable to production. The other options move the risk elsewhere or wait on others."
+    },
+    {
+      "id": "q2",
+      "articleId": "a2",
+      "conceptId": "managed-service-stored-secrets",
+      "question": "A customer uses Citrix's cloud device-management service but has had no notice from Citrix. What would you advise?",
+      "choices": [
+        "Wait for a direct notice, because Citrix says it contacted affected customers and has rebuilt the service with new credentials of its own.",
+        "Patch the customer's on-premises servers first, since the cloud breach was closed when Citrix removed the vulnerable component.",
+        "Rotate stored keys, tokens and certificates now and review activity since December 24, because Citrix treats everything stored for affected customers as exposed.",
+        "Reset staff email passwords only, since the main stolen data was personal contact details rather than device-management credentials."
+      ],
+      "answer": 2,
+      "explanation": "Citrix did not say how many customers were hit, and recommends rotation for all cloud customers. Its own rebuild does not change secrets the customer stored there. The stolen data included credentials, not only contact details."
+    },
+    {
+      "id": "q3",
+      "articleId": "a3",
+      "conceptId": "forecaster-stake-and-disagreement",
+      "question": "A customer asks how to plan its 2027 AI budget given these predictions. Which advice best fits what the article supports?",
+      "choices": [
+        "Commit to a multi-year reserved GPU purchase now, because one investor expects rental prices to double and the trend is clear.",
+        "Wait until early 2027 to start any projects, because the cited figures show spending is flat and prices will fall soon.",
+        "Assume closed frontier models will lose their quality lead soon, and migrate every workload to open-weight models before current vendor contracts come up for renewal.",
+        "Budget around cost per task, keep model and host choices swappable, and treat GPU price forecasts as uncertain because the predictors disagree."
+      ],
+      "answer": 3,
+      "explanation": "Forecasters split on GPU prices and mostly have a stake in the outcome, so a flexible plan holds up under either. Flat spending alongside rising token use also reflects volume and efficiency, not a reason to wait."
+    },
+    {
+      "id": "q4",
+      "articleId": "a4",
+      "conceptId": "bounded-fallback-admission-control",
+      "question": "A retrieval store backing an AI assistant starts timing out, and the app falls back to the source database. Following Grab's approach, what should happen?",
+      "choices": [
+        "Retry each failed call several times quickly, since the fallback database can serve any read once the cache stops responding.",
+        "Cap fallback traffic with a shared budget, reject deferrable background work first, and keep interactive requests on separate pools.",
+        "Route every request type to the database equally, so no class of users sees a different level of service during the outage.",
+        "Switch off all caching so that every read goes to the database, which gives consistent answers and removes the failing dependency."
+      ],
+      "answer": 1,
+      "explanation": "Grab found unbounded fallbacks and retries amplified the failure. A token budget, priority classes and separate pools keep the database alive and protect interactive traffic first."
+    },
+    {
+      "id": "q5",
+      "articleId": "a5",
+      "conceptId": "extraction-quality-ceiling",
+      "question": "A customer's internal knowledge assistant often cites outdated or broken pages and misses answers that exist in its wiki. Based on the article, where would you look first?",
+      "choices": [
+        "The embedding model, since moving to a larger and more capable one would recover pages that the crawl missed or links that the export lost.",
+        "The prompt wording, since clearer instructions would teach the assistant to ignore stale pages and dead links that appear in its retrieved context.",
+        "The content layer: crawl coverage, link and structure preservation, and sync freshness, since downstream tuning cannot restore what extraction lost.",
+        "The vector database, since moving to approximate nearest-neighbour search at larger scale would fix the missing pages and the stale content in results."
+      ],
+      "answer": 2,
+      "explanation": "The author's main lesson is that extraction quality sets the ceiling: missing pages, lost structure and broken provenance cannot be fixed by embeddings or prompts."
+    }
+  ]
+}
