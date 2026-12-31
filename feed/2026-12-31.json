@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "date": "2026-12-31",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "cyber",
+      "title": "At least 18 European banks limit online services as attacks surge, with AI blamed but unverified",
+      "source": "The Record",
+      "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+      "publishedOn": "2026-12-31",
+      "summary": "Banks in six European countries have curtailed online services over about two weeks. Some confirmed breaches: BNG Bank in the Netherlands, Bank of Valletta in Malta, Hanseatic Bank in Germany, and Italy's CSE, an IT consortium serving 223 banks, whose Christmas attack reportedly blocked around 5 million customers. Qonto in France cut some services after an attack on its payroll software supplier, Cegid. Others acted as a precaution. CSE's chief and the Italian government say the attacks used AI, and Italy reports far more incidents than a year ago. No authority has linked the incidents, the Dutch cyber agency says it is unclear whether the Dutch cases are connected, and the AI claims are not independently verified. Banks that have commented say no money was stolen.",
+      "whyItMatters": "The common thread that is actually confirmed is shared third-party providers, so one supplier failure can take down many banks. When customers ask about AI-driven threats, steer the conversation to supplier concentration, tested manual fallbacks and faster patching, rather than debating whether a given attack was really AI."
+    },
+    {
+      "id": "a2",
+      "topic": "cyber",
+      "title": "Symantec details Mooncrack, a credential-theft campaign aimed at LiteLLM gateways and MCP servers",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/mooncrack-credential-stealing/",
+      "publishedOn": "2026-12-31",
+      "summary": "Symantec reports a campaign seen on an internet-facing AI honeypot that targeted LiteLLM proxies and MCP tool servers, since gateways hold keys for several model providers and often inherit cloud permissions. Over several days from a single address, the attacker probed admin and health endpoints, sprayed default tokens, tried a server-side request forgery through LiteLLM's test-connection feature to reach the AWS metadata service, pushed code injection at MCP tool endpoints, and attempted SQL injection through the bearer token. On the honeypot nothing succeeded: no payload ran and no credentials left. Attribution is thin and there is no measured success rate on real deployments. Suggested defenses include hiding admin endpoints, authenticating every tool, enforcing IMDSv2, restricting outbound traffic, and using a secrets manager.",
+      "whyItMatters": "Treat an AI gateway as a high-value credential store, not a convenience proxy. When a customer stands one up, ask who can reach its admin routes, what cloud role it runs under, and where its traffic is allowed to go."
+    },
+    {
+      "id": "a3",
+      "topic": "cyber",
+      "title": "US agencies name four cryptographic algorithm families to retire first, citing AI-assisted attacks",
+      "source": "The Record",
+      "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
+      "publishedOn": "2026-12-30",
+      "summary": "The NSA, CISA, the national cyber director's office, the intelligence director and NIST have listed four algorithm families that organizations should move away from toward post-quantum cryptography: DSA, Diffie-Hellman groups, pairing-based elliptic curve cryptography, and prime-field elliptic curve cryptography. Officials worry most about legacy DSA in critical sectors, where a low-resource attack aided by AI is possible. The statement sets no migration deadline and names no specific replacements, though CISA and NIST are expected to add guidance soon. Where a quick migration is hard, officials suggest compensating controls such as taking systems off the internet. They say this adds detail to earlier warnings rather than signaling a new worsening, and did not say whether anyone has actually broken these algorithms. Anthropic, OpenAI and Google endorsed it.",
+      "whyItMatters": "Start with an inventory of where these algorithms live, including vendor products and long-lived data, because that work is needed whatever the timeline. Customers can sequence the effort by exposure now rather than wait for a deadline."
+    },
+    {
+      "id": "a4",
+      "topic": "tech",
+      "title": "Disrupt panel on staying alive when OpenAI and Anthropic move into your market",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+      "publishedOn": "2026-12-28",
+      "summary": "Investor Rob Toews and two operators, Linda Tong of Webflow and Michel Tricot of Airbyte, offered advice for startups worried about model labs expanding. Their points: coding startups such as Cursor and Cognition have survived despite lab competition, because labs build for the broadest users and leave niches open. Judge your business by whether it gets more valuable as models improve. Moats such as workflow integration, compliance controls and switching costs buy time but are not permanent, and speed of execution matters more. Proprietary data is no longer a guaranteed edge, because better general models can erase it, though customers still ask where their data goes. Watch lab roadmaps and be willing to rebuild. These are panelists' opinions, not measured results.",
+      "whyItMatters": "This is a useful lens when advising a business on build-versus-buy: the durable value usually sits in workflow, domain knowledge, permissions and trust, not in a thin layer over a model. It also helps when a customer asks whether a lab release will make their vendor obsolete."
+    },
+    {
+      "id": "a5",
+      "topic": "cs",
+      "title": "Uber moved a 750-petabyte data lake to Google Cloud without downtime by running both sides as one",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/uber-data-lake-migration/",
+      "publishedOn": "2026-12-30",
+      "summary": "Uber spent three years moving its Hadoop data lake, about 750 petabytes and 1.5 million CPU cores, to Google Cloud while production kept running. Instead of a cutover, it built a hybrid design called Cloudlake: a unified namespace so jobs need not know where data lives, metadata services spanning both environments, selective replication based on access patterns and bandwidth, and a single write authority per dataset to prevent conflicting updates. Pipelines waited for fresh upstream data, and a path translation service mapped old HDFS paths to cloud storage. Roughly 99% of pipelines moved without ownership changes. Commenters questioned whether the business case paid off, which the article does not address, and one noted smaller teams may be better off with a simple stop-copy-verify approach.",
+      "whyItMatters": "Hidden assumptions, such as hardcoded paths and unowned jobs, are the usual migration risk, not raw data volume. For a mid-size customer, ask first whether downtime is truly unacceptable, since the hybrid approach is costly and a plain cutover may be enough."
+    },
+    {
+      "id": "a6",
+      "topic": "economics",
+      "title": "Brent jumps above $88 on reports Trump is weighing new strikes on Iran",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
+      "publishedOn": "2026-12-31",
+      "summary": "Brent crude rose more than 4 percent to above $88 a barrel after the New York Times and Axios reported, citing unnamed US and Israeli officials, that President Trump is seriously considering new strikes on Iranian targets. The Times said no final decision has been made and that he has stepped back from resuming strikes several times this year. The report is unconfirmed by the US government. Separately, an Iranian military claim that seven tankers hit naval mines overnight is also unverified. Context: prices were near $72 before the war began in late February, peaked above $122, and have stayed volatile. An analyst says thin holiday trading makes the market especially jumpy, and that a new strike could prompt stronger Iranian retaliation around the Strait of Hormuz.",
+      "whyItMatters": "Energy price swings feed into customer budgets, shipping costs and cloud and data-center power costs. Treat a single anonymously sourced report as a volatility signal, not a forecast, and ask customers whether their plans assume a particular oil range."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "shared-provider-concentration",
+      "question": "A customer asks how its bank-facing operations should respond to the wave of European bank disruptions, where AI involvement is claimed but not verified. What is the best-supported takeaway?",
+      "choices": [
+        "Assume the same AI-driven attacker is behind all the incidents, and prioritize defenses specific to that attacker's methods.",
+        "Wait for regulators to confirm that AI was involved before changing any resilience or fallback planning for suppliers.",
+        "Plan around shared third-party providers, since confirmed incidents trace to suppliers serving many institutions.",
+        "Move payment flows to the largest banks, because the smaller institutions were the ones that confirmed breaches."
+      ],
+      "answer": 2,
+      "explanation": "Confirmed cases involve suppliers such as CSE and Cegid that serve many firms, while the AI claims and any cross-country link are unverified. Concentration risk is actionable now."
+    },
+    {
+      "id": "q2",
+      "articleId": "a2",
+      "conceptId": "gateway-cloud-role-exposure",
+      "question": "Why did the Mooncrack attacker aim a request-forgery attempt at the cloud metadata service through a gateway feature?",
+      "choices": [
+        "A gateway often runs under a cloud role, so reaching the metadata service could yield temporary credentials with broad access.",
+        "Metadata services hold the model provider's API keys, so a single request would expose every upstream account directly.",
+        "The test-connection feature returns server logs, and the metadata service would let the attacker alter those logs afterward.",
+        "Gateways usually disable authentication on internal addresses, so a metadata request is the easiest way to bypass login."
+      ],
+      "answer": 0,
+      "explanation": "The article says gateways inherit cloud permissions. Enforcing IMDSv2 with a hop limit of one and restricting egress limits this path. Nothing succeeded on the honeypot."
+    },
+    {
+      "id": "q3",
+      "articleId": "a3",
+      "conceptId": "inventory-before-deadline",
+      "question": "Agencies named four algorithm families but set no migration deadline and named no replacements. What is a sensible first step for a customer?",
+      "choices": [
+        "Hold off until CISA and NIST publish replacement guidance, because any earlier work may have to be redone.",
+        "Replace all public-key cryptography at once with the newest post-quantum schemes, since the agencies said the algorithms are already broken.",
+        "Focus only on systems that use DSA, since the other three families were not described as a concern.",
+        "Inventory where they are used, including vendor products, and add compensating controls to the most exposed systems."
+      ],
+      "answer": 3,
+      "explanation": "Officials did not say the algorithms are broken and offered compensating controls such as removing systems from the internet. Inventory is needed whatever the final guidance says."
+    },
+    {
+      "id": "q4",
+      "articleId": "a4",
+      "conceptId": "value-grows-with-model-quality",
+      "question": "A founder worries a lab's next release will erase their startup. Which test from the panel best helps judge the risk?",
+      "choices": [
+        "Ask whether the startup holds a unique dataset, since owning one is still the strongest protection against lab competition.",
+        "Ask whether the business gets more valuable as models improve, or whether better models make its core feature unnecessary.",
+        "Ask whether the labs have publicly said they will avoid the market, since that signal is a dependable barrier to entry.",
+        "Ask whether the product was built before the labs entered, since earlier arrival usually means a lasting lead in the segment."
+      ],
+      "answer": 1,
+      "explanation": "The panelists say proprietary data and a rival's restraint are weak protection. Value that rises with model quality, plus workflow, compliance and speed, is more durable."
+    },
+    {
+      "id": "q5",
+      "articleId": "a5",
+      "conceptId": "hybrid-migration-cost-tradeoff",
+      "question": "A customer with a few hundred tables wants to copy Uber's hybrid approach for a cloud data migration. What would you tell them?",
+      "choices": [
+        "Adopt the hybrid design anyway, because a unified namespace is what makes pipeline migration possible at any scale.",
+        "Allow writes in both environments during the move, because Uber's design depended on avoiding a single write owner for each dataset.",
+        "Hybrid operation fits when downtime is unacceptable; otherwise a stop, copy and verify approach may be simpler.",
+        "Skip validation, because Uber reported that most pipelines moved without ownership changes, which shows the approach is self-checking."
+      ],
+      "answer": 2,
+      "explanation": "Uber's scale and zero-downtime constraint drove the hybrid design, which used single write authority per dataset. For small estates, commenters note a simple cutover with count checks is often enough."
+    }
+  ]
+}

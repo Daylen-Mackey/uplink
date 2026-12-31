@@ -154,5 +154,10 @@
   "managed-service-stored-secrets",
   "forecaster-stake-and-disagreement",
   "bounded-fallback-admission-control",
-  "extraction-quality-ceiling"
+  "extraction-quality-ceiling",
+  "shared-provider-concentration",
+  "gateway-cloud-role-exposure",
+  "inventory-before-deadline",
+  "value-grows-with-model-quality",
+  "hybrid-migration-cost-tradeoff"
 ]
