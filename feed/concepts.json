@@ -159,5 +159,10 @@
   "gateway-cloud-role-exposure",
   "inventory-before-deadline",
   "value-grows-with-model-quality",
-  "hybrid-migration-cost-tradeoff"
+  "hybrid-migration-cost-tradeoff",
+  "ranking-signal-manipulation",
+  "delisting-versus-installed-copies",
+  "parity-harness-before-agents",
+  "trajectory-is-not-correctness",
+  "precautionary-shutdown-planning"
 ]

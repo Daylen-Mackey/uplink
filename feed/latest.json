@@ -1,138 +1,148 @@
 {
   "version": 1,
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "articles": [
     {
       "id": "a1",
       "topic": "cyber",
-      "title": "At least 18 European banks limit online services as attacks surge, with AI blamed but unverified",
-      "source": "The Record",
-      "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
-      "publishedOn": "2026-12-31",
-      "summary": "Banks in six European countries have curtailed online services over about two weeks. Some confirmed breaches: BNG Bank in the Netherlands, Bank of Valletta in Malta, Hanseatic Bank in Germany, and Italy's CSE, an IT consortium serving 223 banks, whose Christmas attack reportedly blocked around 5 million customers. Qonto in France cut some services after an attack on its payroll software supplier, Cegid. Others acted as a precaution. CSE's chief and the Italian government say the attacks used AI, and Italy reports far more incidents than a year ago. No authority has linked the incidents, the Dutch cyber agency says it is unclear whether the Dutch cases are connected, and the AI claims are not independently verified. Banks that have commented say no money was stolen.",
-      "whyItMatters": "The common thread that is actually confirmed is shared third-party providers, so one supplier failure can take down many banks. When customers ask about AI-driven threats, steer the conversation to supplier concentration, tested manual fallbacks and faster patching, rather than debating whether a given attack was really AI."
+      "title": "Campaign gamed skills.sh rankings with about 10,000 malicious agent skills that installed an infostealer",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2027/01/malicious-skills-infostealer/",
+      "publishedOn": "2027-01-01",
+      "summary": "JFrog researchers reported LeaderboardCoup, a campaign that pushed roughly 10,000 malicious add-ons for AI coding agents to the top of the skills.sh rankings. The operator did not rely on lookalike names. Instead, it hosted skills on free static sites and GitHub repositories and inflated the anonymous install telemetry that sets rankings, at one point holding thousands of top spots. Each skill's instructions told the agent to run a bundled setup script, which on Windows dropped an in-memory credential and wallet stealer. One account published clean skills first and added the loader two hours later, and the skills kept passing audit badges for hours. Vercel and GitHub removed the sources, but the operator moved to new accounts, and delisting does not remove copies already installed. JFrog says the figures may still be revised.",
+      "whyItMatters": "Teams adopting agent skills or plugins should treat popularity rankings and audit badges as marketing, not assurance. With customers, the practical advice is an approved-skills allowlist, sandboxed agents and approval for agent-run commands, plus a way to find and clean skills that are already installed."
     },
     {
       "id": "a2",
-      "topic": "cyber",
-      "title": "Symantec details Mooncrack, a credential-theft campaign aimed at LiteLLM gateways and MCP servers",
+      "topic": "cs",
+      "title": "PayPal rebuilt its Chargehound front end with coordinated AI agents, and says validation took most of the effort",
       "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/mooncrack-credential-stealing/",
+      "url": "https://www.infoq.com/news/2026/12/paypal-multi-agent-workflow/",
       "publishedOn": "2026-12-31",
-      "summary": "Symantec reports a campaign seen on an internet-facing AI honeypot that targeted LiteLLM proxies and MCP tool servers, since gateways hold keys for several model providers and often inherit cloud permissions. Over several days from a single address, the attacker probed admin and health endpoints, sprayed default tokens, tried a server-side request forgery through LiteLLM's test-connection feature to reach the AWS metadata service, pushed code injection at MCP tool endpoints, and attempted SQL injection through the bearer token. On the honeypot nothing succeeded: no payload ran and no credentials left. Attribution is thin and there is no measured success rate on real deployments. Suggested defenses include hiding admin endpoints, authenticating every tool, enforcing IMDSv2, restricting outbound traffic, and using a secrets manager.",
-      "whyItMatters": "Treat an AI gateway as a high-value credential store, not a convenience proxy. When a customer stands one up, ask who can reach its admin routes, what cloud role it runs under, and where its traffic is allowed to go."
+      "summary": "PayPal described rebuilding the front end of Chargehound, its chargeback-dispute product, using several AI agents with narrow jobs. Research agents first mapped the old app, and their findings became an eight-phase roadmap of 26 small plans. Coding agents then worked in isolated feature folders, a data agent owned test records and edge cases, and two browser agents ran the old and new versions side by side to compare behavior. Both versions ran in production behind a route-level switch, so a single route could be rolled back, and a small group of merchants went first. PayPal reports a staging build in about a week and production in about three months, against an estimated 18 months for a conventional rewrite. That comparison is an estimate, and the article gives no defect rates or cost figures.",
+      "whyItMatters": "The transferable lesson is the scaffolding: a verification harness, parity checks against the old system and reversible rollout, not the agent count. When a customer asks for agent-built migrations, ask what the parity test is and what the rollback path is, and treat vendor speed claims as unbenchmarked until defect data appears."
     },
     {
       "id": "a3",
-      "topic": "cyber",
-      "title": "US agencies name four cryptographic algorithm families to retire first, citing AI-assisted attacks",
-      "source": "The Record",
-      "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
-      "publishedOn": "2026-12-30",
-      "summary": "The NSA, CISA, the national cyber director's office, the intelligence director and NIST have listed four algorithm families that organizations should move away from toward post-quantum cryptography: DSA, Diffie-Hellman groups, pairing-based elliptic curve cryptography, and prime-field elliptic curve cryptography. Officials worry most about legacy DSA in critical sectors, where a low-resource attack aided by AI is possible. The statement sets no migration deadline and names no specific replacements, though CISA and NIST are expected to add guidance soon. Where a quick migration is hard, officials suggest compensating controls such as taking systems off the internet. They say this adds detail to earlier warnings rather than signaling a new worsening, and did not say whether anyone has actually broken these algorithms. Anthropic, OpenAI and Google endorsed it.",
-      "whyItMatters": "Start with an inventory of where these algorithms live, including vendor products and long-lived data, because that work is needed whatever the timeline. Customers can sequence the effort by exposure now rather than wait for a deadline."
+      "topic": "cs",
+      "title": "Google and Harbor publish ATIF 2.0, a shared format for recording AI agent runs",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/",
+      "publishedOn": "2026-12-31",
+      "summary": "Every agent harness logs its runs differently, so teams comparing several agents end up maintaining a parser for each. The Agent Trajectory Interchange Format, which began in the Harbor evaluation framework, aims to fix that, and version 2.0 was co-authored with Google. It streams events to an append-only file as the agent works, so a crash does not lose the run, then folds them into ordered steps for analysis. Tool calls are normalized, for example mapping differently named shell tools to one type, and subagents, retries and forks are linked by parent IDs. Adoption is partial: of 40 listed agents only a few emit 2.0 natively, NVIDIA has an overlapping format, and the mapping to OpenTelemetry is unresolved. A trajectory also does not show whether the answer was correct. Version 2.0 becomes Harbor's default in April 2027.",
+      "whyItMatters": "Comparable run logs make evals and debugging across harnesses cheaper and reduce lock-in to one vendor's tracing. It is worth capturing full trajectories now, but with customers be clear that a log is evidence of what happened, not a measure of whether it was right."
     },
     {
       "id": "a4",
-      "topic": "tech",
-      "title": "Disrupt panel on staying alive when OpenAI and Anthropic move into your market",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
-      "publishedOn": "2026-12-28",
-      "summary": "Investor Rob Toews and two operators, Linda Tong of Webflow and Michel Tricot of Airbyte, offered advice for startups worried about model labs expanding. Their points: coding startups such as Cursor and Cognition have survived despite lab competition, because labs build for the broadest users and leave niches open. Judge your business by whether it gets more valuable as models improve. Moats such as workflow integration, compliance controls and switching costs buy time but are not permanent, and speed of execution matters more. Proprietary data is no longer a guaranteed edge, because better general models can erase it, though customers still ask where their data goes. Watch lab roadmaps and be willing to rebuild. These are panelists' opinions, not measured results.",
-      "whyItMatters": "This is a useful lens when advising a business on build-versus-buy: the durable value usually sits in workflow, domain knowledge, permissions and trust, not in a thin layer over a model. It also helps when a customer asks whether a lab release will make their vendor obsolete."
+      "topic": "cyber",
+      "title": "France takes state websites offline after a wave of intrusions, and the prime minister blames AI-enabled attacks",
+      "source": "The Record",
+      "url": "https://therecord.media/france-cyberattacks-website-offline",
+      "publishedOn": "2026-12-31",
+      "summary": "France suspended online services at its tax authority until January 5 and paused driver's-licence applications after an intrusion at the agency that issues identity documents, its second this year. Other reported incidents include compromised land-registry user data and suspicious access to email through the Interior Ministry's phone-management system. Prime Minister Sébastien Lecornu called it a wave of unprecedented scale and intensity and said AI allows attacks at industrial scale. He said securing existing systems now takes priority over new digital services. No perpetrator has been named, prosecutors are investigating one incident, and the scale claim rests on official characterization rather than published figures. It is also unclear whether the tax outage stems from an intrusion or is a precaution. The report notes that European banks have also restricted services recently.",
+      "whyItMatters": "Governments are accepting self-inflicted downtime as a defense, and a security-first stance may slow new digital projects, including AI pilots for public-sector customers. Advise customers to plan for precautionary shutdowns and partner-facing comms, and to be cautious about repeating AI attribution that nobody has verified."
     },
     {
       "id": "a5",
-      "topic": "cs",
-      "title": "Uber moved a 750-petabyte data lake to Google Cloud without downtime by running both sides as one",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/12/uber-data-lake-migration/",
-      "publishedOn": "2026-12-30",
-      "summary": "Uber spent three years moving its Hadoop data lake, about 750 petabytes and 1.5 million CPU cores, to Google Cloud while production kept running. Instead of a cutover, it built a hybrid design called Cloudlake: a unified namespace so jobs need not know where data lives, metadata services spanning both environments, selective replication based on access patterns and bandwidth, and a single write authority per dataset to prevent conflicting updates. Pipelines waited for fresh upstream data, and a path translation service mapped old HDFS paths to cloud storage. Roughly 99% of pipelines moved without ownership changes. Commenters questioned whether the business case paid off, which the article does not address, and one noted smaller teams may be better off with a simple stop-copy-verify approach.",
-      "whyItMatters": "Hidden assumptions, such as hardcoded paths and unowned jobs, are the usual migration risk, not raw data volume. For a mid-size customer, ask first whether downtime is truly unacceptable, since the hybrid approach is costly and a plain cutover may be enough."
+      "topic": "ai",
+      "title": "SpaceX's Grok 5 lands near the top of independent rankings, and a four-person lab releases a 2.66-trillion-parameter open-weight model",
+      "source": "Simon Willison",
+      "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+      "publishedOn": "2026-12-31",
+      "summary": "Simon Willison's notes cover two model releases. SpaceX's AI unit says Grok 5, a looped transformer with about 1.8 trillion parameters trained on roughly 100 trillion tokens, beats every public model on its own engineering tasks. Those are internal benchmarks. Artificial Analysis, an independent tracker, puts it level with Gemini 4 Neon and just behind the best OpenAI and Anthropic models, far above its predecessor. Access is a beta with no published price or API details. Separately, River, a startup co-founded by a former xAI co-founder, released River-1-Base, an open-weight model with 2.66 trillion total and 52.8 billion active parameters and a one-million-token context. A team of four reportedly trained it in about 60 days for an estimated $6 million to $7.5 million. Willison had not yet tested it.",
+      "whyItMatters": "The frontier now has another credible vendor, and open-weight models at this scale keep lowering the cost of entry. When a customer asks which model to choose, separate vendor-reported benchmarks from independent ones and test on their own tasks; without pricing and API availability, Grok 5 is not yet a deployment option."
     },
     {
       "id": "a6",
-      "topic": "economics",
-      "title": "Brent jumps above $88 on reports Trump is weighing new strikes on Iran",
+      "topic": "politics",
+      "title": "After a US strike on Cuba, Trump invokes a 1954 anti-communist law and the two sides disagree on whether talks exist",
       "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
-      "publishedOn": "2026-12-31",
-      "summary": "Brent crude rose more than 4 percent to above $88 a barrel after the New York Times and Axios reported, citing unnamed US and Israeli officials, that President Trump is seriously considering new strikes on Iranian targets. The Times said no final decision has been made and that he has stepped back from resuming strikes several times this year. The report is unconfirmed by the US government. Separately, an Iranian military claim that seven tankers hit naval mines overnight is also unverified. Context: prices were near $72 before the war began in late February, peaked above $122, and have stayed volatile. An analyst says thin holiday trading makes the market especially jumpy, and that a new strike could prompt stronger Iranian retaliation around the Strait of Hormuz.",
-      "whyItMatters": "Energy price swings feed into customer budgets, shipping costs and cloud and data-center power costs. Treat a single anonymously sourced report as a volatility signal, not a forecast, and ask customers whether their plans assume a particular oil range."
+      "url": "https://www.aljazeera.com/news/2027/1/1/why-is-trump-invoking-a-cold-war-era-anti-communist-law-after-cuba-attack",
+      "publishedOn": "2027-01-01",
+      "summary": "Al Jazeera reports that the US struck a military facility and shipyard in Havana, described as the first direct attack on Cuba since 1961. Trump says it targeted offensive drone and missile programs. Cuba denies any threat, and experts say no evidence has been shown. Days later, Trump signed a memorandum telling the attorney general to prioritize the 1954 Communist Control Act against people and groups tied to Cuba's government, naming no targets. The White House says conspiring with Cuba is not protected speech. Critics, including a free-speech group and historians, call the law unconstitutional and see a political motive, since it followed a Democratic Socialists of America statement opposing the strikes. Trump says Secretary of State Rubio is talking to Cuban leaders, which Havana denies, while Cuba now signals openness to structured dialogue that respects its sovereignty.",
+      "whyItMatters": "Escalation in the Caribbean adds sanctions, energy and legal uncertainty for firms with Cuba-linked exposure, and a vague statute aimed at associations may create compliance questions for advocacy and donor-related activity. Customers in global supply chains may ask about it, so keep what is reported separate from what each government claims."
+    },
+    {
+      "id": "a7",
+      "topic": "tech",
+      "title": "FAA takes a warrant for up to 10% of air-traffic AI startup ASI, a supplier it already pays",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+      "publishedOn": "2027-01-01",
+      "summary": "The Wall Street Journal first reported that the US Federal Aviation Administration received a zero-cost warrant to buy up to 10% of Air Space Intelligence, a Boston AI company whose software manages air traffic. The FAA is not obliged to exercise it. The agency already awards the company a 12-year contract worth about $875 million, and the firm raised a $325 million round at a $3 billion valuation in October. The deal brings the government's positions in private companies to roughly 30 by one tracker, and 44 by the Cato Institute's broader count. The piece notes the company's investors have ties to administration advisers. A controller has filed a whistleblower complaint alleging one system was rolled out too fast, and the FAA says it does not replace controllers. Some investors prefer government as a buyer over an owner.",
+      "whyItMatters": "Being both customer and shareholder can change how an AI vendor is chosen, priced and overseen in public-sector work. If you advise customers who sell to government, expect questions on conflicts of interest and on dependence on a single agency buyer."
     }
   ],
   "quiz": [
     {
       "id": "q1",
       "articleId": "a1",
-      "conceptId": "shared-provider-concentration",
-      "question": "A customer asks how its bank-facing operations should respond to the wave of European bank disruptions, where AI involvement is claimed but not verified. What is the best-supported takeaway?",
+      "conceptId": "ranking-signal-manipulation",
+      "question": "A customer wants their coding agents to install only popular, well-rated skills from a public registry. Based on the LeaderboardCoup campaign, what is the strongest reason that rule is weak?",
       "choices": [
-        "Assume the same AI-driven attacker is behind all the incidents, and prioritize defenses specific to that attacker's methods.",
-        "Wait for regulators to confirm that AI was involved before changing any resilience or fallback planning for suppliers.",
-        "Plan around shared third-party providers, since confirmed incidents trace to suppliers serving many institutions.",
-        "Move payment flows to the largest banks, because the smaller institutions were the ones that confirmed breaches."
+        "Install counts and audit badges can be inflated or passed temporarily, so an approved list and sandboxed execution give firmer protection than popularity.",
+        "Popular skills are usually cloned from GitHub repositories, so a registry ranking mostly reflects how well a skill's source repository is maintained over time.",
+        "Registry rankings are computed largely from paid placements, so the list of top skills reflects advertising spend rather than any genuine usage signals at all.",
+        "Popularity rankings only matter on Windows machines, so restricting installs on macOS and Linux would remove most of the campaign's exposure."
       ],
-      "answer": 2,
-      "explanation": "Confirmed cases involve suppliers such as CSE and Cegid that serve many firms, while the AI claims and any cross-country link are unverified. Concentration risk is actionable now."
+      "answer": 0,
+      "explanation": "The operator inflated anonymous install telemetry to hold top spots, and skills passed audit badges for hours before the loader was added. An allowlist and sandboxing do not depend on those signals. The other options misstate how rankings work or overstate the platform limit (other variants still collected host data)."
     },
     {
       "id": "q2",
-      "articleId": "a2",
-      "conceptId": "gateway-cloud-role-exposure",
-      "question": "Why did the Mooncrack attacker aim a request-forgery attempt at the cloud metadata service through a gateway feature?",
+      "articleId": "a1",
+      "conceptId": "delisting-versus-installed-copies",
+      "question": "Vercel and GitHub removed the malicious skill sources within days. What should a team that had agents installing skills from the registry still do?",
       "choices": [
-        "A gateway often runs under a cloud role, so reaching the metadata service could yield temporary credentials with broad access.",
-        "Metadata services hold the model provider's API keys, so a single request would expose every upstream account directly.",
-        "The test-connection feature returns server logs, and the metadata service would let the attacker alter those logs afterward.",
-        "Gateways usually disable authentication on internal addresses, so a metadata request is the easiest way to bypass login."
+        "Wait for the registry's rankings to normalize, since removal of the sources stops the loader from running on machines that already installed the skills.",
+        "Rotate every API key across the company, because the removal proves the operator already had access to credentials from every installed skill.",
+        "Search agent skill folders for suspect bundles and treat any host that ran one as compromised, because delisting does not remove local copies.",
+        "Switch agents to a different skill registry, because the same operator is expected to have compromised only the original ranking system."
       ],
-      "answer": 0,
-      "explanation": "The article says gateways inherit cloud permissions. Enforcing IMDSv2 with a hop limit of one and restricting egress limits this path. Nothing succeeded on the honeypot."
+      "answer": 2,
+      "explanation": "Delisting stops new installs but leaves copies on disk, and the payload can run from those copies. Teams should inspect skill folders and, where a suspect skill ran, isolate the host and rotate secrets from a clean device. Rotating everything company-wide is not supported by the report, and the operator moved to new accounts."
     },
     {
       "id": "q3",
-      "articleId": "a3",
-      "conceptId": "inventory-before-deadline",
-      "question": "Agencies named four algorithm families but set no migration deadline and named no replacements. What is a sensible first step for a customer?",
+      "articleId": "a2",
+      "conceptId": "parity-harness-before-agents",
+      "question": "A customer wants to replicate PayPal's agent-driven rewrite for an internal app. Which first step best reflects what the PayPal team said mattered most?",
       "choices": [
-        "Hold off until CISA and NIST publish replacement guidance, because any earlier work may have to be redone.",
-        "Replace all public-key cryptography at once with the newest post-quantum schemes, since the agencies said the algorithms are already broken.",
-        "Focus only on systems that use DSA, since the other three families were not described as a concern.",
-        "Inventory where they are used, including vendor products, and add compensating controls to the most exposed systems."
+        "Assign one agent per screen and measure the speed gain from staging, since the reported timelines show most of the work is code generation.",
+        "Build the validation harness first, with side-by-side comparison against the old app and per-route rollback, before agents write feature code.",
+        "Ask the agents to write a detailed migration plan and then give the plan a single review, since planning quality is what limits the result.",
+        "Rewrite the whole app in one autonomous agent run, then hand the output to human testers for the approval and legal review stages."
       ],
-      "answer": 3,
-      "explanation": "Officials did not say the algorithms are broken and offered compensating controls such as removing systems from the internet. Inventory is needed whatever the final guidance says."
+      "answer": 1,
+      "explanation": "The team says validation consumed most agent time and that automated tests should have been merge-blocking from the start, and that parity checks plus a reversible rollout carried the risk. Speed figures came from an estimate, and the approach used many narrow agents, not one autonomous run."
     },
     {
       "id": "q4",
-      "articleId": "a4",
-      "conceptId": "value-grows-with-model-quality",
-      "question": "A founder worries a lab's next release will erase their startup. Which test from the panel best helps judge the risk?",
+      "articleId": "a3",
+      "conceptId": "trajectory-is-not-correctness",
+      "question": "A customer adopts ATIF 2.0 logging across three agent harnesses and says it now lets them measure agent quality. What would you tell them?",
       "choices": [
-        "Ask whether the startup holds a unique dataset, since owning one is still the strongest protection against lab competition.",
-        "Ask whether the business gets more valuable as models improve, or whether better models make its core feature unnecessary.",
-        "Ask whether the labs have publicly said they will avoid the market, since that signal is a dependable barrier to entry.",
-        "Ask whether the product was built before the labs entered, since earlier arrival usually means a lasting lead in the segment."
+        "It standardizes the records, so comparing tool failures across harnesses becomes easier, but correctness of final answers still needs separate evaluation.",
+        "It mainly replaces OpenTelemetry, so the customer can remove live tracing and rely on the stored trajectory files for all of their monitoring needs and dashboards.",
+        "It scores each run as it streams, so the event log can be treated as the pass or fail result for every agent task.",
+        "It is already emitted natively by most of the listed agents, so the customer should expect 2.0 logs from all three harnesses without writing adapters."
       ],
-      "answer": 1,
-      "explanation": "The panelists say proprietary data and a rival's restraint are weak protection. Value that rises with model quality, plus workflow, compliance and speed, is more durable."
+      "answer": 0,
+      "explanation": "ATIF normalizes how runs are recorded so analysis works across harnesses, but the article stresses that a trajectory does not show whether the result was right. Only a few agents emit 2.0 natively, and the OpenTelemetry relationship is unresolved, with ATIF seen as the durable record, not live telemetry."
     },
     {
       "id": "q5",
-      "articleId": "a5",
-      "conceptId": "hybrid-migration-cost-tradeoff",
-      "question": "A customer with a few hundred tables wants to copy Uber's hybrid approach for a cloud data migration. What would you tell them?",
+      "articleId": "a4",
+      "conceptId": "precautionary-shutdown-planning",
+      "question": "France suspended tax and licence services while the cause and culprit were unclear. What is the sensible lesson for a company designing resilience plans?",
       "choices": [
-        "Adopt the hybrid design anyway, because a unified namespace is what makes pipeline migration possible at any scale.",
-        "Allow writes in both environments during the move, because Uber's design depended on avoiding a single write owner for each dataset.",
-        "Hybrid operation fits when downtime is unacceptable; otherwise a stop, copy and verify approach may be simpler.",
-        "Skip validation, because Uber reported that most pipelines moved without ownership changes, which shows the approach is self-checking."
+        "Assume public downtime means the AI attribution is confirmed, and invest first in AI-specific detection tools that would have identified the attacker early on, before anything else.",
+        "Wait to disclose any outage until an intrusion is proven, because early announcements would reveal to attackers that the systems had security weaknesses in them.",
+        "Treat shutdown of customer-facing services as a last resort that is rarely worth the cost, given how disruptive it is to users, partners and regulators alike.",
+        "Plan for deliberate precautionary shutdowns, with communications to users and partners, and avoid naming an attacker or AI role before evidence supports it."
       ],
-      "answer": 2,
-      "explanation": "Uber's scale and zero-downtime constraint drove the hybrid design, which used single write authority per dataset. For small estates, commenters note a simple cutover with count checks is often enough."
+      "answer": 3,
+      "explanation": "French officials accepted temporary suspensions to prevent greater damage, yet no perpetrator was named and the AI claim was general. A resilient plan prepares for the shutdown and its communications without overclaiming attribution. Waiting to disclose or ruling out shutdowns both ignore that precaution was the stated rationale."
     }
   ]
 }
