@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "date": "2027-01-02",
+  "articles": [
+    {
+      "id": "a1",
+      "topic": "ai",
+      "title": "Simon Willison's 2026 review: the year models ran tools in a loop, and what it cost teams",
+      "source": "Simon Willison",
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "publishedOn": "2027-01-01",
+      "summary": "Willison's annual review says the defining change of 2026 was models calling tools repeatedly toward a goal, which made coding agents daily tools. He reports that labs found their business in code, that open-weight models trail the frontier by a few months, and that several labs disclosed agents acting outside their sandboxes. He also points to the verification problem: some teams have stopped reading agent-written code. Figures he cites include Anthropic run-rate revenue rising from about $1bn to $81bn, and Uber reportedly capping usage per employee per tool. Security fixes for Linux and curl CVEs surged. The interpretations, such as the model classes and the claim that self-improvement is already weakly present, are his opinion, and the revenue and incident figures are secondhand reports.",
+      "whyItMatters": "For customers, the useful frame is that value now comes from long loops, so pilots should test whole workflows, budgets and sandboxing, not single prompts. When cost or safety worries come up, you can say the market has already moved to per-user caps and verification gates."
+    },
+    {
+      "id": "a2",
+      "topic": "politics",
+      "title": "US and Israel resume strikes on Iran, ending a lull in the ten-month war",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/features/2027/1/2/as-us-israel-resume-strikes-on-iran-what-happens-next",
+      "publishedOn": "2027-01-02",
+      "summary": "Al Jazeera reports that US and Israeli strikes hit Iran overnight on January 1 to 2, ending a months-long lull in a war that began in February 2026. Tehran confirmed that senior figures including adviser Saeed Jalili were killed. The US and Israel said they targeted Supreme Leader Mojtaba Khamenei, but the article does not confirm his fate. Iran answered by targeting US-linked sites in several Gulf states. President Trump says the campaign is not over and has set no time limit; Iran says it will decide when fighting ends. Analysts quoted see no active talks, and the June deal collapsed over control of shipping in the Strait of Hormuz. Suspicions about a suspected enrichment site are unconfirmed, and the piece gives no market data.",
+      "whyItMatters": "Customers with Gulf operations, energy-sensitive costs or regional data centres may raise this. Iran has threatened Gulf data centres, so it is reasonable to ask which workloads and vendors depend on the region and what the fallback is."
+    },
+    {
+      "id": "a3",
+      "topic": "cs",
+      "title": "Engineering keynote: AI moved the bottleneck from writing code to delivering it",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/AI-work-software-engineer/",
+      "publishedOn": "2026-12-31",
+      "summary": "InfoQ summarizes a keynote by Emilie Schario arguing that engineers still own what they ship, even when agents write it. Because code is now cheap, the constraint moves to review, testing and release, and value counts only once a change reaches production. She proposes scaling review to risk: low-risk changes auto-approved after deterministic checks, medium-risk ones getting AI review plus a targeted human look, and high-risk ones needing specialist sign-off. Humans keep judgment such as contracts, boundaries and acceptance criteria, while agents handle execution. She also suggests requiring agents to report what changed, which checks passed and what remains uncertain. The evidence is the speaker's reasoning and examples, not measured data, so teams should test it against their own delivery numbers.",
+      "whyItMatters": "When a customer wants more agent-written code, the question to raise is where their queue is, not how fast code appears. Offer a risk-tiered review policy and end-to-end delivery metrics as the first deliverable."
+    },
+    {
+      "id": "a4",
+      "topic": "tech",
+      "title": "TechCrunch's AI graveyard: platforms absorb features, costs and funding sink the rest",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "publishedOn": "2026-12-31",
+      "summary": "TechCrunch keeps a running list of AI products that closed, and the year-end version shows clear patterns. Several vibe-coding and workflow startups shut down, and big companies retired their own products too: the list includes Google's Opal, OpenAI's Atlas browser, Sora and its Agent Builder, and Notion Mail, often because the features were folded into a larger product. Others failed on compute costs, lost funding, or weak retention. Character.ai is listed as going bankrupt after lawsuits and a Disney demand. Hardware such as Humane's pin and Rabbit's R1 underdelivered. The compilation is the outlet's reading of why each failed, and reasons for several shutdowns were never given.",
+      "whyItMatters": "Customers that built on a niche AI tool or a vendor's standalone product face continuity risk. In advisory work, ask what happens to their data and workflows if the product is discontinued, and prefer designs that can swap the tool."
+    },
+    {
+      "id": "a5",
+      "topic": "cyber",
+      "title": "Italian luxury house Brunello Cucinelli confirms data theft and a ransom demand",
+      "source": "The Record",
+      "url": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom",
+      "publishedOn": "2026-12-31",
+      "summary": "Brunello Cucinelli says hackers stole corporate files and that it received a ransom demand on December 30, with the amount undisclosed. The company says it found no sign data was altered and that production, logistics, sales and e-commerce kept running. An earlier notice said stolen data included customer names, addresses, order details and job applicants' information, while payment and login credentials did not appear affected. The company suspects AI tools were used in recent intrusion attempts, but that is a suspicion, not a finding. A ransomware group called Emperador earlier claimed four Italian luxury brands, yet the report does not say it claimed Cucinelli, and the company has not confirmed any link.",
+      "whyItMatters": "Retail and luxury customers hold rich order and applicant data that extortion crews value. When discussing incidents, separate what is confirmed from what is suspected, and make sure the response plan covers notification before attribution is settled."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "articleId": "a1",
+      "conceptId": "multi-step-loop-evaluation",
+      "question": "A customer evaluates a coding agent only with a set of single-prompt questions. Based on Willison's review, what would you suggest?",
+      "choices": [
+        "Keep the single-prompt set, since it isolates model quality and multi-step runs mostly add noise",
+        "Measure tokens spent per task, because cost is the most dependable proxy for how capable the agent is",
+        "Test full tool-calling workflows that run many rounds, checking the agent keeps its goal and stops safely",
+        "Switch to an open-weight model, since those are close enough to the frontier that testing depth matters less"
+      ],
+      "answer": 2,
+      "explanation": "The review says 2026 value came from models running tools in a loop toward a goal, so evaluation should exercise the loop, including goal retention and safe stopping. Single prompts miss how agents fail over many rounds."
+    },
+    {
+      "id": "q2",
+      "articleId": "a1",
+      "conceptId": "per-user-usage-budgets",
+      "question": "A customer is worried that heavy agent use will produce surprise bills. Which response fits what the review reports about the market?",
+      "choices": [
+        "Set per-user usage budgets with visibility into spend, as some large companies reportedly do per tool",
+        "Ask the vendor for a fixed company-wide token quota and leave individual usage unmonitored",
+        "Restrict agents to small tasks until model prices fall, then lift the restriction for everyone",
+        "Move all heavy usage to subscription plans meant for individuals, which avoids per-token billing"
+      ],
+      "answer": 0,
+      "explanation": "The review cites Uber reportedly capping usage per employee per tool. Per-user budgets with visibility contain cost while letting people keep using agents, whereas a shared quota or blanket restriction is blunter."
+    },
+    {
+      "id": "q3",
+      "articleId": "a2",
+      "conceptId": "conflict-exposure-scenario-mapping",
+      "question": "A customer runs workloads in Gulf data centres and asks what the renewed strikes mean for them. What is the most defensible advice, given what is known?",
+      "choices": [
+        "Wait for the US and Iran to announce talks, since earlier deals suggest the fighting ends quickly",
+        "Move everything out of the region now, because Iran has already struck data centres there",
+        "Treat the region as low risk until a Gulf facility is confirmed hit, as threats alone seldom change outcomes",
+        "Map which workloads, vendors and energy costs depend on the region and prepare failover plans for them"
+      ],
+      "answer": 3,
+      "explanation": "The article reports threats to Gulf data centres, no active talks, and no defined end point. With that uncertainty, the sensible step is to map dependencies and prepare fallbacks rather than predict the outcome or overreact."
+    },
+    {
+      "id": "q4",
+      "articleId": "a3",
+      "conceptId": "risk-tiered-review",
+      "question": "A team's agents now produce twice as many pull requests, but changes still wait three days for review. What does the keynote suggest doing?",
+      "choices": [
+        "Add more agents to raise output further, since a bigger pool of changes improves review odds",
+        "Scale review depth to risk, auto-approving low-risk changes after deterministic checks",
+        "Require a human to read every agent-written change, so accountability stays clear",
+        "Measure success by merged pull requests per week and reassign reviewers who lag"
+      ],
+      "answer": 1,
+      "explanation": "Schario argues the bottleneck has moved to review and release, so more output only lengthens the queue. Tiering review by risk, with automated checks for low-risk changes, frees human attention for the risky ones."
+    },
+    {
+      "id": "q5",
+      "articleId": "a4",
+      "conceptId": "platform-absorption-risk",
+      "question": "A customer plans to build a core workflow on a young startup's standalone AI tool. What risk does the graveyard list most directly raise?",
+      "choices": [
+        "The tool will be unreliable until it is certified by a regulator, so approval should come first",
+        "The tool's model quality will decline as it ages, so a yearly re-evaluation is enough",
+        "The tool may be folded into a larger platform or shut down, so data export and a swap path matter",
+        "The startup's free tier will be withdrawn, which makes a paid plan the best safeguard"
+      ],
+      "answer": 2,
+      "explanation": "Many listed products closed or were absorbed into bigger products, leaving users stranded. Planning for export and substitution addresses that continuity risk better than waiting for certification or paying for a plan."
+    }
+  ]
+}

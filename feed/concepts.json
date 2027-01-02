@@ -164,5 +164,10 @@
   "delisting-versus-installed-copies",
   "parity-harness-before-agents",
   "trajectory-is-not-correctness",
-  "precautionary-shutdown-planning"
+  "precautionary-shutdown-planning",
+  "multi-step-loop-evaluation",
+  "per-user-usage-budgets",
+  "conflict-exposure-scenario-mapping",
+  "risk-tiered-review",
+  "platform-absorption-risk"
 ]
